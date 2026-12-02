@@ -253,12 +253,23 @@ def _hours_label(hrs):
 
 
 def conclusion(day_iso, L, X, E, dec, layers, recs):
-    # D58: ώρες με ένδειξη πιθανής περικοπής φ/β μεταφοράς (μόνο όταν υπάρχουν· ποτέ «καμία περικοπή»)
+    # D58: ώρες με ένδειξη πιθανής περικοπής ΑΠΕ μεταφοράς (μόνο όταν υπάρχουν· ποτέ «καμία περικοπή»)
     hrs_ = L.get('hours', [])
     curt = sorted(h['hr'] for h in hrs_ if (h.get('curtail_hint') or {}).get('flag') and (h.get('curtail_hint') or {}).get('case') != 'B')
     other = sorted(h['hr'] for h in hrs_ if (h.get('curtail_hint') or {}).get('case') == 'B')          # D59
     isp_h = sorted(h['hr'] for h in hrs_ if (h.get('isp_surplus') or 0) > 1)
     isp_c = [hr for hr in curt if hr in isp_h]
+    # D69: βάθος της βουτιάς (πόσο κάτω από το αναμενόμενο ήταν οι ΑΠΕ μεταφοράς), το μέγιστο των ωρών
+    _drop = {h['hr']: (h.get('curtail_hint') or {}).get('drop') for h in hrs_}
+    def depth(hs):
+        v = [_drop[hr] for hr in hs if _drop.get(hr) is not None]
+        return round(100 * max(v)) if v else None
+    def dep_el(hs):
+        d = depth(hs)
+        return f", έως ~{d}% κάτω από το αναμενόμενο" if d else ""
+    def dep_en(hs):
+        d = depth(hs)
+        return f", up to ~{d}% below the expected level" if d else ""
     """Σταθερές προτάσεις με αριθμούς (GR / EN). Καμία ερμηνεία πέρα από τα δεδομένα."""
     out = {}
     g = L['totals']['gen']
@@ -282,12 +293,12 @@ def conclusion(day_iso, L, X, E, dec, layers, recs):
                          f"{n(abs(t['residual']) / 1000)} GWh) είναι απόκλιση της εκτίμησης του ΑΔΜΗΕ από το μοντέλο.")
             if isp_h:
                 P.append(f"Ο προγραμματισμός (ISP2) είχε πλεόνασμα σε {len(isp_h)} {'ώρα' if len(isp_h) == 1 else 'ώρες'} ({_hours_label(isp_h)})"
-                         + (f"· σε {len(isp_c)} από αυτές φάνηκε πιθανή περικοπή φ/β μεταφοράς ({_hours_label(isp_c)})." if isp_c else "."))
+                         + (f"· σε {len(isp_c)} από αυτές φάνηκε πιθανή περικοπή ΑΠΕ μεταφοράς ({_hours_label(isp_c)}){dep_el(isp_c)}." if isp_c else "."))
             if curt and len(isp_c) < len(curt):
                 rest = [hr for hr in curt if hr not in isp_c]
-                P.append(f"Ενδείξεις πιθανής περικοπής φ/β μεταφοράς σε {len(rest)} {'ώρα' if len(rest) == 1 else 'ώρες'} ({_hours_label(rest)}).")
+                P.append(f"Ενδείξεις πιθανής περικοπής ΑΠΕ μεταφοράς σε {len(rest)} {'ώρα' if len(rest) == 1 else 'ώρες'} ({_hours_label(rest)}){dep_el(rest)}.")
             if other:
-                P.append(f"Σε {len(other)} {'ώρα' if len(other) == 1 else 'ώρες'} ({_hours_label(other)}) η μεταφορά έπεσε χωρίς πλεόνασμα στον προγραμματισμό· πιθανώς άλλη αιτία.")
+                P.append(f"Σε {len(other)} {'ώρα' if len(other) == 1 else 'ώρες'} ({_hours_label(other)}) η μεταφορά έπεσε{(' έως ~' + str(depth(other)) + '% κάτω από το αναμενόμενο') if depth(other) else ''} χωρίς πλεόνασμα στον προγραμματισμό· πιθανώς άλλη αιτία.")
             if layers and layers['load'].get('crete') is not None:
                 P.append(f"Προς την Κρήτη στάλθηκαν {n(layers['load']['crete'] / 1000)} GWh μέσα από τα δύο καλώδια.")
             if layers and layers['res'].get('entsoe') is not None:
@@ -311,12 +322,12 @@ def conclusion(day_iso, L, X, E, dec, layers, recs):
                          f"({'+' if t['residual'] >= 0 else '−'}{n(abs(t['residual']) / 1000)} GWh) is the difference between ADMIE's estimate and the model.")
             if isp_h:
                 P.append(f"The schedule (ISP2) had a surplus in {len(isp_h)} {'hour' if len(isp_h) == 1 else 'hours'} ({_hours_label(isp_h)})"
-                         + (f"; in {len(isp_c)} of them a possible curtailment of transmission solar showed ({_hours_label(isp_c)})." if isp_c else "."))
+                         + (f"; in {len(isp_c)} of them a possible curtailment of transmission RES showed ({_hours_label(isp_c)}){dep_en(isp_c)}." if isp_c else "."))
             if curt and len(isp_c) < len(curt):
                 rest = [hr for hr in curt if hr not in isp_c]
-                P.append(f"Indications of possible curtailment of transmission solar in {len(rest)} {'hour' if len(rest) == 1 else 'hours'} ({_hours_label(rest)}).")
+                P.append(f"Indications of possible curtailment of transmission RES in {len(rest)} {'hour' if len(rest) == 1 else 'hours'} ({_hours_label(rest)}){dep_en(rest)}.")
             if other:
-                P.append(f"In {len(other)} {'hour' if len(other) == 1 else 'hours'} ({_hours_label(other)}) transmission fell without a surplus in the schedule; probably another cause.")
+                P.append(f"In {len(other)} {'hour' if len(other) == 1 else 'hours'} ({_hours_label(other)}) transmission fell{(' up to ~' + str(depth(other)) + '% below the expected level') if depth(other) else ''} without a surplus in the schedule; probably another cause.")
             if layers and layers['load'].get('crete') is not None:
                 P.append(f"{n(layers['load']['crete'] / 1000)} GWh was sent to Crete through the two cables.")
             if layers and layers['res'].get('entsoe') is not None:
