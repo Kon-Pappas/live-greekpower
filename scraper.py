@@ -426,7 +426,7 @@ if __name__ == "__main__":
         sys.exit(0)
 
     if os.environ.get('CURTAIL_HINTS_ONLY', '') == '1':
-        # D58: ενδείξεις πιθανής περικοπής φ/β μεταφοράς στα ΥΠΑΡΧΟΝΤΑ live αρχεία (μόνο τοπικά, καμία λήψη).
+        # D58: ενδείξεις πιθανής περικοπής ΑΠΕ μεταφοράς στα ΥΠΑΡΧΟΝΤΑ live αρχεία (μόνο τοπικά, καμία λήψη).
         # Αλλάζει μόνο το curtail_hint κάθε ώρας και το totals.curtail_hint_hours.
         n_days, n_flag = 0, 0
         for d8 in get_target_dates()[0]:
