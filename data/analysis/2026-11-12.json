@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-11-12",
-  "updated": "2026-11-16T11:30:57+02:00",
+  "updated": "2026-12-02T21:55:25+02:00",
   "calibration": {
     "window_days": 90,
     "from": "2026-08-15",
@@ -241,26 +241,18 @@
       "transmission_no_crete": 108170.0,
       "mv": 14386.7,
       "lv": 10069.3,
-      "entsoe": 132756.1
+      "entsoe": 129585.7
     },
     "res": {
       "transmission": 85675.0,
       "metered": 100061.7,
       "live": 110131.0,
       "live_sw": 106774.1,
-      "entsoe": 101130.0,
-      "entsoe_status": "provisional"
+      "entsoe": 97319.20000000001,
+      "entsoe_status": "final"
     }
   },
-  "records": [
-    {
-      "scope": "daily",
-      "cat": "wind",
-      "rank": 5,
-      "value": 73441.0,
-      "id": "2026-11-12"
-    }
-  ],
+  "records": [],
   "entsoe_gap": {
     "biomass": 2226.6,
     "small_hydro": 1708.5,
@@ -273,18 +265,16 @@
     "el": [
       "Στις 12 Νοεμβρίου 2026 η ζήτηση ήταν 137,4 GWh και οι ΑΠΕ με τα υδροηλεκτρικά κάλυψαν το 63,8% της εγχώριας παραγωγής (live ΑΔΜΗΕ, ΑΠΕ με ΣΗΘΥΑ). Οι καθαρές εξαγωγές ήταν 44,2 GWh και η μέση τιμή επόμενης ημέρας 225,09 €/MWh.",
       "Από την παραγωγή της διανομής, 10,1 GWh δεν μετρήθηκαν ωριαία. Εκτιμώνται 4,0 GWh φ/β στέγης και χαμηλής τάσης, 3,9 GWh αιολικά της διανομής και 1,5 GWh μικρές μονάδες· το υπόλοιπο (+0,7 GWh) είναι απόκλιση της εκτίμησης του ΑΔΜΗΕ από το μοντέλο.",
-      "Ο προγραμματισμός (ISP2) είχε πλεόνασμα σε 5 ώρες (10:00–15:00)· σε 2 από αυτές φάνηκε πιθανή περικοπή φ/β μεταφοράς (11:00–13:00).",
+      "Ο προγραμματισμός (ISP2) είχε πλεόνασμα σε 5 ώρες (10:00–15:00)· σε 2 από αυτές φάνηκε πιθανή περικοπή ΑΠΕ μεταφοράς (11:00–13:00), έως ~18% κάτω από το αναμενόμενο.",
       "Προς την Κρήτη στάλθηκαν 4,8 GWh μέσα από τα δύο καλώδια.",
-      "Στην ENTSO-E (προσωρινή έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 101,1 GWh, έναντι 106,8 GWh στα live στοιχεία του ΑΔΜΗΕ.",
-      "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: αιολικά (ημερήσιο, #5)."
+      "Στην ENTSO-E (τελική έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 97,3 GWh, έναντι 106,8 GWh στα live στοιχεία του ΑΔΜΗΕ."
     ],
     "en": [
       "On 12 November 2026 demand was 137.4 GWh and renewables with hydro covered 63.8% of domestic generation (ADMIE live, RES incl. CHP). Net exports were 44.2 GWh and the average day-ahead price 225.09 €/MWh.",
       "Of distribution-level generation, 10.1 GWh was not metered hourly. An estimated 4.0 GWh came from rooftop and other low-voltage solar, 3.9 GWh from distribution-connected wind and 1.5 GWh from small units; the remainder (+0.7 GWh) is the difference between ADMIE's estimate and the model.",
-      "The schedule (ISP2) had a surplus in 5 hours (10:00–15:00); in 2 of them a possible curtailment of transmission solar showed (11:00–13:00).",
+      "The schedule (ISP2) had a surplus in 5 hours (10:00–15:00); in 2 of them a possible curtailment of transmission RES showed (11:00–13:00), up to ~18% below the expected level.",
       "4.8 GWh was sent to Crete through the two cables.",
-      "In ENTSO-E's provisional data, the day's solar, wind and biomass add up to 101.1 GWh, against 106.8 GWh in ADMIE's live figures.",
-      "Records of the day in the top five: wind (daily, #5)."
+      "In ENTSO-E's final data, the day's solar, wind and biomass add up to 97.3 GWh, against 106.8 GWh in ADMIE's live figures."
     ]
   },
   "conclusion_sections": {
@@ -304,7 +294,7 @@
       {
         "k": "isp",
         "ps": [
-          "Ο προγραμματισμός (ISP2) είχε πλεόνασμα σε 5 ώρες (10:00–15:00)· σε 2 από αυτές φάνηκε πιθανή περικοπή φ/β μεταφοράς (11:00–13:00)."
+          "Ο προγραμματισμός (ISP2) είχε πλεόνασμα σε 5 ώρες (10:00–15:00)· σε 2 από αυτές φάνηκε πιθανή περικοπή ΑΠΕ μεταφοράς (11:00–13:00), έως ~18% κάτω από το αναμενόμενο."
         ]
       },
       {
@@ -316,13 +306,7 @@
       {
         "k": "entsoe",
         "ps": [
-          "Στην ENTSO-E (προσωρινή έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 101,1 GWh, έναντι 106,8 GWh στα live στοιχεία του ΑΔΜΗΕ."
-        ]
-      },
-      {
-        "k": "rec",
-        "ps": [
-          "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: αιολικά (ημερήσιο, #5)."
+          "Στην ENTSO-E (τελική έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 97,3 GWh, έναντι 106,8 GWh στα live στοιχεία του ΑΔΜΗΕ."
         ]
       }
     ],
@@ -342,7 +326,7 @@
       {
         "k": "isp",
         "ps": [
-          "The schedule (ISP2) had a surplus in 5 hours (10:00–15:00); in 2 of them a possible curtailment of transmission solar showed (11:00–13:00)."
+          "The schedule (ISP2) had a surplus in 5 hours (10:00–15:00); in 2 of them a possible curtailment of transmission RES showed (11:00–13:00), up to ~18% below the expected level."
         ]
       },
       {
@@ -354,13 +338,7 @@
       {
         "k": "entsoe",
         "ps": [
-          "In ENTSO-E's provisional data, the day's solar, wind and biomass add up to 101.1 GWh, against 106.8 GWh in ADMIE's live figures."
-        ]
-      },
-      {
-        "k": "rec",
-        "ps": [
-          "Records of the day in the top five: wind (daily, #5)."
+          "In ENTSO-E's final data, the day's solar, wind and biomass add up to 97.3 GWh, against 106.8 GWh in ADMIE's live figures."
         ]
       }
     ]

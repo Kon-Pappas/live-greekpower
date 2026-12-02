@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-11-10",
-  "updated": "2026-11-16T11:30:54+02:00",
+  "updated": "2026-12-02T21:55:20+02:00",
   "calibration": {
     "window_days": 90,
     "from": "2026-08-13",
@@ -241,22 +241,22 @@
       "transmission_no_crete": 112505.0,
       "mv": 16550.7,
       "lv": 9987.3,
-      "entsoe": 135395.6
+      "entsoe": 133048.4
     },
     "res": {
       "transmission": 43311.0,
       "metered": 59861.7,
       "live": 69849.0,
       "live_sw": 66631.09999999999,
-      "entsoe": 59189.2,
-      "entsoe_status": "provisional"
+      "entsoe": 55263.3,
+      "entsoe_status": "final"
     }
   },
   "records": [
     {
       "scope": "hourly",
       "cat": "bess_chg_pump",
-      "rank": 4,
+      "rank": 5,
       "value": 1107.0,
       "id": "2026-11-10, 12:00"
     }
@@ -274,15 +274,15 @@
       "Στις 10 Νοεμβρίου 2026 η ζήτηση ήταν 145,4 GWh και οι ΑΠΕ με τα υδροηλεκτρικά κάλυψαν το 44,0% της εγχώριας παραγωγής (live ΑΔΜΗΕ, ΑΠΕ με ΣΗΘΥΑ). Οι καθαρές εξαγωγές ήταν 33,7 GWh και η μέση τιμή επόμενης ημέρας 337,91 €/MWh.",
       "Από την παραγωγή της διανομής, 10,0 GWh δεν μετρήθηκαν ωριαία. Εκτιμώνται 5,3 GWh φ/β στέγης και χαμηλής τάσης, 1,5 GWh αιολικά της διανομής και 1,4 GWh μικρές μονάδες· το υπόλοιπο (+1,8 GWh) είναι απόκλιση της εκτίμησης του ΑΔΜΗΕ από το μοντέλο.",
       "Προς την Κρήτη στάλθηκαν 6,4 GWh μέσα από τα δύο καλώδια.",
-      "Στην ENTSO-E (προσωρινή έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 59,2 GWh, έναντι 66,6 GWh στα live στοιχεία του ΑΔΜΗΕ.",
-      "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS + άντληση (ωριαίο, #4)."
+      "Στην ENTSO-E (τελική έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 55,3 GWh, έναντι 66,6 GWh στα live στοιχεία του ΑΔΜΗΕ.",
+      "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS + άντληση (ωριαίο, #5)."
     ],
     "en": [
       "On 10 November 2026 demand was 145.4 GWh and renewables with hydro covered 44.0% of domestic generation (ADMIE live, RES incl. CHP). Net exports were 33.7 GWh and the average day-ahead price 337.91 €/MWh.",
       "Of distribution-level generation, 10.0 GWh was not metered hourly. An estimated 5.3 GWh came from rooftop and other low-voltage solar, 1.5 GWh from distribution-connected wind and 1.4 GWh from small units; the remainder (+1.8 GWh) is the difference between ADMIE's estimate and the model.",
       "6.4 GWh was sent to Crete through the two cables.",
-      "In ENTSO-E's provisional data, the day's solar, wind and biomass add up to 59.2 GWh, against 66.6 GWh in ADMIE's live figures.",
-      "Records of the day in the top five: BESS charge + pumping (hourly, #4)."
+      "In ENTSO-E's final data, the day's solar, wind and biomass add up to 55.3 GWh, against 66.6 GWh in ADMIE's live figures.",
+      "Records of the day in the top five: BESS charge + pumping (hourly, #5)."
     ]
   },
   "conclusion_sections": {
@@ -308,13 +308,13 @@
       {
         "k": "entsoe",
         "ps": [
-          "Στην ENTSO-E (προσωρινή έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 59,2 GWh, έναντι 66,6 GWh στα live στοιχεία του ΑΔΜΗΕ."
+          "Στην ENTSO-E (τελική έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 55,3 GWh, έναντι 66,6 GWh στα live στοιχεία του ΑΔΜΗΕ."
         ]
       },
       {
         "k": "rec",
         "ps": [
-          "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS + άντληση (ωριαίο, #4)."
+          "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS + άντληση (ωριαίο, #5)."
         ]
       }
     ],
@@ -340,13 +340,13 @@
       {
         "k": "entsoe",
         "ps": [
-          "In ENTSO-E's provisional data, the day's solar, wind and biomass add up to 59.2 GWh, against 66.6 GWh in ADMIE's live figures."
+          "In ENTSO-E's final data, the day's solar, wind and biomass add up to 55.3 GWh, against 66.6 GWh in ADMIE's live figures."
         ]
       },
       {
         "k": "rec",
         "ps": [
-          "Records of the day in the top five: BESS charge + pumping (hourly, #4)."
+          "Records of the day in the top five: BESS charge + pumping (hourly, #5)."
         ]
       }
     ]

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-10-10",
-  "updated": "2026-11-16T11:30:09+02:00",
+  "updated": "2026-12-02T21:54:06+02:00",
   "calibration": {
     "window_days": 90,
     "from": "2026-07-13",
@@ -262,16 +262,16 @@
     },
     {
       "scope": "hourly",
-      "cat": "bess_chg",
-      "rank": 2,
-      "value": 659.0,
+      "cat": "bess_chg_pump",
+      "rank": 3,
+      "value": 1132.0,
       "id": "2026-10-10, 13:00"
     },
     {
       "scope": "hourly",
-      "cat": "bess_chg_pump",
-      "rank": 2,
-      "value": 1132.0,
+      "cat": "bess_chg",
+      "rank": 4,
+      "value": 659.0,
       "id": "2026-10-10, 13:00"
     }
   ],
@@ -290,7 +290,7 @@
       "Ο προγραμματισμός (ISP2) είχε πλεόνασμα σε 5 ώρες (11:00–16:00).",
       "Προς την Κρήτη στάλθηκαν 7,4 GWh μέσα από τα δύο καλώδια.",
       "Στην ENTSO-E (τελική έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 51,6 GWh, έναντι 62,5 GWh στα live στοιχεία του ΑΔΜΗΕ.",
-      "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS + άντληση (ημερήσιο, #1), φόρτιση BESS (ωριαίο, #2), φόρτιση BESS + άντληση (ωριαίο, #2)."
+      "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS + άντληση (ημερήσιο, #1), φόρτιση BESS + άντληση (ωριαίο, #3), φόρτιση BESS (ωριαίο, #4)."
     ],
     "en": [
       "On 10 October 2026 demand was 126.4 GWh and renewables with hydro covered 56.1% of domestic generation (ADMIE live, RES incl. CHP). Net exports were 5.3 GWh and the average day-ahead price 212.18 €/MWh.",
@@ -298,7 +298,7 @@
       "The schedule (ISP2) had a surplus in 5 hours (11:00–16:00).",
       "7.4 GWh was sent to Crete through the two cables.",
       "In ENTSO-E's final data, the day's solar, wind and biomass add up to 51.6 GWh, against 62.5 GWh in ADMIE's live figures.",
-      "Records of the day in the top five: BESS charge + pumping (daily, #1), BESS charge (hourly, #2), BESS charge + pumping (hourly, #2)."
+      "Records of the day in the top five: BESS charge + pumping (daily, #1), BESS charge + pumping (hourly, #3), BESS charge (hourly, #4)."
     ]
   },
   "conclusion_sections": {
@@ -336,7 +336,7 @@
       {
         "k": "rec",
         "ps": [
-          "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS + άντληση (ημερήσιο, #1), φόρτιση BESS (ωριαίο, #2), φόρτιση BESS + άντληση (ωριαίο, #2)."
+          "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS + άντληση (ημερήσιο, #1), φόρτιση BESS + άντληση (ωριαίο, #3), φόρτιση BESS (ωριαίο, #4)."
         ]
       }
     ],
@@ -374,7 +374,7 @@
       {
         "k": "rec",
         "ps": [
-          "Records of the day in the top five: BESS charge + pumping (daily, #1), BESS charge (hourly, #2), BESS charge + pumping (hourly, #2)."
+          "Records of the day in the top five: BESS charge + pumping (daily, #1), BESS charge + pumping (hourly, #3), BESS charge (hourly, #4)."
         ]
       }
     ]
