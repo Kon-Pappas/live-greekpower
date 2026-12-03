@@ -927,7 +927,11 @@
       "pumping": 130.0,
       "demand": 6597.0,
       "balance_ok": true,
-      "curtail_hint": null,
+      "curtail_hint": {
+        "drop": 0.13,
+        "flag": false,
+        "case": null
+      },
       "isp_surplus": 3562.06,
       "dam_price_admie": 0.0,
       "dam_price_src": "entsoe"

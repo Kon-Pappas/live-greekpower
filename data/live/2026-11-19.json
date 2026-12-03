@@ -962,7 +962,11 @@
       "demand": 5955.0,
       "balance_ok": true,
       "isp_surplus": 624.57,
-      "curtail_hint": null,
+      "curtail_hint": {
+        "drop": -0.333,
+        "flag": false,
+        "case": null
+      },
       "dam_price_admie": 243.0,
       "dam_price_src": "entsoe"
     },

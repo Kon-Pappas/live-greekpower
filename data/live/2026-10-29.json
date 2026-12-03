@@ -954,7 +954,11 @@
       "pumping": 0.0,
       "demand": 6026.0,
       "balance_ok": true,
-      "curtail_hint": null,
+      "curtail_hint": {
+        "drop": 0.116,
+        "flag": false,
+        "case": null
+      },
       "isp_surplus": 31.73,
       "flows_source": "iptoanalytics",
       "dam_price_admie": 162.0,

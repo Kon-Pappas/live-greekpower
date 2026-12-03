@@ -28,7 +28,8 @@
     "hours_balance_off": 0,
     "curtail_hint_hours": [
       14,
-      15
+      15,
+      16
     ],
     "curtail_other_hours": [],
     "isp_surplus_hours": [
@@ -924,7 +925,11 @@
       "pumping": 345.0,
       "demand": 5254.0,
       "balance_ok": true,
-      "curtail_hint": null,
+      "curtail_hint": {
+        "drop": 0.318,
+        "flag": true,
+        "case": "A"
+      },
       "isp_surplus": 1952.59,
       "dam_price_admie": 0.0,
       "dam_price_src": "entsoe"

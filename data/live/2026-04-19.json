@@ -26,7 +26,9 @@
     "crete_flow": -2423.0,
     "hours_flows_mismatch": 0,
     "hours_balance_off": 0,
-    "curtail_hint_hours": [],
+    "curtail_hint_hours": [
+      16
+    ],
     "curtail_other_hours": [],
     "isp_surplus_hours": [
       9,
@@ -923,7 +925,11 @@
       "pumping": 340.0,
       "demand": 4641.0,
       "balance_ok": true,
-      "curtail_hint": null,
+      "curtail_hint": {
+        "drop": 0.338,
+        "flag": true,
+        "case": "A"
+      },
       "isp_surplus": 2302.82,
       "dam_price_admie": -6.0,
       "dam_price_src": "entsoe"

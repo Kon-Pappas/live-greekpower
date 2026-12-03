@@ -29,7 +29,9 @@
     "sources": {
       "admie.gr": 24
     },
-    "curtail_hint_hours": [],
+    "curtail_hint_hours": [
+      16
+    ],
     "curtail_other_hours": [],
     "isp_surplus_hours": [
       2,
@@ -961,7 +963,11 @@
       "demand": 5942.0,
       "balance_ok": true,
       "isp_surplus": 1129.63,
-      "curtail_hint": null,
+      "curtail_hint": {
+        "drop": 0.156,
+        "flag": true,
+        "case": "A"
+      },
       "dam_price_admie": 91.0,
       "dam_price_src": "admie"
     },

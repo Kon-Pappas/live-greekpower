@@ -951,7 +951,11 @@
       "demand": 5974.0,
       "balance_ok": true,
       "isp_surplus": 0.0,
-      "curtail_hint": null,
+      "curtail_hint": {
+        "drop": -0.277,
+        "flag": false,
+        "case": null
+      },
       "flows_source": "iptoanalytics",
       "dam_price_admie": 236.0,
       "dam_price_src": "entsoe"
