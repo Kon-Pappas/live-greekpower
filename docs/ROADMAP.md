@@ -59,6 +59,11 @@ Live layout, donut callouts, clean/fossil shares, MCP card, daily ribbon, short 
 - Decomposition of UCE on the page (unmetered solar ≈ k × MV solar, distribution wind, rest), once K18 is confirmed on the full history.
 - Further ideas for the page, to be discussed.
 
+## Shelved: today's UCE (Step Δ, discussed 2 Dec 2026)
+- *Idea:* an estimate of today's UCE on the page, before the next morning's X-Ray.
+- *Test (May – 1 Dec 2026, model per part of the day from live `res_network` + `res_system`, trained on the previous 30 days):* against the real UCE, hourly error ≈ 75 MW, daily error ≤ 8 % on half the days and ≤ 25 % on 9 days in 10 (bad days: 25 Nov +58 %, 1 Dec −39 %); against the explained part only (solar, wind, small units, without the model difference) ≈ 34 MW, 4 % and 10 %.
+- *Decision (owner):* too much risk for too little; set aside. Revisit only with a better live input.
+
 ## Phase 5: Documentation
 `ARCHITECTURE.md`, `DATA_DICTIONARY.md`, `METHODS.md`; `METHODS` also feeds the methodology modal (D11).
 
@@ -79,4 +84,5 @@ Pin CDN versions in every dashboard; replace the Tailwind play CDN, which is not
   - *Live variant (used on the page):* comparing each midday hour with **09:00–10:00 of the same day** instead of a monthly reference needs no next-day wind data and works in the hour itself: May–Sep, when it fires 84–85 % had an order, and it finds 78–80 % of deep curtailments (correlation +0.56).
   - **Done: D58** (on-page indication, 2 Nov 2026).
   - **Done: D59** (cross-check with ISP2 surplus: A = indication with surplus, B = indication without surplus shown in grey as "probably another cause"; surplus hours shaded). After upload: run *ISP2 history refresh*, then *Curtailment hints refresh*, then *Analysis history refresh*.
+  - *October 2026 report (xlsx, 129,518 rows, PV and wind, Greek local time; checked 3 Dec 2026, 113 midday hours):* indication with surplus (A) had a PV order in **74 %** of hours (32/43; Jun–Sep 83 %); **all 11 without an order had a price ≤ 0 €** and a large ISP2 surplus (3, 4, 7, 14 Oct), i.e. probably commercial self-curtailment, so "order or price ≤ 0" gives 43/43. Case B: 7 hours, 3 with an order; the other 4 on 28 Oct (holiday, 133–168 €, no surplus), shown correctly as "probably another cause". Deep orders (≥ 40 %) found: **64 %** (16/25; May–Sep ≈ 79 %); the 9 missed hours (9–10, 24, 29 Oct) show no fall of the ratio at all: with PV orders at midday on 19 days, distribution or the 09:00–10:00 reference was cut as well (the known structural limit, as in May and September). Mean drop: no order +3 %, shallow +14 %, deep 40–60 % +22 %; correlation +0.34 (May–Sep +0.56). Surplus without indication: deep in 15 % (Jun–Sep 13 %). Rule unchanged; methodology updated with the October figures (D70).
   - *Later:* the window is 11:00–15:00, where it was validated; ADMIE's orders often run until 18:00–19:00 (e.g. 15 Aug). Extending to the afternoon needs its own check (the sun's geometry changes fast). Re-check the rule against new monthly reports as they come (Oct 2026 onwards).
