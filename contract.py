@@ -370,6 +370,28 @@ def apply_prices(date8, hours, totals, cache=None):
     }
 
 
+LIVE_SOURCE_TEXT = {'admie.gr': 'www.admie.gr (production_fuel_hourly, ipto-analytics/overview)',
+                    'iptoanalytics': 'ADMIE iptoanalytics market portal (prodmixandload, dayaheadmarket, scadainterflows)'}
+
+
+def live_source_text(hours):
+    """D71: το κείμενο `source` της ημέρας από τις πραγματικές πηγές των ωρών (πριν ήταν σταθερό κείμενο)."""
+    hs = [h for h in hours if h.get('has_data')]
+    if not hs:
+        return 'no data yet'
+    cnt = {}
+    for h in hs:
+        cnt[h.get('source') or 'iptoanalytics'] = cnt.get(h.get('source') or 'iptoanalytics', 0) + 1
+    parts = [f"{LIVE_SOURCE_TEXT.get(k, k)}: {v} h" for k, v in sorted(cnt.items(), key=lambda kv: -kv[1])]
+    fl = {h.get('flows_source') for h in hs if h.get('flows_source')}
+    if fl:
+        parts.append('per-country flows: ' + ', '.join(sorted(fl)))
+    pr = {h.get('dam_price_src') for h in hs if h.get('dam_price_src')}
+    if pr:
+        parts.append('day-ahead price: ' + ', '.join('ENTSO-E A44' if x == 'entsoe' else 'ADMIE' for x in sorted(pr)))
+    return '; '.join(parts)
+
+
 def write_live_days(raw_records, dates8):
     """Γράφει data/live/<ημέρα>.json για κάθε ημέρα του dates8,
     από τις (ήδη συγχωνευμένες) ωριαίες εγγραφές του scraper."""
@@ -396,7 +418,7 @@ def write_live_days(raw_records, dates8):
         write_json_atomic(day_path(LIVE_DIR, date8), {
             'schema': SCHEMA,
             'date': iso_date(date8),
-            'source': 'ADMIE/IPTO market portal: prodmixandload, dayaheadmarket, scadainterflows',
+            'source': live_source_text(hours),                 # D71
             'updated': now_athens_iso(),
             'totals': totals,
             'hours': hours,

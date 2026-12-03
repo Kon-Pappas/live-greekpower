@@ -28,7 +28,7 @@ Hourly balance of the mainland system from ADMIE's live data; rewritten every ho
 | Field | Meaning |
 |---|---|
 | `date`, `updated` | day; last time the file was written |
-| `source` | descriptive text kept from the first version; **the source of each hour is `hours[].source`** |
+| `source` | the day's actual sources with hour counts, e.g. `www.admie.gr (…): 24 h; per-country flows: iptoanalytics; day-ahead price: ENTSO-E A44` (D71); the source of each hour is `hours[].source` |
 | `totals` | day totals (below) |
 | `hours[]` | one entry per hour (below) |
 

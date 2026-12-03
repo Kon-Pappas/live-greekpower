@@ -365,7 +365,7 @@ def res_split_only(dates, pause=1.0, tol=1.0):
         if day.get('totals', {}).get('gen') is not None:
             for k in ['res_system', 'res_network']:
                 day['totals']['gen'][k] = contract._sum(h['gen'][k] for h in hours)
-        write_json_atomic(path, day)
+        day['source'] = contract.live_source_text(day.get('hours', [])); write_json_atomic(path, day)
         ok += 1
     print(f"✓ Διαχωρισμός ΑΠΕ: {ok} ημέρες συμπληρώθηκαν · {len(skipped)} παραλείφθηκαν.")
     for iso, why in skipped:
@@ -399,7 +399,7 @@ if __name__ == "__main__":
                     h['flows'], h['flows_match'], h['flows_source'] = f, ok, SOURCE_NAMES['ipto']
                     n_ok += bool(ok); n_bad += (not ok)
             day.setdefault('totals', {})['hours_flows_mismatch'] = sum(1 for h in day['hours'] if h.get('flows_match') is False)
-            write_json_atomic(path, day); n_days += 1
+            day['source'] = contract.live_source_text(day.get('hours', [])); write_json_atomic(path, day); n_days += 1
         print(f"✓ Ροές ανά χώρα: {n_days} ημέρες · {n_ok} ώρες ταιριάζουν · {n_bad} δεν ταιριάζουν (εμφανίζονται ως σύνολα)"
               + (f" · χωρίς απάντηση: {skipped}" if skipped else ""))
         sys.exit(0)
@@ -416,7 +416,7 @@ if __name__ == "__main__":
                 continue
             t = day.setdefault('totals', {})
             contract.apply_prices(d8, day['hours'], t, cache)
-            write_json_atomic(path, day)
+            day['source'] = contract.live_source_text(day.get('hours', [])); write_json_atomic(path, day)
             n_days += 1; n_full += bool(t['price']['market_complete'])
             if t['price']['check_admie']['off']:
                 n_off += 1
@@ -439,7 +439,7 @@ if __name__ == "__main__":
             t['curtail_hint_hours'] = flagged
             t['curtail_other_hours'] = [h['hr'] for h in day['hours'] if (h.get('curtail_hint') or {}).get('case') == 'B']
             t['isp_surplus_hours'] = contract.isp_hours(day['hours'])
-            write_json_atomic(path, day)
+            day['source'] = contract.live_source_text(day.get('hours', [])); write_json_atomic(path, day)
             n_days += 1; n_flag += len(flagged)
         print(f"✓ Ενδείξεις περικοπής: {n_days} ημέρες · {n_flag} ώρες με ένδειξη.")
         sys.exit(0)

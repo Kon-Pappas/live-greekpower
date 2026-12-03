@@ -64,8 +64,8 @@ Live layout, donut callouts, clean/fossil shares, MCP card, daily ribbon, short 
 - *Test (May – 1 Dec 2026, model per part of the day from live `res_network` + `res_system`, trained on the previous 30 days):* against the real UCE, hourly error ≈ 75 MW, daily error ≤ 8 % on half the days and ≤ 25 % on 9 days in 10 (bad days: 25 Nov +58 %, 1 Dec −39 %); against the explained part only (solar, wind, small units, without the model difference) ≈ 34 MW, 4 % and 10 %.
 - *Decision (owner):* too much risk for too little; set aside. Revisit only with a better live input.
 
-## Phase 5: Documentation
-`ARCHITECTURE.md`, `DATA_DICTIONARY.md`, `METHODS.md`; `METHODS` also feeds the methodology modal (D11).
+## Phase 5: Documentation (done 3 Dec 2026, batch50)
+`ARCHITECTURE.md`, `DATA_DICTIONARY.md`, `METHODS.md`. `METHODS` is the technical reference; the methodology window stays in `js/dashboard.js` (D71, superseding that part of D11).
 
 ## Family-wide (separate thread)
 Pin CDN versions in every dashboard; replace the Tailwind play CDN, which is not meant for production.
