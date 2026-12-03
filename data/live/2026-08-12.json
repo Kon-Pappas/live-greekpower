@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-08-12",
-  "source": "ADMIE/IPTO market portal: prodmixandload, dayaheadmarket, scadainterflows",
+  "source": "ADMIE iptoanalytics market portal (prodmixandload, dayaheadmarket, scadainterflows): 24 h; day-ahead price: ENTSO-E A44",
   "updated": "2026-10-19T07:33:04+03:00",
   "totals": {
     "hours_with_data": 24,
@@ -26,7 +26,11 @@
     "crete_flow": -9468.0,
     "hours_flows_mismatch": 0,
     "hours_balance_off": 0,
-    "curtail_hint_hours": [],
+    "curtail_hint_hours": [
+      13,
+      14,
+      15
+    ],
     "curtail_other_hours": [],
     "isp_surplus_hours": [
       10,
@@ -698,7 +702,7 @@
       "demand": 8287.0,
       "balance_ok": true,
       "curtail_hint": {
-        "drop": 0.085,
+        "drop": 0.113,
         "flag": false,
         "case": null
       },
@@ -754,9 +758,9 @@
       "demand": 8576.0,
       "balance_ok": true,
       "curtail_hint": {
-        "drop": 0.126,
-        "flag": false,
-        "case": null
+        "drop": 0.153,
+        "flag": true,
+        "case": "A"
       },
       "isp_surplus": 1837.9,
       "dam_price_admie": 0.0,
@@ -810,9 +814,9 @@
       "demand": 8881.0,
       "balance_ok": true,
       "curtail_hint": {
-        "drop": 0.149,
-        "flag": false,
-        "case": null
+        "drop": 0.175,
+        "flag": true,
+        "case": "A"
       },
       "isp_surplus": 1834.04,
       "dam_price_admie": 0.0,
@@ -866,9 +870,9 @@
       "demand": 9028.0,
       "balance_ok": true,
       "curtail_hint": {
-        "drop": 0.139,
-        "flag": false,
-        "case": null
+        "drop": 0.164,
+        "flag": true,
+        "case": "A"
       },
       "isp_surplus": 1763.08,
       "dam_price_admie": 0.0,
