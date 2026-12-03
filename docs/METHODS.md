@@ -116,11 +116,16 @@ Exact identities, hour by hour:
 
 - **Idea:** at midday, transmission-connected parks are curtailed first; ADMIE's live RES split then shows
   transmission falling relative to distribution, under the same sun.
-- **Rule** (hours 11:00–15:00, distribution RES > 1,500 MWh): the ratio transmission / distribution RES of the hour is
+- **Rule** (hours 11:00–16:00; midday distribution RES > 1,500 MWh): the ratio transmission / distribution RES of the hour is
   compared with the same day's ratio at 09:00–10:00, corrected by the normal midday change of the previous 30 days
   (median over hours 12:00–15:00 with price > 20 € and distribution > 2,500 MWh; 0.85 when fewer than 5 such hours).
   `drop` = how far the ratio is below that expectation; **> 15 % sets the indication**. Comparing within the same
   day largely cancels the slow changes of wind, so it works live, in the hour itself.
+- **15:00–16:00 (D72)** has its own normal ratio (previous 30 days, price > 20 €, distribution > 800 MWh; not judged
+  without 5 such days) and needs distribution > 500 MWh, because the ratio changes fast as the sun goes down.
+- **Why it stops at 16:00:** against the orders (Apr–Oct 2026), when it fires there was an order in 74 % of hours at
+  15–16, 62 % at 16–17, 50 % at 17–18 and 26 % at 18–19 (midday 77–87 %). After 16:00 distribution RES shrink and wind
+  moves the ratio more than curtailment does.
 - **Cross-check with ADMIE's schedule (ISP2):** case **A** = indication with a scheduled energy surplus (> 1 MWh);
   case **B** = indication without one, shown in grey as "probably another cause" and never called curtailment.
 - **It cannot tell solar from wind:** the curtailment may concern either; hence "RES", not "solar" (D69).

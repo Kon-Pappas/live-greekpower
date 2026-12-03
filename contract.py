@@ -200,7 +200,11 @@ def live_day_totals(hours):
 # Πτώση > 15 % → «πιθανή περικοπή». Μόνο ένδειξη· η απουσία της ΔΕΝ σημαίνει ότι δεν έγινε περικοπή.
 # ---------------------------------------------------------------------
 CURTAIL_THRESHOLD = 0.15
-CURTAIL_HOURS = (12, 13, 14, 15)        # hr = ώρα λήξης: 11:00–12:00 … 14:00–15:00
+CURTAIL_HOURS = (12, 13, 14, 15, 16)    # hr = ώρα λήξης: 11:00–12:00 … 15:00–16:00 (D72: +15:00–16:00)
+# D72: η 15:00–16:00 έχει δικό της «κανονικό σχήμα» (ο λόγος αλλάζει γρήγορα όσο πέφτει ο ήλιος) και χαμηλότερο
+# κατώφλι διανομής· χωρίς αρκετές ώρες αναφοράς δεν αξιολογείται (όχι προεπιλογή). Μετά τις 16:00 η ένδειξη δεν
+# είναι αξιόπιστη (μελέτη Απρ–Οκτ 2026, ROADMAP): 16–17 εντολή στο 62%, 17–18 50%, 18–19 26%.
+CURTAIL_LATE = {16: {'net_min': 500, 'shape_net_min': 800}}
 CURTAIL_SHAPE_DEFAULT = 0.85            # διάμεσος Μαΐου–Σεπτεμβρίου 2026 (0,80–0,89), όταν λείπει ιστορικό
 
 
@@ -237,6 +241,32 @@ def curtail_shape(date8, days=30):
     return vals[len(vals) // 2]
 
 
+def curtail_shape_hour(date8, hr, net_min, days=30):
+    """D72: κανονική αναλογία (λόγος της ώρας hr / λόγος 09:00–10:00) για μία απογευματινή ώρα, στις προηγούμενες
+    ημέρες, σε ώρες με τιμή > 20 € και διανομή > net_min. None αν λιγότερες από 5 ημέρες."""
+    d0 = datetime.strptime(date8, '%Y%m%d')
+    vals = []
+    for k in range(1, days + 1):
+        doc = load_json_lenient(day_path(LIVE_DIR, (d0 - timedelta(days=k)).strftime('%Y%m%d')), None)
+        if not doc:
+            continue
+        H = {h['hr']: h for h in doc.get('hours', []) if h.get('has_data')}
+        b, h = H.get(10), H.get(hr)
+        if not b or not h:
+            continue
+        bs, bn = _split(b)
+        s_, n_ = _split(h)
+        if bs is None or not bn or bn <= 300 or s_ is None or not n_ or n_ <= net_min:
+            continue
+        if h.get('dam_price') is None or h['dam_price'] <= 20:
+            continue
+        vals.append((s_ / n_) / (bs / bn))
+    if len(vals) < 5:
+        return None
+    vals.sort()
+    return vals[len(vals) // 2]
+
+
 ISP_DIR = os.path.join(DATA_DIR, 'isp')
 ISP_SURPLUS_MIN = 1.0                   # MWh· όπως SURPLUS_HOUR_MIN_MWH στο BESS
 
@@ -266,9 +296,13 @@ def add_curtail_hints(date8, hours):
         if h['hr'] not in CURTAIL_HOURS or not h.get('has_data') or bs is None or not bn or bn <= 300:
             continue
         s_, n_ = _split(h)
-        if s_ is None or not n_ or n_ <= 1500:
+        late = CURTAIL_LATE.get(h['hr'])
+        if s_ is None or not n_ or n_ <= (late['net_min'] if late else 1500):
             continue
-        drop = 1 - (s_ / n_) / ((bs / bn) * shape)
+        sh = curtail_shape_hour(date8, h['hr'], late['shape_net_min']) if late else shape
+        if sh is None:
+            continue
+        drop = 1 - (s_ / n_) / ((bs / bn) * sh)
         flag = drop > CURTAIL_THRESHOLD
         case = None
         if flag and h['isp_surplus'] is not None:

@@ -57,7 +57,7 @@ Hourly balance of the mainland system from ADMIE's live data; rewritten every ho
 | `dam_price_src` | `entsoe` or `admie` |
 | `dam_price_admie` | ADMIE's own hourly price (whole euros), kept for the cross-check |
 | `isp_surplus` | ISP2 scheduled energy surplus for the hour (MWh), `null` when no ISP2 file (D59) |
-| `curtail_hint` | only for hours 11:00–15:00 (`hr` 12–15), else `null`: `{drop, flag, case}` (section 9) |
+| `curtail_hint` | only for hours 11:00–16:00 (`hr` 12–16), else `null`: `{drop, flag, case}` (section 9) |
 
 **`totals`**
 
@@ -164,10 +164,10 @@ From ADMIE's `SystemRealizationSCADA` (transmission, per unit) and `RESMV` (medi
 
 ## 9. `curtail_hint`
 
-`{drop, flag, case}` for hours 11:00–15:00, `null` otherwise or when the hour cannot be judged.
+`{drop, flag, case}` for hours 11:00–16:00 (D72), `null` otherwise or when the hour cannot be judged.
 
 | Key | Meaning |
 |---|---|
-| `drop` | how far the transmission / distribution RES ratio fell below the expected value from 09:00–10:00 of the same day (0.25 = 25 % below) |
+| `drop` | how far the transmission / distribution RES ratio fell below the expected value from 09:00–10:00 of the same day (0.25 = 25 % below); 15:00–16:00 uses its own normal ratio |
 | `flag` | `true` when `drop` > 0.15: possible curtailment of transmission RES |
 | `case` | `A` = with an ISP2 surplus; `B` = without one ("probably another cause"); `null` when there is no ISP2 file |
