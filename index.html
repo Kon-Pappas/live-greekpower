@@ -304,6 +304,25 @@
                 </div>
                 <div id="anConclusion" class="space-y-3 text-[15px] leading-relaxed text-slate-200 max-w-4xl"></div>
             </article>
+            <!-- D73: έλεγχος με τα επίσημα στοιχεία του ΑΔΜΗΕ (data/validation/monthly.json, φόρμα «Monthly ADMIE check») -->
+            <div class="bg-slate-800/40 p-6 rounded-xl border border-slate-700 hidden" id="chkCard">
+                <h2 class="text-lg font-semibold text-slate-200" id="chkTitle"></h2>
+                <p class="text-xs text-slate-400 max-w-4xl mt-1"><span id="chkSub"></span> <button type="button" class="text-acc-300 hover:text-white underline underline-offset-2 whitespace-nowrap" data-method="m-check" id="chkMore">Methodology →</button></p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4">
+                    <div>
+                        <h3 class="text-sm font-semibold text-slate-200" id="chkCTitle"></h3>
+                        <p class="text-xs text-slate-400 mt-1" id="chkCSub"></p>
+                        <div class="relative h-[280px] mt-3"><canvas id="chkCChart"></canvas></div>
+                        <p class="text-xs text-slate-400 mt-2" id="chkCNote"></p>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-slate-200" id="chkUTitle"></h3>
+                        <p class="text-xs text-slate-400 mt-1" id="chkUSub"></p>
+                        <div class="relative h-[280px] mt-3"><canvas id="chkUChart"></canvas></div>
+                        <p class="text-xs text-slate-400 mt-2" id="chkUNote"></p>
+                    </div>
+                </div>
+            </div>
             <div class="bg-slate-800/40 p-6 rounded-xl border border-slate-700">
                 <!-- D69: διακόπτης δεξιά στη γραμμή του τίτλου, πριν από το κείμενο· όλη η παραγωγή | όλη η καθαρή (D63) | μόνο UCE -->
                 <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">

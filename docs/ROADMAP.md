@@ -67,6 +67,10 @@ Live layout, donut callouts, clean/fossil shares, MCP card, daily ribbon, short 
 ## Phase 5: Documentation (done 3 Dec 2026, batch50)
 `ARCHITECTURE.md`, `DATA_DICTIONARY.md`, `METHODS.md`. `METHODS` is the technical reference; the methodology window stays in `js/dashboard.js` (D71, superseding that part of D11).
 
+## Monthly check against ADMIE's figures (done 4 Dec 2026, batch54, D73)
+Each month, when ADMIE publishes them: Actions → **Monthly ADMIE check** → month (`YYYY-MM`), official RES in GWh (Monthly Energy Mix, "Renewable Sources") and/or the link of the curtailment report (xlsx or html). Fill only what is out; empty fields keep what is stored. Pending: November curtailment report; Energy Mix of October and November.
+- *Lead (not started):* ADMIE file category `RESMVLVPROD` ("certified MV, LV RES injections", monthly). If it holds the certified distribution RES, the UCE check could run without typing the Energy Mix figure. Needs a small probe that downloads one file and shows its content.
+
 ## Family-wide (separate thread)
 Pin CDN versions in every dashboard; replace the Tailwind play CDN, which is not meant for production.
 

@@ -152,3 +152,19 @@ Exact identities, hour by hour:
 Written by fixed sentences filled with the day's numbers, in the same order every day, grouped into sections: the
 day, UCE, Crete, ENTSO-E, schedule and curtailment, records. No adjectives and no interpretation beyond what
 the numbers state; a sentence about something that did not happen is left out rather than written as "no …".
+
+## 12. Checked against ADMIE's official figures (Analysis tab; D73)
+
+- **Curtailment indication ↔ orders.** ADMIE's monthly report of RES injection limitations gives, per 15 minutes and
+  station, the reference power and the mean maximum allowed output. Per hour (end hour, Greek time) and technology:
+  depth = 1 − Σ allowed / Σ reference. An hour has an order when solar depth > 0.02; a deep order when ≥ 0.40.
+  Counted per month over 11:00–16:00: case-A marked hours with an order (and, separately, those without an order but
+  with a day-ahead price ≤ 0 €); deep orders that the indication marked, over hours where it could be computed.
+- **UCE ↔ official gap.** Official gap = ADMIE's official monthly RES (Monthly Energy Mix) − Σ X-Ray solar, wind, small
+  hydro and biomass of the month; compared with Σ X-Ray UCE. Only months with every X-Ray day. Large hydro matches the
+  official figure exactly (April 2026: 336 GWh), so the two sources count the same way.
+- **Per day.** For a month with a report, the conclusion adds: marked hours with an order, of the rest those with a
+  price ≤ 0 €, and deep orders at hours the indication did not mark.
+- **Inputs.** Typed in the "Monthly ADMIE check" form; reports are read and discarded, only numbers are stored
+  (`data/validation/`). Every run recomputes all months, so a change of the indication rule shows on the card after a
+  run with no new figures.

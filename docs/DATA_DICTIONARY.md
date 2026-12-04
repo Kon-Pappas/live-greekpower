@@ -152,6 +152,9 @@ From ADMIE's `SystemRealizationSCADA` (transmission, per unit) and `RESMV` (medi
 | `data/manifest.json` | `generated`, `last_live` (`date`, `hr`, `fetched`, `source`), `next_update`, and the lists of available days: `live_days`, `xray_days`, `entsoe_days`, `analysis_days`. The page reads it first |
 | `data/records.json` | `hourly` and `daily`: per category the top five `{id, value}` (`id` = `2026-10-19` or `2026-10-19, 14:00`, where `14:00` is the stored `hr` 14, i.e. 13:00–14:00); `progression` (`daily`, `hourly`): how each #1 changed over time; `tracking_start` (`live`, `xray`) |
 | `data/live_raw.json` | the scraper's merge memory (raw records of yesterday and today); not read by the page |
+| `data/validation/official.json` | inputs of the monthly check (D73), typed in the "Monthly ADMIE check" form: `res_gwh` (month → official RES, GWh), `reports` (month → link of the curtailment report), `updated` |
+| `data/validation/orders/YYYY-MM.json` | from ADMIE's monthly curtailment report: `days` → `hr` (end hour) → `[solar, wind]` depth of the order = 1 − allowed / reference power, summed over stations; only hours that appear in the report. `report_url` (`null` for the seeded months) |
+| `data/validation/monthly.json` | results per month (writer: `monthly_check.py`): `curtail` (`flagged` = marked case-A hours 11:00–16:00, `with_order`, `with_order_or_neg`, `deep`, `deep_found`), `metered_gwh`, `uce_gwh`, `xray_days`, `days_in_month`, `res_official_gwh`, `gap_gwh` (only with a full month of X-Ray); `order_min` 0.02, `deep_min` 0.40 |
 
 ---
 

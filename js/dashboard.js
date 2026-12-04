@@ -26,6 +26,19 @@ const C = {
 const T = {
     en: {
         locale: 'en-GB', title: 'Greek Power Live',
+        // D73: κάρτα «Έλεγχος με τα επίσημα στοιχεία του ΑΔΜΗΕ» και επιβεβαίωση ανά ημέρα στο συμπέρασμα
+        chk: { title: 'Checked against ADMIE\'s official figures', sub: 'What the page shows as an indication or an estimate is compared every month with the official figures ADMIE publishes weeks later, and shown as it came out. Last month checked: {m}.',
+               cTitle: 'Possible curtailment of transmission RES, against ADMIE\'s orders', cSub: 'Of the hours the indication marked (11:00–16:00, with a surplus in ISP2), how many had a curtailment order; and how many of the deep curtailments (allowed output below 60%) it found.',
+               cOrder: 'Marked, with an order', cNeg: '+ no order, price ≤ 0 €', cDeep: 'Deep curtailments found',
+               cNote: 'The light part: hours without an order but with a price ≤ 0 €, probably a commercial curtailment that the orders do not record. Counting them, the indication is confirmed in {a}–{b}% of hours each month.',
+               cTipOrder: '{k} of {n} marked hours', cTipNeg: '{k} more hours with a price ≤ 0 €', cTipDeep: '{k} of {n} deep curtailments',
+               uTitle: 'UCE against the official monthly gap', uSub: 'ADMIE\'s official monthly RES minus what ADMIE meters hour by hour (solar, wind, small hydro, biomass): generation it adds without hourly metering. Next to it, the page\'s UCE for the same month.',
+               uGap: 'Official gap (ADMIE, monthly)', uUce: 'UCE of the page', uTipDiff: 'UCE {d} against the gap',
+               uNote: 'The difference (UCE − gap) is {a}–{b}% of the month\'s official RES: ADMIE\'s live estimate comes out slightly above its final figure. On UCE, a small part of the total, it shows as {c} to {d}.',
+               uPending: '{m}: ADMIE\'s official monthly RES have not been published yet.',
+               day: 'ADMIE\'s monthly report ({m}): a curtailment order in {k} of the {n} marked hours', dayNeg: '; {r} of the others had a price ≤ 0 €, probably a commercial curtailment', dayNone: 'ADMIE\'s monthly report ({m}) shows no curtailment order in the marked hours',
+               dayMiss: 'The report also records a deep curtailment (allowed output below 60%) at {h}, which the indication did not mark.', dayMissOnly: 'ADMIE\'s monthly report ({m}) records a deep curtailment (allowed output below 60%) at {h}, which the indication did not mark.',
+               day1: 'ADMIE\'s monthly report ({m}): a curtailment order in the only marked hour', day1Neg: '; the hour had a price ≤ 0 €, probably a commercial curtailment', dayNegOther: '; the other had a price ≤ 0 €, probably a commercial curtailment', dayNegOne: '; of the others, one had a price ≤ 0 €, probably a commercial curtailment', dayNegAll: '; the other {r} had a price ≤ 0 €, probably a commercial curtailment', dayNoneNeg: '; {r} of them had a price ≤ 0 €, probably a commercial curtailment', dayNoneNeg1: '; one of them had a price ≤ 0 €, probably a commercial curtailment', dayNoneNegAll: '; all had a price ≤ 0 €, probably a commercial curtailment' },
         an: { decProd: 'All generation', decProdShort: 'All', decAllShort: 'Clean', decTitleProd: 'All generation, hour by hour', decSubProd: 'Every source of the day together. Below zero, what takes energy out of the system (exports, battery charging, pumping); above zero, from the bottom up: the steady base (biomass, small hydro, CHP, small units), lignite, gas, imports, batteries, solar, wind and large hydro. Light shades are UCE estimates. The dashed line is domestic demand: what is above zero minus what is below it, exactly, every hour.', cogenP: 'CHP', bessDis: 'Battery discharge', bessChg: 'Battery charging', baseGroup: 'Steady base', baseNote: 'Steady base without lignite and gas (biomass, small hydro, CHP, small units): average {mw} MW, {pct}% of demand · lowest hour {min} MW.', sources: 'Sources', sinks: 'Out of the system', decAll: 'All clean energy', decUce: 'Unmetered only (UCE)', decUceShort: 'UCE only', decTitleAll: 'All clean energy, hour by hour', decSubAll: 'Metered by ADMIE (strong colours) and estimated by the UCE analysis (light shades); the dashed line is ADMIE live clean energy.', bigHydro: 'Large hydro', smallHydro: 'Small hydro', biomass: 'Biomass', windM: 'Wind (metered)', pvM: 'Solar (metered)', liveClean: 'ADMIE live clean', measured: 'Metered', estimated: 'Estimated (UCE)', gapTitle: 'What ENTSO-E does not publish', gapSub: 'ADMIE meters biomass and small hydro hour by hour; ENTSO-E gives no values for "Biomass" or "Hydro Run-of-river" for Greece (shown as n/e).', gapDay: 'The day', gapSince: 'Since', gapAvg: 'average', gapNe: 'ENTSO-E: n/e', gapTotal: 'Total', noLayers: 'Not computed for this day: day totals need every hour, and a value is missing from ADMIE\'s files.', missingLabel: 'Missing', cogenL: 'CHP', gapCap: 'installed according to ENTSO-E', rorNote: '312 MW "Run-of-river" according to ENTSO-E, of which 69 MW are Agras and Edessaios, which ADMIE meters as large hydro; ≈243 MW left for small hydro', gapUse: 'utilisation', otherRes: 'Other renewable', otherResNote: 'ADMIE has no matching category; what it includes is not known.', gapCapSrc: 'Installed capacity: ENTSO-E, Installed Capacity per Production Type, 2026.', sec: { day: 'The day', uce: 'Distribution (UCE)', isp: 'Schedule and curtailment', crete: 'Crete', entsoe: 'ENTSO-E', rec: 'Records' },  conclTitle: 'Conclusion of the day', conclSub: 'Written automatically from the day\'s data, the same way every day; the decomposition is a model estimate.',
               decTitle: 'What the unmetered generation is made of', decSub: 'UCE hour by hour, split by the model into low-voltage solar, distribution wind and small units; the rest is the difference between ADMIE\'s estimate and the model (it can be negative).',
               pv: 'Low-voltage solar (est.)', wind: 'Distribution wind (est.)', base: 'Small units (est.)', residual: 'Difference from model', uce: 'UCE (ADMIE)',
@@ -83,6 +96,18 @@ const T = {
     },
     el: {
         locale: 'el-GR', title: 'Greek Power Live',
+        chk: { title: 'Έλεγχος με τα επίσημα στοιχεία του ΑΔΜΗΕ', sub: 'Ό,τι η σελίδα δείχνει ως ένδειξη ή εκτίμηση συγκρίνεται κάθε μήνα με τα επίσημα στοιχεία που ο ΑΔΜΗΕ δημοσιεύει εβδομάδες αργότερα, και φαίνεται όπως βγήκε. Τελευταίος μήνας που ελέγχθηκε: {m}.',
+               cTitle: 'Πιθανή περικοπή ΑΠΕ μεταφοράς, απέναντι στις εντολές του ΑΔΜΗΕ', cSub: 'Από τις ώρες που σημείωσε η ένδειξη (11:00–16:00, με πλεόνασμα στο ISP2), πόσες είχαν εντολή περιορισμού· και πόσες από τις βαθιές περικοπές (επιτρεπόμενη παραγωγή κάτω από 60%) εντόπισε.',
+               cOrder: 'Ένδειξη με εντολή', cNeg: '+ χωρίς εντολή, τιμή ≤ 0 €', cDeep: 'Βαθιές περικοπές που εντοπίστηκαν',
+               cNote: 'Το ανοιχτό κομμάτι: ώρες χωρίς εντολή αλλά με τιμή ≤ 0 €, πιθανή εμπορική περικοπή που οι εντολές δεν καταγράφουν. Μετρώντας τες, η ένδειξη επιβεβαιώνεται στο {a}–{b}% των ωρών κάθε μήνα.',
+               cTipOrder: '{k} από {n} ώρες ένδειξης', cTipNeg: 'ακόμα {k} ώρες με τιμή ≤ 0 €', cTipDeep: '{k} από {n} βαθιές περικοπές',
+               uTitle: 'UCE απέναντι στο επίσημο μηνιαίο κενό', uSub: 'Οι επίσημες μηνιαίες ΑΠΕ του ΑΔΜΗΕ μείον όσες μετρά ο ΑΔΜΗΕ ωριαία (φ/β, αιολικά, μικρά υδροηλεκτρικά, βιομάζα): παραγωγή που προσθέτει χωρίς ωριαία μέτρηση. Δίπλα, το UCE της σελίδας για τον ίδιο μήνα.',
+               uGap: 'Επίσημο κενό (ΑΔΜΗΕ, μηνιαίο)', uUce: 'UCE της σελίδας', uTipDiff: 'UCE {d} σε σχέση με το κενό',
+               uNote: 'Η διαφορά (UCE − κενό) είναι {a}–{b}% των επίσημων ΑΠΕ του μήνα: η live εκτίμηση του ΑΔΜΗΕ βγαίνει λίγο πάνω από το τελικό του στοιχείο. Στο UCE, που είναι μικρό κομμάτι του συνόλου, φαίνεται ως {c} έως {d}.',
+               uPending: '{m}: οι επίσημες μηνιαίες ΑΠΕ του ΑΔΜΗΕ δεν έχουν δημοσιευτεί ακόμα.',
+               day: 'Μηνιαία αναφορά του ΑΔΜΗΕ ({m}): εντολή περιορισμού σε {k} από τις {n} ώρες της ένδειξης', dayNeg: '· από τις υπόλοιπες, {r} είχαν τιμή ≤ 0 €, πιθανή εμπορική περικοπή', dayNone: 'Η μηνιαία αναφορά του ΑΔΜΗΕ ({m}) δεν καταγράφει εντολή περιορισμού στις ώρες της ένδειξης',
+               dayMiss: 'Η αναφορά καταγράφει και βαθιά περικοπή (επιτρεπόμενη παραγωγή κάτω από 60%) στις {h}, που η ένδειξη δεν σημείωσε.', dayMissOnly: 'Η μηνιαία αναφορά του ΑΔΜΗΕ ({m}) καταγράφει βαθιά περικοπή (επιτρεπόμενη παραγωγή κάτω από 60%) στις {h}, που η ένδειξη δεν σημείωσε.',
+               day1: 'Μηνιαία αναφορά του ΑΔΜΗΕ ({m}): εντολή περιορισμού στη μοναδική ώρα της ένδειξης', day1Neg: '· η ώρα είχε τιμή ≤ 0 €, πιθανή εμπορική περικοπή', dayNegOther: '· η άλλη είχε τιμή ≤ 0 €, πιθανή εμπορική περικοπή', dayNegOne: '· από τις υπόλοιπες, μία είχε τιμή ≤ 0 €, πιθανή εμπορική περικοπή', dayNegAll: '· οι υπόλοιπες {r} είχαν τιμή ≤ 0 €, πιθανή εμπορική περικοπή', dayNoneNeg: '· {r} από αυτές είχαν τιμή ≤ 0 €, πιθανή εμπορική περικοπή', dayNoneNeg1: '· μία από αυτές είχε τιμή ≤ 0 €, πιθανή εμπορική περικοπή', dayNoneNegAll: '· όλες είχαν τιμή ≤ 0 €, πιθανή εμπορική περικοπή' },
         an: { decProd: 'Όλη η παραγωγή', decProdShort: 'Παραγωγή', decAllShort: 'Καθαρή', decTitleProd: 'Όλη η παραγωγή, ώρα προς ώρα', decSubProd: 'Όλες οι πηγές της ημέρας μαζί. Κάτω από το μηδέν όσα βγάζουν ενέργεια από το σύστημα (εξαγωγές, φόρτιση μπαταριών, άντληση)· πάνω από το μηδέν, από κάτω προς τα πάνω: η σταθερή βάση (βιομάζα, μικρά υδροηλεκτρικά, συμπαραγωγή, μικρές μονάδες), λιγνίτης, αέριο, εισαγωγές, μπαταρίες, φ/β, αιολικά και μεγάλα υδροηλεκτρικά. Οι ανοιχτές αποχρώσεις είναι εκτιμήσεις του UCE. Η διακεκομμένη γραμμή είναι η εγχώρια ζήτηση: όσα είναι πάνω από το μηδέν μείον όσα είναι κάτω, ακριβώς, κάθε ώρα.', cogenP: 'Συμπαραγωγή', bessDis: 'Εκφόρτιση μπαταριών', bessChg: 'Φόρτιση μπαταριών', baseGroup: 'Σταθερή βάση', baseNote: 'Σταθερή βάση χωρίς λιγνίτη και αέριο (βιομάζα, μικρά υδροηλεκτρικά, συμπαραγωγή, μικρές μονάδες): κατά μέσο όρο {mw} MW, το {pct}% της ζήτησης · χαμηλότερη ώρα {min} MW.', sources: 'Πηγές', sinks: 'Εκτός συστήματος', decAll: 'Όλη η καθαρή', decUce: 'Μόνο η μη μετρημένη (UCE)', decUceShort: 'Μόνο UCE', decTitleAll: 'Όλη η καθαρή ενέργεια, ώρα προς ώρα', decSubAll: 'Μετρημένη από τον ΑΔΜΗΕ (έντονα χρώματα) και εκτιμώμενη από την ανάλυση του UCE (ανοιχτές αποχρώσεις)· η διακεκομμένη γραμμή είναι η live καθαρή του ΑΔΜΗΕ.', bigHydro: 'Μεγάλα υδροηλεκτρικά', smallHydro: 'Μικρά υδροηλεκτρικά', biomass: 'Βιομάζα', windM: 'Αιολικά (μετρημένα)', pvM: 'Φ/β (μετρημένα)', liveClean: 'Live καθαρή ΑΔΜΗΕ', measured: 'Μετρημένα', estimated: 'Εκτιμώμενα (UCE)', gapTitle: 'Τι δεν δημοσιεύει η ENTSO-E', gapSub: 'Ο ΑΔΜΗΕ μετρά βιομάζα και μικρά υδροηλεκτρικά ώρα προς ώρα· η ENTSO-E δεν δίνει τιμές για «Biomass» ούτε για «Hydro Run-of-river» για την Ελλάδα (εμφανίζονται ως n/e).', gapDay: 'Η ημέρα', gapSince: 'Από', gapAvg: 'μέσος όρος', gapNe: 'ENTSO-E: n/e', gapTotal: 'Σύνολο', noLayers: 'Δεν υπολογίζεται για αυτή την ημέρα: τα ημερήσια σύνολα χρειάζονται όλες τις ώρες, και κάποια τιμή λείπει από τα αρχεία του ΑΔΜΗΕ.', missingLabel: 'Λείπει', cogenL: 'Συμπαραγωγή', gapCap: 'εγκατεστημένα κατά την ENTSO-E', rorNote: '312 MW «Run-of-river» κατά την ENTSO-E, εκ των οποίων 69 MW ο Άγρας και ο Εδεσσαίος, που ο ΑΔΜΗΕ μετρά στα μεγάλα υδροηλεκτρικά· για τα μικρά ≈243 MW', gapUse: 'αξιοποίηση', otherRes: 'Άλλες ΑΠΕ (Other renewable)', otherResNote: 'Ο ΑΔΜΗΕ δεν έχει αντίστοιχη κατηγορία· δεν είναι γνωστό τι περιλαμβάνει.', gapCapSrc: 'Εγκατεστημένη ισχύς: ENTSO-E, Installed Capacity per Production Type, 2026.', sec: { day: 'Η ημέρα', uce: 'Διανομή (UCE)', isp: 'Προγραμματισμός και περικοπές', crete: 'Κρήτη', entsoe: 'ENTSO-E', rec: 'Ρεκόρ' },  conclTitle: 'Το συμπέρασμα της ημέρας', conclSub: 'Γράφεται αυτόματα από τα δεδομένα της ημέρας, με τον ίδιο τρόπο κάθε μέρα· η ανάλυση είναι εκτίμηση μοντέλου.',
               decTitle: 'Από τι αποτελείται η παραγωγή που δεν μετριέται', decSub: 'Το UCE ώρα προς ώρα, χωρισμένο από το μοντέλο σε φ/β χαμηλής τάσης, αιολικά διανομής και μικρές μονάδες· το υπόλοιπο είναι η απόκλιση της εκτίμησης του ΑΔΜΗΕ από το μοντέλο (μπορεί να είναι αρνητική).',
               pv: 'Φ/β χαμηλής τάσης (εκτ.)', wind: 'Αιολικά διανομής (εκτ.)', base: 'Μικρές μονάδες (εκτ.)', residual: 'Απόκλιση από το μοντέλο', uce: 'UCE (ΑΔΜΗΕ)',
@@ -177,6 +202,7 @@ const METHOD = {
 <li><strong class="text-slate-200">Accuracy:</strong> Day totals are reliable; single hours are approximate.</li>
 <li><strong class="text-slate-200">Conclusion:</strong> The conclusion of the day is written with fixed sentences and the day's numbers, without interpretation. It is organised in sections (the day, distribution, schedule and curtailment, Crete, ENTSO-E, records).</li>
 <li><strong class="text-slate-200">Charts:</strong> the first chart shows all clean energy of the day, metered (strong colours) and estimated from UCE (light shades); the sum equals ADMIE live clean energy. The card "What ENTSO-E does not publish" shows the biomass and small hydro that ADMIE meters but ENTSO-E shows as n/e.</li>
+<li><strong class="text-slate-200">Checked against official figures:</strong> every month, when ADMIE publishes its report of RES curtailment orders and its monthly energy mix, the curtailment indication and UCE are compared with them; the results are in the card below the conclusion, as they came out.</li>
 </ul>
 <h3 class="mt-4 mb-2 text-xs font-bold text-acc-400" data-sec="records" style="scroll-margin-top:8px">Records</h3>
 <ul class="list-disc pl-5 space-y-2 text-slate-400">
@@ -225,6 +251,7 @@ const METHOD = {
 <li><strong class="text-slate-200">Possible curtailment of transmission RES (method):</strong> for each hour between 11:00 and 16:00, the ratio of transmission RES to distribution RES is compared with the same day's ratio at 09:00–10:00, corrected by the normal change of the last 30 days (hours with a day-ahead price above 20 €): one shared value for midday, its own for 15:00–16:00, because the ratio changes fast as the sun goes down. Why it stops at 16:00 (checked against the orders, April–October 2026): when it fires, there was an order in 74% of hours at 15:00–16:00, 62% at 16:00–17:00, 50% at 17:00–18:00 and 26% at 18:00–19:00 (midday 77–87%); from 16:00 on, distribution RES shrink and wind moves the ratio more than curtailment does. Comparing within the same day largely cancels changes in wind, which are slow. A fall of more than 15% is marked as possible curtailment; the curtailment may concern solar or wind parks, and the indicator does not tell them apart. The percentage in the conclusion of the Analysis tab is the depth of the fall: how far below the expected level transmission RES were (the largest of the marked hours). Checked against ADMIE's monthly reports of RES curtailment orders (per 15 minutes), May–September 2026: when it fires, there was an order about 8 times in 10; it finds about 8 in 10 deep curtailments (allowed output below 60% of capacity), fewer in months with curtailment almost every day. Limits: distribution stations above 400 kW also receive orders, so the indicator measures how much more transmission is cut; clouds over large parks can cause a similar fall. It is an indication, not an official figure.</li>
 <li><strong class="text-slate-200">Schedule (ISP2) and the indication:</strong> the "Energy Surplus" of ADMIE's ISP2 is read as in the BESS dashboard, hour by hour, and shifted from market time to Greek time (+1 hour). Checked against ADMIE's official orders, June–September 2026: indication with a surplus, an order in 83% of hours; indication without a surplus, rare (4 hours) and usually without an order; surplus without an indication, often a shallow curtailment (deep in only 13%). October 2026: indication with a surplus, an order in 74% of hours, and all the others were hours with a price ≤ 0 €, so probably a commercial curtailment that the orders do not record; 64% of deep curtailments were found (May–September about 79%). In months with orders almost every day the indicator misses more, because distribution or the reference hour is cut as well; no indication does not mean no curtailment. ISP2 is the previous night's schedule; actual operation can differ. Available on the page from the morning X-Ray (10:15).</li>
 
+<li id="m-check" style="scroll-margin-top:8px"><strong class="text-slate-200">Checked against ADMIE's official figures:</strong> two comparisons per month, once ADMIE has published the figures (usually several weeks after the month ends). (a) Possible curtailment: from ADMIE's monthly report of RES injection limitations (per 15 minutes and station), each hour gets the depth of the order for solar parks: how far the allowed output was below the reference power. An hour with an order is one with allowed output below 98%; a deep curtailment, below 60%. The hours 11:00–16:00 that the indication marked with a surplus in ISP2 are counted: how many had an order (and how many, counting also the hours with a price ≤ 0 €, probably a commercial curtailment that the orders do not record), and how many of the deep curtailments the indication found. (b) UCE: ADMIE's official monthly RES (Monthly Energy Mix, "Renewable Sources") minus what ADMIE meters hour by hour (solar, wind, small hydro and biomass, from the X-Ray files) give the official gap: generation ADMIE adds without hourly metering. The month's UCE is the page's estimate of the same part, built from ADMIE's live figures. Large hydro matches the official monthly figure exactly (April 2026: 336 = 336 GWh), so the comparison holds; the live RES come out a few per cent above the official monthly figure, which shows much larger on UCE because UCE is a small part of the total. The reports are not stored on the page; only the resulting numbers are kept. When a month has a report, the conclusion of each of its days also says how many of the marked hours were confirmed.</li>
 </ul>
 <h3 class="mt-4 mb-2 text-xs font-bold text-acc-400" data-sec="records" style="scroll-margin-top:8px">Records</h3>
 <ul class="list-disc pl-5 space-y-2 text-slate-400">
@@ -266,6 +293,7 @@ const METHOD = {
 <li><strong class="text-slate-200">Ακρίβεια:</strong> Τα σύνολα της ημέρας είναι αξιόπιστα· οι μεμονωμένες ώρες είναι προσεγγιστικές.</li>
 <li><strong class="text-slate-200">Συμπέρασμα:</strong> Το συμπέρασμα της ημέρας γράφεται με σταθερές προτάσεις και τους αριθμούς της ημέρας, χωρίς ερμηνεία. Οργανώνεται σε ενότητες (η ημέρα, διανομή, προγραμματισμός και περικοπές, Κρήτη, ENTSO-E, ρεκόρ).</li>
 <li><strong class="text-slate-200">Διαγράμματα:</strong> το πρώτο διάγραμμα δείχνει όλη την καθαρή ενέργεια της ημέρας, μετρημένη (έντονα χρώματα) και εκτιμώμενη από το UCE (ανοιχτές αποχρώσεις)· το άθροισμα ισούται με τη live καθαρή του ΑΔΜΗΕ. Το κουτί «Τι δεν δημοσιεύει η ENTSO-E» δείχνει τη βιομάζα και τα μικρά υδροηλεκτρικά που μετρά ο ΑΔΜΗΕ αλλά η ENTSO-E εμφανίζει ως n/e.</li>
+<li><strong class="text-slate-200">Έλεγχος με τα επίσημα στοιχεία:</strong> κάθε μήνα, όταν ο ΑΔΜΗΕ δημοσιεύει την αναφορά των εντολών περιορισμού ΑΠΕ και το μηνιαίο ενεργειακό μείγμα, η ένδειξη περικοπής και το UCE συγκρίνονται με αυτά· τα αποτελέσματα φαίνονται στην κάρτα κάτω από το συμπέρασμα, όπως βγήκαν.</li>
 </ul>
 <h3 class="mt-4 mb-2 text-xs font-bold text-acc-400" data-sec="records" style="scroll-margin-top:8px">Ρεκόρ</h3>
 <ul class="list-disc pl-5 space-y-2 text-slate-400">
@@ -314,6 +342,7 @@ const METHOD = {
 <li><strong class="text-slate-200">Πιθανή περικοπή ΑΠΕ μεταφοράς (μέθοδος):</strong> για κάθε ώρα 11:00–16:00, ο λόγος ΑΠΕ μεταφοράς / ΑΠΕ διανομής συγκρίνεται με τον λόγο της ίδιας ημέρας στις 09:00–10:00, διορθωμένο με τη φυσιολογική αναλογία των τελευταίων 30 ημερών (ώρες με τιμή επόμενης ημέρας > 20 €)· για το μεσημέρι μία κοινή αναλογία, για τις 15:00–16:00 δική της, γιατί ο λόγος αλλάζει γρήγορα όσο πέφτει ο ήλιος. Γιατί σταματά στις 16:00 (έλεγχος με τις εντολές, Απρίλιος–Οκτώβριος 2026): όταν σημαίνει, υπήρχε εντολή στο 74% των ωρών στις 15:00–16:00, στο 62% στις 16:00–17:00, στο 50% στις 17:00–18:00 και στο 26% στις 18:00–19:00 (μεσημέρι 77–87%)· από τις 16:00 και μετά οι ΑΠΕ της διανομής λιγοστεύουν και τον λόγο τον κινούν περισσότερο τα αιολικά παρά η περικοπή. Η σύγκριση μέσα στην ίδια ημέρα ακυρώνει σε μεγάλο βαθμό τις αλλαγές των αιολικών, που είναι αργές. Πτώση πάνω από 15% σημειώνεται ως πιθανή περικοπή· η περικοπή μπορεί να αφορά φ/β ή αιολικά πάρκα, και η ένδειξη δεν τα ξεχωρίζει. Το ποσοστό στο συμπέρασμα του tab Ανάλυση είναι το βάθος της πτώσης: πόσο κάτω από το αναμενόμενο ήταν οι ΑΠΕ μεταφοράς (η μεγαλύτερη από τις ώρες που σημειώθηκαν). Έλεγχος με τις μηνιαίες αναφορές περιορισμών ΑΠΕ του ΑΔΜΗΕ (ανά 15λεπτο), Μάιος–Σεπτέμβριος 2026: όταν σημαίνει, υπήρχε εντολή περίπου 8 φορές στις 10· εντοπίζει περίπου 8 στις 10 βαθιές περικοπές (επιτρεπόμενη παραγωγή κάτω από 60% της ισχύος), λιγότερες σε μήνες με περικοπές σχεδόν κάθε μέρα. Περιορισμοί: εντολές λαμβάνουν και σταθμοί της διανομής άνω των 400 kW, οπότε ο δείκτης μετρά πόσο περισσότερο περικόπτεται η μεταφορά· σύννεφα πάνω από μεγάλα πάρκα μπορούν να δώσουν παρόμοια πτώση. Είναι ένδειξη, όχι επίσημο στοιχείο.</li>
 <li><strong class="text-slate-200">Προγραμματισμός (ISP2) και ένδειξη:</strong> το πλεόνασμα («Energy Surplus») του ISP2 του ΑΔΜΗΕ διαβάζεται όπως στο BESS dashboard, ανά ώρα, και μετατρέπεται από ώρα αγοράς σε ώρα Ελλάδας (+1 ώρα). Έλεγχος με τις επίσημες εντολές του ΑΔΜΗΕ, Ιούνιος–Σεπτέμβριος 2026: ένδειξη μαζί με πλεόνασμα, εντολή στο 83% των ωρών· ένδειξη χωρίς πλεόνασμα, σπάνια (4 ώρες) και συνήθως χωρίς εντολή· πλεόνασμα χωρίς ένδειξη, συχνά ρηχή περικοπή (βαθιά μόνο στο 13%). Οκτώβριος 2026: ένδειξη μαζί με πλεόνασμα, εντολή στο 74% των ωρών, και οι υπόλοιπες ήταν όλες ώρες με τιμή ≤ 0 €, άρα πιθανή εμπορική περικοπή που οι εντολές δεν καταγράφουν· εντοπίστηκε το 64% των βαθιών περικοπών (Μάιος–Σεπτέμβριος περίπου 79%). Σε μήνες με εντολές σχεδόν κάθε μέρα η ένδειξη χάνει περισσότερες, γιατί κόβεται και η διανομή ή η ώρα αναφοράς· η απουσία ένδειξης δεν σημαίνει απουσία περικοπής. Το ISP2 είναι πρόγραμμα της προηγούμενης νύχτας· η πραγματική λειτουργία μπορεί να διαφέρει. Διαθέσιμο στη σελίδα από το πρωινό X-Ray (10:15).</li>
 
+<li id="m-check" style="scroll-margin-top:8px"><strong class="text-slate-200">Έλεγχος με τα επίσημα στοιχεία του ΑΔΜΗΕ:</strong> δύο συγκρίσεις ανά μήνα, όταν ο ΑΔΜΗΕ έχει δημοσιεύσει τα στοιχεία (συνήθως μερικές εβδομάδες μετά το τέλος του μήνα). (α) Πιθανή περικοπή: από τη μηνιαία αναφορά περιορισμών έγχυσης ΑΠΕ του ΑΔΜΗΕ (ανά 15λεπτο και σταθμό) υπολογίζεται για κάθε ώρα το βάθος της εντολής στα φ/β πάρκα: πόσο κάτω από την ισχύ αναφοράς ήταν η επιτρεπόμενη παραγωγή. Ώρα με εντολή είναι όταν η επιτρεπόμενη παραγωγή είναι κάτω από 98%· βαθιά περικοπή, κάτω από 60%. Μετριούνται οι ώρες 11:00–16:00 που η ένδειξη σημείωσε μαζί με πλεόνασμα στο ISP2: πόσες είχαν εντολή (και πόσες, μετρώντας και τις ώρες με τιμή ≤ 0 €, πιθανή εμπορική περικοπή που οι εντολές δεν καταγράφουν), και πόσες από τις βαθιές περικοπές εντόπισε η ένδειξη. (β) UCE: οι επίσημες μηνιαίες ΑΠΕ του ΑΔΜΗΕ (Monthly Energy Mix, «Renewable Sources») μείον όσες μετρά ο ΑΔΜΗΕ ωριαία (φ/β, αιολικά, μικρά υδροηλεκτρικά και βιομάζα, από τα αρχεία του X-Ray) δίνουν το επίσημο κενό: την παραγωγή που ο ΑΔΜΗΕ προσθέτει χωρίς ωριαία μέτρηση. Το UCE του μήνα είναι η εκτίμηση της σελίδας για το ίδιο κομμάτι, από τα live στοιχεία του ΑΔΜΗΕ. Τα μεγάλα υδροηλεκτρικά συμφωνούν ακριβώς με το επίσημο μηνιαίο (Απρίλιος 2026: 336 = 336 GWh), άρα η σύγκριση στέκει· οι live ΑΠΕ βγαίνουν λίγο πάνω από το επίσημο μηνιαίο, κάτι που στο UCE φαίνεται πολύ μεγαλύτερο, γιατί το UCE είναι μικρό κομμάτι του συνόλου. Οι αναφορές δεν αποθηκεύονται στη σελίδα· κρατιούνται μόνο τα νούμερα που προκύπτουν. Όταν ένας μήνας έχει αναφορά, το συμπέρασμα κάθε ημέρας του γράφει και πόσες από τις ώρες της ένδειξης επιβεβαιώθηκαν.</li>
 </ul>
 <h3 class="mt-4 mb-2 text-xs font-bold text-acc-400" data-sec="records" style="scroll-margin-top:8px">Ρεκόρ</h3>
 <ul class="list-disc pl-5 space-y-2 text-slate-400">
@@ -650,7 +679,7 @@ function applyStaticText() {
         flowsTitle: x.flowsTitle, flowsSub: x.flowsSub, flowsLink: x.flowsLink, sourceLabel: x.sourceLabel, supplyRankTitle: x.supplyTitle, usesRankTitle: x.usesTitle,
         dispatchTitle: x.dispatchTitle, dispatchSub: x.dispatchSub, cleanIntro: x.cleanIntro,
         boxVarTitle: x.boxVar, boxUceTitle: x.boxUce, boxBaseTitle: x.boxBase,
-        xrayTitle: x.xrayTitle, xraySub: x.xraySub, reconTitle: x.reconTitle, gapTitle: x.gapTitle, gapSub: x.gapSub, anConclTitle: x.an.conclTitle, anConclSub: x.an.conclSub, anDecTitle: x.an.decTitle, anDecSub: x.an.decSub, anMore: x.methodLink, anLoadTitle: x.an.loadTitle, anLoadSub: x.an.loadSub, anResTitle: x.an.resTitle, anResSub: x.an.resSub, anCalTitle: x.an.calTitle, anCalSub: x.an.calSub, mcpTitle: x.mcpTitle, cleanMore: x.methodLink, gapMore: x.methodLink, recProgTitle: x.recProgTitle, recHourlySub: x.recHourlySub, recDailySub: x.recDailySub, recTopTitle: x.recTopTitle, recModalClose: x.close, loadChartTitle: x.loadTitle, loadChartSub: x.loadSub,
+        xrayTitle: x.xrayTitle, xraySub: x.xraySub, reconTitle: x.reconTitle, gapTitle: x.gapTitle, gapSub: x.gapSub, anConclTitle: x.an.conclTitle, anConclSub: x.an.conclSub, anDecTitle: x.an.decTitle, anDecSub: x.an.decSub, anMore: x.methodLink, chkMore: x.methodLink, anLoadTitle: x.an.loadTitle, anLoadSub: x.an.loadSub, anResTitle: x.an.resTitle, anResSub: x.an.resSub, anCalTitle: x.an.calTitle, anCalSub: x.an.calSub, mcpTitle: x.mcpTitle, cleanMore: x.methodLink, gapMore: x.methodLink, recProgTitle: x.recProgTitle, recHourlySub: x.recHourlySub, recDailySub: x.recDailySub, recTopTitle: x.recTopTitle, recModalClose: x.close, loadChartTitle: x.loadTitle, loadChartSub: x.loadSub,
         recHourlyTitle: x.recHourly, recDailyTitle: x.recDaily, modalTitle: x.modalTitle, modalCloseBtn: x.close,
         loadTitle: x.load.title, loadGroup1: x.load.g1, loadGroup2: x.load.g2, loadReady: x.load.ready
     };
@@ -675,7 +704,7 @@ async function setLang(lang) {
 // η εναλλαγή Σύντομη | Αναλυτική κρατά την ενότητα· Esc κλείνει, το Tab κυκλώνει μέσα στο παράθυρο,
 // το focus επιστρέφει σε ό,τι το άνοιξε· η σελίδα από πίσω δεν κυλάει.
 let methodologyView = 'short', methodologyOpener = null, methodOpenSec = null, methodOpenScroll = 0;
-const ANCHOR_SECTION = { 'm-uce': 'clean', 'm-entsoe': 'clean', 'm-layers': 'clean', 'm-analysis': 'analysis' };
+const ANCHOR_SECTION = { 'm-uce': 'clean', 'm-entsoe': 'clean', 'm-layers': 'clean', 'm-analysis': 'analysis', 'm-check': 'analysis' };
 const TAB_SECTION = { live: 'live', daily: 'daily', clean: 'clean', analysis: 'analysis', records: 'records' };
 function renderMethodologyBody() {
     const x = t();
@@ -1482,13 +1511,24 @@ async function renderAnalysis() {
     // D62: ενότητες με τίτλο και χρωματιστή «ράχη» (χρώμα του θέματος στα διαγράμματα)· παλιά αρχεία: απλές παράγραφοι
     const G = A.conclusion_sections && A.conclusion_sections[S.lang];
     const COL = { day: '#e2e8f0', uce: C.resNet, isp: C.curtail, crete: C_AN.crete, entsoe: '#94a3b8', rec: '#d946ef' };
-    $('anConclusion').innerHTML = G
-        ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${G.map((g) => `
+    // D73: για μήνες με αναφορά του ΑΔΜΗΕ, μία πρόταση επιβεβαίωσης στην ενότητα «Προγραμματισμός και περικοπές»
+    const dayChk = G ? await checkDay(S.anDate) : '';
+    let GG = G;
+    if (G && dayChk) {
+        GG = G.map((g) => ({ k: g.k, ps: g.ps.slice() }));
+        const gi = GG.find((g) => g.k === 'isp');
+        if (gi) gi.ps.push(dayChk);
+        else { let at = 0; GG.forEach((g, i) => { if (g.k === 'day' || g.k === 'uce') at = i + 1; }); GG.splice(at, 0, { k: 'isp', ps: [dayChk] }); }
+    }
+    $('anConclusion').innerHTML = GG
+        ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${GG.map((g) => `
             <div class="pl-3 border-l-2 ${g.k === 'day' ? 'md:col-span-2' : ''}" style="border-color:${COL[g.k] || '#94a3b8'}">
                 <div class="text-[11px] font-semibold mb-1" style="color:${COL[g.k] || '#94a3b8'}">${esc(a.sec[g.k] || '')}</div>
                 ${g.ps.map((p) => `<p class="text-sm text-slate-200 leading-relaxed">${esc(p)}</p>`).join('')}
             </div>`).join('')}</div>`
         : (A.conclusion[S.lang] || []).map((p) => `<p>${esc(p)}</p>`).join('');
+
+    renderCheck().catch((e) => console.warn('check', e));
 
     // 2. Ανάλυση UCE ώρα προς ώρα · D63: ή όλη η καθαρή ενέργεια (μετρημένη + εκτιμώμενη)
     const D = A.uce_decomposition;
@@ -1747,6 +1787,122 @@ async function renderAnalysis() {
             }
         });
     }
+}
+
+// ---------------------------------------------------------------------
+// D73: έλεγχος με τα επίσημα στοιχεία του ΑΔΜΗΕ (μηνιαίος, data/validation/)
+// ---------------------------------------------------------------------
+const monthDate = (m) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1, 15));
+const monthLong = (m) => new Intl.DateTimeFormat(t().locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(monthDate(m));
+function hoursLabel(hrs) {   // [12, 13, 15] → «11:00–13:00, 14:00–15:00»
+    const out = []; let a = null, b = null;
+    hrs.slice().sort((p, q) => p - q).forEach((h) => { if (b !== null && h === b + 1) b = h; else { if (a !== null) out.push([a, b]); a = b = h; } });
+    if (a !== null) out.push([a, b]);
+    return out.map(([p, q]) => `${pad(p - 1)}:00–${pad(q)}:00`).join(', ');
+}
+async function checkDay(iso) {
+    if (!iso) return '';
+    const m = iso.slice(0, 7);
+    const O = await getJSON(`validation/orders/${m}`);
+    if (!O || !O.days) return '';
+    const LV = await getLive(iso);
+    if (!LV || !LV.hours) return '';
+    const c = t().chk, Od = O.days[iso] || {}, mn = monthLong(m);
+    const pv = (hr) => ((Od[String(hr)] || [0])[0] || 0);
+    const H = LV.hours.filter((h) => h.has_data && h.hr >= 12 && h.hr <= 16);
+    const isF = (h) => !!(h.curtail_hint && h.curtail_hint.flag);
+    const F = H.filter(isF);
+    const miss = H.filter((h) => !isF(h) && pv(h.hr) >= 0.4).map((h) => h.hr);
+    const neg = (h) => h.dam_price !== null && h.dam_price !== undefined && h.dam_price <= 0;
+    if (!F.length) return miss.length ? c.dayMissOnly.replace('{m}', mn).replace('{h}', hoursLabel(miss)) : '';
+    const n = F.length, k = F.filter((h) => pv(h.hr) > 0.02).length, r = F.filter((h) => !(pv(h.hr) > 0.02) && neg(h)).length;
+    let s;
+    if (n === 1) s = (k ? c.day1 : c.dayNone).replace('{m}', mn) + (!k && r ? c.day1Neg : '');
+    else if (!k) s = c.dayNone.replace('{m}', mn) + (!r ? '' : r === n ? c.dayNoneNegAll : r === 1 ? c.dayNoneNeg1 : c.dayNoneNeg.replace('{r}', r));
+    else {
+        const rest = n - k;
+        s = c.day.replace('{m}', mn).replace('{k}', k).replace('{n}', n) +
+            (!r ? '' : rest === 1 ? c.dayNegOther : r === rest ? c.dayNegAll.replace('{r}', r) : r === 1 ? c.dayNegOne : c.dayNeg.replace('{r}', r));
+    }
+    return s + '.' + (miss.length ? ' ' + c.dayMiss.replace('{h}', hoursLabel(miss)) : '');
+}
+async function renderCheck() {
+    const V = await getJSON('validation/monthly');
+    const Ms = (V && V.months) || [];
+    $('chkCard').classList.toggle('hidden', !Ms.length);
+    if (!Ms.length) return;
+    const x = t(), c = x.chk;
+    const years = new Set(Ms.map((r) => r.month.slice(0, 4)));
+    const mShort = (m) => new Intl.DateTimeFormat(x.locale, { month: 'short', timeZone: 'UTC' }).format(monthDate(m)) + (years.size > 1 ? ` ’${m.slice(2, 4)}` : '');
+    const pct = (k, n) => (n ? (100 * k) / n : null);
+    const sgn = (v) => `${v > 0 ? '+' : ''}${fmt(v, 0)}%`;
+    const last = Ms.filter((r) => r.curtail || r.gap_gwh !== undefined).map((r) => r.month).pop();
+    $('chkTitle').textContent = c.title;
+    $('chkSub').textContent = c.sub.replace('{m}', last ? monthLong(last) : '–');
+
+    // 1. Ένδειξη περικοπής ↔ εντολές
+    const R = Ms.filter((r) => r.curtail && r.curtail.flagged);
+    const cu = (r) => r.curtail;
+    $('chkCTitle').textContent = c.cTitle; $('chkCSub').textContent = c.cSub;
+    upsertChart('chkCChart', {
+        type: 'bar',
+        data: {
+            labels: R.map((r) => mShort(r.month)),
+            datasets: [
+                { label: c.cOrder, data: R.map((r) => pct(cu(r).with_order, cu(r).flagged)), backgroundColor: C.curtail, stack: 'o', borderRadius: 2 },
+                { label: c.cNeg, data: R.map((r) => pct(cu(r).with_order_or_neg - cu(r).with_order, cu(r).flagged)), backgroundColor: '#ffedd5', stack: 'o', borderRadius: 2 },
+                { label: c.cDeep, data: R.map((r) => pct(cu(r).deep_found, cu(r).deep)), backgroundColor: C.curtailOther, stack: 'd', borderRadius: 2 }
+            ]
+        },
+        options: {
+            scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, min: 0, max: 100, ticks: { callback: (v) => `${v}%` } } },
+            plugins: {
+                legend: { position: 'bottom' },
+                tooltip: { callbacks: {
+                    title: (it) => monthLong(R[it[0].dataIndex].month),
+                    label: (it) => {
+                        const q = cu(R[it.dataIndex]);
+                        const txt = it.datasetIndex === 0 ? c.cTipOrder.replace('{k}', q.with_order).replace('{n}', q.flagged)
+                            : it.datasetIndex === 1 ? c.cTipNeg.replace('{k}', q.with_order_or_neg - q.with_order)
+                            : c.cTipDeep.replace('{k}', q.deep_found).replace('{n}', q.deep);
+                        return ` ${it.dataset.label}: ${fmt(it.raw, 0)}% (${txt})`;
+                    } } }
+            }
+        }
+    });
+    const conf = R.map((r) => pct(cu(r).with_order_or_neg, cu(r).flagged));
+    $('chkCNote').textContent = conf.length ? c.cNote.replace('{a}', fmt(Math.min(...conf), 0)).replace('{b}', fmt(Math.max(...conf), 0)) : '';
+
+    // 2. UCE ↔ επίσημο μηνιαίο κενό (μόνο μήνες με πλήρες X-Ray)
+    const U = Ms.filter((r) => r.xray_days && r.xray_days === r.days_in_month);
+    const hasGap = (r) => r.gap_gwh !== undefined && r.gap_gwh !== null;
+    $('chkUTitle').textContent = c.uTitle; $('chkUSub').textContent = c.uSub;
+    upsertChart('chkUChart', {
+        type: 'bar',
+        data: {
+            labels: U.map((r) => mShort(r.month)),
+            datasets: [
+                { label: c.uGap, data: U.map((r) => (hasGap(r) ? r.gap_gwh : null)), backgroundColor: C_AN.base, borderRadius: 2 },
+                { label: c.uUce, data: U.map((r) => r.uce_gwh), backgroundColor: C.resNet, borderRadius: 2 }
+            ]
+        },
+        options: {
+            scales: { x: { grid: { display: false } }, y: { beginAtZero: true, title: { display: true, text: 'GWh' }, ticks: { callback: (v) => fmt(v) } } },
+            plugins: {
+                legend: { position: 'bottom' },
+                tooltip: { callbacks: {
+                    title: (it) => monthLong(U[it[0].dataIndex].month),
+                    label: (it) => ` ${it.dataset.label}: ${fmt(it.raw, 0)} GWh`,
+                    afterBody: (it) => { const r = U[it[0].dataIndex]; return hasGap(r) ? c.uTipDiff.replace('{d}', sgn(100 * (r.uce_gwh / r.gap_gwh - 1))) : ''; }
+                } }
+            }
+        }
+    });
+    const G2 = U.filter(hasGap);
+    const share = G2.map((r) => (100 * (r.uce_gwh - r.gap_gwh)) / r.res_official_gwh), rel = G2.map((r) => 100 * (r.uce_gwh / r.gap_gwh - 1));
+    const pend = U.filter((r) => !hasGap(r)).map((r) => c.uPending.replace('{m}', monthLong(r.month)));
+    $('chkUNote').textContent = [G2.length ? c.uNote.replace('{a}', fmt(Math.min(...share), 0)).replace('{b}', fmt(Math.max(...share), 0))
+        .replace('{c}', sgn(Math.min(...rel))).replace('{d}', sgn(Math.max(...rel))) : '', ...pend].filter(Boolean).join(' ');
 }
 
 async function renderAll() {
