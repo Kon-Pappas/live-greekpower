@@ -1,0 +1,22 @@
+name: Probe ADMIE file types
+
+# D73: έλεγχος αν ο ΑΔΜΗΕ δίνει τις μηνιαίες αναφορές περικοπών ΑΠΕ μέσω api.
+# ΔΕΝ γράφει τίποτα στο repo· μόνο log.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+      - run: pip install requests
+      - name: Probe
+        run: python -u probe_files.py
