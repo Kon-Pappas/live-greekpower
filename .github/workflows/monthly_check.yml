@@ -1,0 +1,71 @@
+name: Monthly ADMIE check
+
+# D73: ο μηνιαίος έλεγχος της σελίδας με τα επίσημα στοιχεία του ΑΔΜΗΕ (κάρτα στο tab Ανάλυση).
+# Συμπληρώνεις ό,τι έχει βγει· τα κενά πεδία μένουν όπως ήταν. Η αναφορά κατεβαίνει, διαβάζεται και δεν
+# αποθηκεύεται· στο repo μένουν μόνο νούμερα (data/validation/).
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'Μήνας (YYYY-MM, π.χ. 2026-10)'
+        required: true
+        default: ''
+      res_gwh:
+        description: 'ΑΠΕ του μήνα σε GWh (Monthly Energy Mix, «Renewable Sources») · κενό αν δεν βγήκε'
+        required: false
+        default: ''
+      report_url:
+        description: 'Link της αναφοράς περικοπών ΑΠΕ (xlsx ή html) · κενό αν δεν βγήκε'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape-live
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests openpyxl
+
+      - name: Check
+        env:
+          CHECK_MONTH: ${{ github.event.inputs.month }}
+          RES_GWH: ${{ github.event.inputs.res_gwh }}
+          REPORT_URL: ${{ github.event.inputs.report_url }}
+        run: python -u monthly_check.py
+
+      - name: Commit and push changes
+        env:
+          CHECK_MONTH: ${{ github.event.inputs.month }}
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add -A data/validation
+          if git diff --staged --quiet; then
+            echo "Καμία αλλαγή."
+            exit 0
+          fi
+          git commit -m "Μηνιαίος έλεγχος ΑΔΜΗΕ: $CHECK_MONTH"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            echo "Push απέτυχε (προσπάθεια $i), νέα δοκιμή σε 10s..."
+            sleep 10
+          done
+          exit 1
