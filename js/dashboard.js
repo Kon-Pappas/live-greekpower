@@ -33,7 +33,7 @@ const T = {
                cNote: 'The light part: hours without an order but with a price ≤ 0 €, probably a commercial curtailment that the orders do not record. Counting them, the indication is confirmed in {a}–{b}% of hours each month.',
                cTipOrder: '{k} of {n} marked hours', cTipNeg: '{k} more hours with a price ≤ 0 €', cTipDeep: '{k} of {n} deep curtailments',
                uTitle: 'Distribution RES: ADMIE live against the official monthly figure', uSub: 'Distribution RES as ADMIE gives them live, hour by hour, summed over the month, against the "Network RES" of ADMIE\'s Monthly Energy Bulletin. UCE is the part of distribution that is not metered hourly, so it inherits this difference.',
-               uOff: 'Official (ADMIE Monthly Energy Bulletin)', uLive: 'ADMIE live', uTipDiff: 'live {d} against the official figure', uTipSys: 'Transmission: live {l} · official {o} GWh ({d})',
+               uOff: 'Official (ADMIE Monthly Energy Bulletin)', uLive: 'ADMIE live', uTipDiff: 'live {d} against the official figure', uTipSys: 'Transmission: live {l} · official {o} GWh ({d})', uDiffL: 'Live against official', uSysL: 'Transmission, live / official',
                uNote: 'ADMIE\'s live estimate of distribution RES comes out {s1} to {s2} above its own final figure; all of this difference ends up in UCE, which is why UCE is high as a monthly number. In transmission, live and official agree: {t1} to {t2} (without the cogeneration of dispatchable units, about {chp} GWh a month, which the Bulletin counts in system RES and the live figures do not).',
                uPending: '{m}: ADMIE\'s Monthly Energy Bulletin is not out yet.',
                decNote: 'The estimated parts (low-voltage solar, distribution wind, small units) split ADMIE\'s live estimate of generation that is not metered hourly. ADMIE itself revises it down later: in the months checked ({ms}), its Monthly Energy Bulletin shows {a}–{b}% less than the month\'s UCE. Read them as shape and order of magnitude, not as exact numbers.', decNoteM: ' {m}: {p}% less.',
@@ -104,7 +104,7 @@ const T = {
                cNote: 'Το ανοιχτό κομμάτι: ώρες χωρίς εντολή αλλά με τιμή ≤ 0 €, πιθανή εμπορική περικοπή που οι εντολές δεν καταγράφουν. Μετρώντας τες, η ένδειξη επιβεβαιώνεται στο {a}–{b}% των ωρών κάθε μήνα.',
                cTipOrder: '{k} από {n} ώρες ένδειξης', cTipNeg: 'ακόμα {k} ώρες με τιμή ≤ 0 €', cTipDeep: '{k} από {n} βαθιές περικοπές',
                uTitle: 'ΑΠΕ διανομής: live ΑΔΜΗΕ απέναντι στο επίσημο μηνιαίο', uSub: 'Οι ΑΠΕ της διανομής όπως τις δίνει ο ΑΔΜΗΕ live, ώρα προς ώρα, αθροισμένες στον μήνα, απέναντι στις «ΑΠΕ Δικτύου» του Μηνιαίου Δελτίου Ενέργειας του ΑΔΜΗΕ. Το UCE είναι το κομμάτι της διανομής που δεν μετριέται ωριαία, άρα κληρονομεί αυτή τη διαφορά.',
-               uOff: 'Επίσημο (Μηνιαίο Δελτίο ΑΔΜΗΕ)', uLive: 'Live ΑΔΜΗΕ', uTipDiff: 'live {d} σε σχέση με το επίσημο', uTipSys: 'Μεταφορά: live {l} · επίσημο {o} GWh ({d})',
+               uOff: 'Επίσημο (Μηνιαίο Δελτίο ΑΔΜΗΕ)', uLive: 'Live ΑΔΜΗΕ', uTipDiff: 'live {d} σε σχέση με το επίσημο', uTipSys: 'Μεταφορά: live {l} · επίσημο {o} GWh ({d})', uDiffL: 'Live απέναντι στο επίσημο', uSysL: 'Μεταφορά, live / επίσημο',
                uNote: 'Η live εκτίμηση των ΑΠΕ διανομής βγαίνει {s1} έως {s2} πάνω από το τελικό νούμερο του ΑΔΜΗΕ· όλη αυτή η διαφορά καταλήγει στο UCE, που γι\' αυτό είναι ψηλό ως μηνιαίο νούμερο. Στη μεταφορά, live και επίσημο συμφωνούν: {t1} έως {t2} (χωρίς τη συμπαραγωγή κατανεμόμενων μονάδων, περίπου {chp} GWh τον μήνα, που το Δελτίο μετρά στις ΑΠΕ Συστήματος αλλά τα live στοιχεία όχι).',
                uPending: '{m}: το Μηνιαίο Δελτίο Ενέργειας του ΑΔΜΗΕ δεν έχει βγει ακόμα.',
                decNote: 'Τα εκτιμώμενα κομμάτια (φ/β χαμηλής τάσης, αιολικά διανομής, μικρές μονάδες) μοιράζουν τη live εκτίμηση του ΑΔΜΗΕ για παραγωγή που δεν μετριέται ωριαία. Ο ίδιος ο ΑΔΜΗΕ τη διορθώνει αργότερα προς τα κάτω: τους μήνες που ελέγχθηκαν ({ms}), το Μηνιαίο Δελτίο Ενέργειας δείχνει {a}–{b}% λιγότερη από το UCE του μήνα. Διαβάστε τα ως σχήμα και τάξη μεγέθους, όχι ως ακριβή νούμερα.', decNoteM: ' {m}: {p}% λιγότερη.',
@@ -785,6 +785,11 @@ function tipRow(label, value, color, opts = {}) {
         <span class="${opts.strong ? 'font-bold text-white' : 'text-slate-200'}">${color ? `<span class="inline-block w-2 h-2 rounded-full mr-2 align-middle" style="background:${color}"></span>` : ''}${esc(label)}:</span>
         <span class="text-white whitespace-nowrap" ${opts.valueColor ? `style="color:${opts.valueColor}"` : ''}><b>${v}</b> ${opts.unit || 'MWh'}</span></div>`;
 }
+// Γραμμή tooltip με έτοιμο κείμενο τιμής (π.χ. «92% · 47/51»)· ίδια όψη με το tipRow (D78)
+const tipRowS = (label, text, color, opts = {}) => (text === null || text === undefined || text === '' ? '' :
+    `<div class="flex justify-between items-baseline gap-6 py-[2px] text-[13.5px]">
+        <span class="${opts.strong ? 'font-bold text-white' : 'text-slate-200'}">${color ? `<span class="inline-block w-2 h-2 rounded-full mr-2 align-middle" style="background:${color}"></span>` : ''}${esc(label)}:</span>
+        <span class="text-white whitespace-nowrap"><b>${text}</b></span></div>`);
 const tipSections = (...parts) => parts.filter((x) => x).join(tipRule);
 const priceStr = (p) => p === null || p === undefined ? '' : `MCP: ${fmt(p, p % 1 ? 2 : 0)} €/MWh`;
 
@@ -800,7 +805,9 @@ function htmlTip(build) {
         }
         const tt = ctx.tooltip;
         if (!tt || tt.opacity === 0 || !tt.dataPoints || !tt.dataPoints.length) { el.style.opacity = 0; return; }
-        el.innerHTML = build(tt.dataPoints[0].dataIndex);
+        const html = build(tt.dataPoints[0].dataIndex);
+        if (!html) { el.style.opacity = 0; return; }
+        el.innerHTML = html;
         el.style.opacity = 1;
         // Θέση: δεξιά του σημείου, ή αριστερά αν δεν χωράει· πάντα μέσα στην οθόνη.
         const r = ctx.chart.canvas.getBoundingClientRect();
@@ -1466,8 +1473,9 @@ function openRecord(scope, key) {
             plugins: {
                 legend: { display: false },
                 startShade: { from: s0, to: s0 + TRACKING_SHADE_DAYS, label: x.trackingStart },
-                tooltip: { filter: (c) => !!c.raw.id, callbacks: { title: (items) => recordWhen(items[0].raw.id).replace(/<[^>]+>/g, ''), label: (c) => ` ${fmt(c.raw.y)} MWh` } }
-            }
+                tooltip: tipOff((i) => (pts[i] && pts[i].id ? tipHead(esc(recordWhen(pts[i].id).replace(/<[^>]+>/g, '')), '') + tipRow(x.rec[key], pts[i].y, color) : ''))
+            },
+            interaction: { mode: 'nearest', intersect: false }
         },
         plugins: [startShade]
     });
@@ -1629,9 +1637,13 @@ async function renderAnalysis() {
             data: {
                 labels: H.map((h) => hourTick(h.hr)),
                 datasets: [
-                    bar(a.bigHydro, (h) => xv(h, 'big_hydro'), C.bigHydro), bar(a.smallHydro, (h) => xv(h, 'small_hydro'), '#93c5fd'),
-                    bar(a.biomass, (h) => xv(h, 'biomass'), '#a3b34f'), bar(a.windM, (h) => xv(h, 'wind'), C.wind), bar(a.pvM, (h) => xv(h, 'solar'), C.solar),
-                    bar(a.base, (h) => h.base, '#94a3b8'), bar(a.wind, (h) => h.wind, C.resNet), bar(a.pv, (h) => h.pv, '#fcd38d'),   // ανοιχτές αποχρώσεις = εκτιμώμενα (όπως η διανομή στο tab Ημέρα)
+                    // D78: ίδια σειρά με την «Όλη η παραγωγή» (από κάτω): βιομάζα, μικρά υδρο, μικρές μονάδες, φ/β (μετρ.), φ/β UCE,
+                    // αιολικά (μετρ.), αιολικά UCE, μεγάλα υδρο· ανοιχτές αποχρώσεις = εκτιμώμενα
+                    bar(a.biomass, (h) => xv(h, 'biomass'), '#a3b34f'), bar(a.smallHydro, (h) => xv(h, 'small_hydro'), '#93c5fd'),
+                    bar(a.base, (h) => h.base, '#94a3b8'),
+                    bar(a.pvM, (h) => xv(h, 'solar'), C.solar), bar(a.pv, (h) => h.pv, '#fcd38d'),
+                    bar(a.windM, (h) => xv(h, 'wind'), C.wind), bar(a.wind, (h) => h.wind, C.resNet),
+                    bar(a.bigHydro, (h) => xv(h, 'big_hydro'), C.bigHydro),
                     bar(a.residual, (h) => h.residual, 'rgba(226, 232, 240, 0.10)', { borderColor: '#e2e8f0', borderWidth: 1 }),
                     { type: 'line', label: a.liveClean, data: H.map((h) => xv(h, 'live_clean')), borderColor: '#e2e8f0', borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.25, order: 1 }
                 ]
@@ -1644,12 +1656,12 @@ async function renderAnalysis() {
                     legend: { position: 'bottom' },
                     tooltip: tipOff((i) => {
                         const h = H[i], X1 = XH[h.hr] || {};
+                        // D78: ίδια σειρά και ομάδες με το tooltip της «Όλη η παραγωγή»
                         return tipHead(tipHourLabel(h.hr), '') + tipSections(
-                            `<div class="text-[11px] text-slate-400 mb-1">${esc(a.measured)}</div>` +
-                            tipRow(a.pvM, X1.solar, C.solar) + tipRow(a.windM, X1.wind, C.wind) + tipRow(a.bigHydro, X1.big_hydro, C.bigHydro) +
-                            tipRow(a.smallHydro, X1.small_hydro, '#93c5fd') + tipRow(a.biomass, X1.biomass, '#a3b34f'),
-                            `<div class="text-[11px] text-slate-400 mb-1">${esc(a.estimated)}</div>` +
-                            tipRow(a.pv, h.pv, '#fcd38d') + tipRow(a.wind, h.wind, C.resNet) + tipRow(a.base, h.base, '#94a3b8') +
+                            tipRow(a.bigHydro, X1.big_hydro, C.bigHydro) + tipRow(a.windM, X1.wind, C.wind) + tipRow(a.wind, h.wind, C.resNet) +
+                            tipRow(a.pvM, X1.solar, C.solar) + tipRow(a.pv, h.pv, '#fcd38d'),
+                            `<div class="text-[11px] text-slate-400 mb-1">${esc(a.baseGroup)}</div>` +
+                            tipRow(a.base, h.base, '#94a3b8') + tipRow(a.smallHydro, X1.small_hydro, '#93c5fd') + tipRow(a.biomass, X1.biomass, '#a3b34f'),
                             tipRow(a.residual, h.residual, '#cbd5e1', { sign: true }),
                             tipRow(a.liveClean, X1.live_clean, '#e2e8f0', { strong: true }));
                     })
@@ -1665,7 +1677,8 @@ async function renderAnalysis() {
             data: {
                 labels: H.map((h) => hourTick(h.hr)),
                 datasets: [
-                    bar(a.base, 'base', C_AN.base), bar(a.wind, 'wind', C.wind), bar(a.pv, 'pv', C.solar),
+                    // D78: ίδια σειρά και ίδια χρώματα με την «Όλη η παραγωγή»: μικρές μονάδες, φ/β UCE, αιολικά UCE
+                    bar(a.base, 'base', '#94a3b8'), bar(a.pv, 'pv', '#fcd38d'), bar(a.wind, 'wind', C.resNet),
                     { ...bar(a.residual, 'residual', 'rgba(226, 232, 240, 0.10)'), borderColor: '#e2e8f0', borderWidth: 1 },
                     { type: 'line', label: a.uce, data: H.map((h) => h.uce), borderColor: C.uce, backgroundColor: C.uce, borderWidth: 2.5, pointRadius: 0, tension: 0.3, order: 1 }
                 ]
@@ -1679,7 +1692,7 @@ async function renderAnalysis() {
                     tooltip: tipOff((i) => {
                         const h = H[i];
                         return tipHead(tipHourLabel(h.hr), '') + tipSections(
-                            tipRow(a.pv, h.pv, C.solar) + tipRow(a.wind, h.wind, C.wind) + tipRow(a.base, h.base, C_AN.base) +
+                            tipRow(a.wind, h.wind, C.resNet) + tipRow(a.pv, h.pv, '#fcd38d') + tipRow(a.base, h.base, '#94a3b8') +
                             tipRow(a.residual, h.residual, '#cbd5e1', { sign: true }),
                             tipRow(a.uce, h.uce, C.uce, { strong: true }));
                     })
@@ -1745,8 +1758,14 @@ async function renderAnalysis() {
             options: {
                 indexAxis: 'y',
                 scales: { x: { stacked: true, title: { display: true, text: 'GWh' }, ticks: { callback: (v) => fmt(v) } }, y: { stacked: true, grid: { display: false } } },
+                interaction: { mode: 'index', axis: 'y', intersect: false },
                 plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } },
-                           tooltip: { callbacks: { label: (c) => c.raw === null ? null : ` ${c.dataset.label}: ${fmt(c.raw, 1)} GWh` } } }
+                           // D78: και οι δύο γραμμές μαζί, όπως τα ωριαία tooltips δείχνουν όλη την εικόνα της ώρας
+                           tooltip: tipOff(() => tipHead(esc(a.loadTitle), '') + tipSections(
+                               tipRow(a.noCrete, g(Ld.transmission_no_crete), '#475569', { unit: 'GWh', digits: 1 }) + tipRow(a.crete, g(Ld.crete), C_AN.crete, { unit: 'GWh', digits: 1 }) +
+                               tipRow(a.mv, g(Ld.mv), C_AN.mv, { unit: 'GWh', digits: 1 }) + tipRow(a.lv, g(Ld.lv), C.uce, { unit: 'GWh', digits: 1 }) +
+                               tipRow(a.admieRow, g([Ld.transmission_no_crete, Ld.crete, Ld.mv, Ld.lv].reduce((s2, v) => s2 + (v || 0), 0)), '#e2e8f0', { unit: 'GWh', digits: 1, strong: true }),
+                               tipRow(a.entsoeLoad, g(Ld.entsoe), C.price, { unit: 'GWh', digits: 1, strong: true }))) }
             }
         });
     } else if (S.charts.anLoadChart) { S.charts.anLoadChart.destroy(); delete S.charts.anLoadChart; }
@@ -1762,7 +1781,10 @@ async function renderAnalysis() {
             options: {
                 indexAxis: 'y',
                 scales: { x: { beginAtZero: true, title: { display: true, text: 'GWh' }, ticks: { callback: (v) => fmt(v) } }, y: { grid: { display: false } } },
-                plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt(c.raw, 1)} GWh` } } }
+                interaction: { mode: 'index', axis: 'y', intersect: false },
+                plugins: { legend: { display: false }, tooltip: tipOff((i) => tipHead(esc(a.resTitle), '') +
+                    [[a.resT, Rs.transmission, 'rgba(112, 173, 71, 0.45)'], [a.resM, Rs.metered, 'rgba(112, 173, 71, 0.72)'], [a.resL, Rs.live, C.res]]
+                        .map(([l, v, col], j) => tipRow(l, g(v), col, { unit: 'GWh', digits: 1, strong: j === i })).join('')) }
             }
         });
         const st = Rs.entsoe_status === 'final' ? x.gapFinal : Rs.entsoe_status === 'provisional' ? x.gapProvisional : '–';
@@ -1795,7 +1817,8 @@ async function renderAnalysis() {
             options: {
                 interaction: { mode: 'index', intersect: false },
                 scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { beginAtZero: true, ticks: { callback: (v) => fmt(v, 2) } } },
-                plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: (q) => ` ${q.dataset.label}: ${fmt(q.raw, 3)}` } } }
+                plugins: { legend: { position: 'bottom' }, tooltip: tipOff((i) => tipHead(esc(fmtDate(days[i])), '') +
+                    tipRowS(`${a.kSolar} (k₂)`, fmt(cal.days[days[i]].k_solar, 3), C.solar) + tipRowS(`${a.kWind} (k₁)`, fmt(cal.days[days[i]].k_wind, 3), C.wind)) }
             }
         });
     }
@@ -1888,17 +1911,16 @@ async function renderCheck() {
         },
         options: {
             scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, min: 0, max: 100, ticks: { callback: (v) => `${v}%` } } },
+            interaction: { mode: 'index', intersect: false },
             plugins: {
                 legend: { position: 'bottom' },
-                tooltip: { callbacks: {
-                    title: (it) => monthLong(R[it[0].dataIndex].month),
-                    label: (it) => {
-                        const q = cu(R[it.dataIndex]);
-                        const txt = it.datasetIndex === 0 ? c.cTipOrder.replace('{k}', q.with_order).replace('{n}', q.flagged)
-                            : it.datasetIndex === 1 ? c.cTipNeg.replace('{k}', q.with_order_or_neg - q.with_order)
-                            : c.cTipDeep.replace('{k}', q.deep_found).replace('{n}', q.deep);
-                        return ` ${it.dataset.label}: ${fmt(it.raw, 0)}% (${txt})`;
-                    } } }
+                tooltip: tipOff((i) => {
+                    const q = cu(R[i]), pc = (k, n) => (n ? `${fmt(100 * k / n, 0)}%` : '–');
+                    return tipHead(esc(monthLong(R[i].month)), '') + tipSections(
+                        tipRowS(c.cOrder, `${pc(q.with_order, q.flagged)} · ${q.with_order}/${q.flagged}`, C.curtail) +
+                        tipRowS(c.cNeg, q.with_order_or_neg > q.with_order ? `${pc(q.with_order_or_neg - q.with_order, q.flagged)} · ${q.with_order_or_neg - q.with_order}` : '', '#ffedd5'),
+                        tipRowS(c.cDeep, `${pc(q.deep_found, q.deep)} · ${q.deep_found}/${q.deep}`, C.curtailOther));
+                })
             }
         }
     });
@@ -1922,17 +1944,17 @@ async function renderCheck() {
         },
         options: {
             scales: { x: { grid: { display: false } }, y: { beginAtZero: true, title: { display: true, text: 'GWh' }, ticks: { callback: (v) => fmt(v) } } },
+            interaction: { mode: 'index', intersect: false },
             plugins: {
                 legend: { position: 'bottom' },
-                tooltip: { callbacks: {
-                    title: (it) => monthLong(U[it[0].dataIndex].month),
-                    label: (it) => ` ${it.dataset.label}: ${fmt(it.raw, 0)} GWh`,
-                    afterBody: (it) => {
-                        const r = U[it[0].dataIndex];
-                        return hasOff(r) ? [c.uTipDiff.replace('{d}', dpct(r.live_res_network_gwh, r.off_res_network_gwh)),
-                            c.uTipSys.replace('{l}', fmt(r.live_res_system_gwh, 0)).replace('{o}', fmt(r.off_res_system_gwh, 0)).replace('{d}', dpct(r.live_res_system_gwh, r.off_res_system_gwh))] : '';
-                    }
-                } }
+                tooltip: tipOff((i) => {
+                    const r = U[i];
+                    if (!hasOff(r)) return tipHead(esc(monthLong(r.month)), '') + `<div class="text-[13px] text-slate-300 max-w-[260px]">${esc(c.uPending.replace('{m}: ', ''))}</div>`;
+                    return tipHead(esc(monthLong(r.month)), '') + tipSections(
+                        tipRow(c.uOff, r.off_res_network_gwh, C_AN.base, { unit: 'GWh' }) + tipRow(c.uLive, r.live_res_network_gwh, C.resNet, { unit: 'GWh' }) +
+                        tipRowS(c.uDiffL, dpct(r.live_res_network_gwh, r.off_res_network_gwh), null, { strong: true }),
+                        tipRowS(c.uSysL, `${fmt(r.live_res_system_gwh, 0)} / ${fmt(r.off_res_system_gwh, 0)} GWh · ${dpct(r.live_res_system_gwh, r.off_res_system_gwh)}`, null));
+                })
             }
         }
     });
