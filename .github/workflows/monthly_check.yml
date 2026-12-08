@@ -1,13 +1,15 @@
 name: Monthly ADMIE check
 
 # D73/D74: ο μηνιαίος έλεγχος της σελίδας με τα επίσημα στοιχεία του ΑΔΜΗΕ (κάρτα στο tab Ανάλυση).
-# Και τα δύο πεδία είναι προαιρετικά. Χωρίς link Δελτίου, το νεότερο Μηνιαίο Δελτίο Ενέργειας βρίσκεται μόνο του.
+# Και τα δύο πεδία είναι προαιρετικά. Χωρίς link, νέες αναφορές και νέο Δελτίο βρίσκονται μόνα τους (D76).
 # Η αναφορά και το Δελτίο κατεβαίνουν, διαβάζονται και δεν αποθηκεύονται· στο repo μένουν μόνο νούμερα.
 on:
+  # D76: ξεκινά και αυτόματα κάθε 5 ημέρες από το cron-job.org (D02: κανένα schedule: εδώ). Χωρίς πεδία ψάχνει μόνο
+  # του νέα αναφορά και νέο Δελτίο, κατεβάζει μόνο ό,τι λείπει και δεν κάνει commit αν δεν βρει τίποτα.
   workflow_dispatch:
     inputs:
       report_url:
-        description: 'Link της αναφοράς περικοπών ΑΠΕ (xlsx ή html) · κενό αν δεν βγήκε νέα'
+        description: 'Link της αναφοράς περικοπών ΑΠΕ (xlsx ή html) · κενό = ψάχνει μόνο του νέες στη σελίδα Περιορισμοί ΑΠΕ'
         required: false
         default: ''
       bulletin_url:
@@ -43,8 +45,8 @@ jobs:
 
       - name: Check
         env:
-          REPORT_URL: ${{ github.event.inputs.report_url }}
-          BULLETIN_URL: ${{ github.event.inputs.bulletin_url }}
+          REPORT_URL: ${{ github.event.inputs.report_url || '' }}
+          BULLETIN_URL: ${{ github.event.inputs.bulletin_url || '' }}
         run: python -u monthly_check.py
 
       - name: Commit and push changes
