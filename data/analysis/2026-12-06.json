@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-06",
-  "updated": "2026-12-07T13:32:35+02:00",
+  "updated": "2026-12-08T10:17:26+02:00",
   "calibration": {
     "window_days": 90,
     "from": "2026-09-08",
@@ -254,25 +254,11 @@
   },
   "records": [
     {
-      "scope": "daily",
-      "cat": "exports",
-      "rank": 5,
-      "value": 48172.0,
-      "id": "2026-12-06"
-    },
-    {
       "scope": "hourly",
       "cat": "bess_chg",
       "rank": 5,
       "value": 676.0,
       "id": "2026-12-06, 12:00"
-    },
-    {
-      "scope": "hourly",
-      "cat": "bess_dis",
-      "rank": 5,
-      "value": 636.0,
-      "id": "2026-12-06, 21:00"
     }
   ],
   "entsoe_gap": {
@@ -290,7 +276,7 @@
       "Ο προγραμματισμός (ISP2) είχε πλεόνασμα σε 6 ώρες (10:00–16:00)· σε 3 από αυτές φάνηκε πιθανή περικοπή ΑΠΕ μεταφοράς (11:00–14:00), έως ~22% κάτω από το αναμενόμενο.",
       "Προς την Κρήτη στάλθηκαν 4,7 GWh μέσα από τα δύο καλώδια.",
       "Στην ENTSO-E (προσωρινή έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 94,6 GWh, έναντι 107,8 GWh στα live στοιχεία του ΑΔΜΗΕ.",
-      "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: εξαγωγές (ημερήσιο, #5), φόρτιση BESS (ωριαίο, #5), εκφόρτιση BESS (ωριαίο, #5)."
+      "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS (ωριαίο, #5)."
     ],
     "en": [
       "On 6 December 2026 demand was 160.8 GWh and renewables with hydro covered 58.0% of domestic generation (ADMIE live, RES incl. CHP). Net exports were 41.6 GWh and the average day-ahead price 240.08 €/MWh.",
@@ -298,7 +284,7 @@
       "The schedule (ISP2) had a surplus in 6 hours (10:00–16:00); in 3 of them a possible curtailment of transmission RES showed (11:00–14:00), up to ~22% below the expected level.",
       "4.7 GWh was sent to Crete through the two cables.",
       "In ENTSO-E's provisional data, the day's solar, wind and biomass add up to 94.6 GWh, against 107.8 GWh in ADMIE's live figures.",
-      "Records of the day in the top five: exports (daily, #5), BESS charge (hourly, #5), BESS discharge (hourly, #5)."
+      "Records of the day in the top five: BESS charge (hourly, #5)."
     ]
   },
   "conclusion_sections": {
@@ -336,7 +322,7 @@
       {
         "k": "rec",
         "ps": [
-          "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: εξαγωγές (ημερήσιο, #5), φόρτιση BESS (ωριαίο, #5), εκφόρτιση BESS (ωριαίο, #5)."
+          "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS (ωριαίο, #5)."
         ]
       }
     ],
@@ -374,7 +360,7 @@
       {
         "k": "rec",
         "ps": [
-          "Records of the day in the top five: exports (daily, #5), BESS charge (hourly, #5), BESS discharge (hourly, #5)."
+          "Records of the day in the top five: BESS charge (hourly, #5)."
         ]
       }
     ]
