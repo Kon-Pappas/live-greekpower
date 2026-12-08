@@ -100,8 +100,11 @@ for each other instead of running together; none is cancelled.
 
 ## 7. Front end
 
-- `index.html`: layout, Tailwind (play CDN, pinned version) and Chart.js (pinned version); the accent colour is set in
-  one place at the top. GoatCounter counts visits (no cookies).
+- `index.html`: layout, Tailwind as a prebuilt file `css/tailwind.css` (H11, D77) and Chart.js (pinned version); the
+  accent colour is set in one place at the top (`window.ACCENT`). GoatCounter counts visits (no cookies).
+- `css/tailwind.css`: built from `tailwind.config.js` + `css/tailwind.in.css`
+  (`npx tailwindcss@3.4.17 -c tailwind.config.js -i css/tailwind.in.css -o css/tailwind.css --minify`); rebuilt in
+  every batch that adds or changes a class in `index.html` or `js/`.
 - `js/dashboard.js`: all page logic, both languages (GR/EN), the methodology window (short and detailed, same
   pattern as the BESS dashboard, D53) and the charts.
 - The page follows the hub's shared rules (H/C items in KNOWN_ISSUES): Greek/English switch shared across the hub,

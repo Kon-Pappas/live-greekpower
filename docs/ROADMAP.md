@@ -74,7 +74,7 @@ Each month: Actions → **Monthly ADMIE check**. Both fields optional: the link 
 - *Lead (not started):* ADMIE file category `RESMVLVPROD` ("certified MV, LV RES injections", monthly), for a finer split of distribution RES.
 
 ## Family-wide (separate thread)
-Pin CDN versions in every dashboard; replace the Tailwind play CDN, which is not meant for production.
+Pin CDN versions in every dashboard. Replace the Tailwind play CDN with a prebuilt CSS file (H11): live done as pilot (8 Dec 2026, D77); Flows, BESS, Gas-Power, BigHydro, DAM vs ISP1 in their own threads.
 
 ## Ideas to study (not on the page)
 - **Curtailment of transmission solar, seen live in the RES split (study, 2 Nov 2026; not on the page yet).**

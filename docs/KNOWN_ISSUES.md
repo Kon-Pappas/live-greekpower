@@ -38,6 +38,8 @@ Same structure in every hub page, so a fix here alone would make this page diffe
 | H02 | Header labels on mobile: short labels ("Updated:" / "Next:", "Ενημέρωση:" / "Επόμενη:") | Flows, live-greekpower (only "Next") | **Done (batch 25, D52)** |
 | H05 | Mobile height: the status pill sits inside the picker box, next to the date | Flows, live-greekpower | **Done (batch 25, D52)**; on desktop it stays in the header |
 | H06 | Mobile layout: one secondaries box (picker + pill; Methodology + GR \| EN) above the tabs, tabs 3 + 2, back-to-top arrow, in-tab "Methodology →" links hidden on mobile | all | **Done (batch 25, D52; links: batch 27, D53)**. First content 582 → 352 px at 360 px. The live source (D50) shows in the header on desktop only; on mobile it is in the Methodology window |
+| H10 | Knowledge about each repo is scattered over many decisions, code comments and the page's methodology | all | **Done (pilot, batch 50, D71)**: `docs/ARCHITECTURE.md`, `docs/DATA_DICTIONARY.md`, `docs/METHODS.md` |
+| H11 | Tailwind loaded from the play CDN (compiled in each visitor's browser; not meant for production) | all | **Done (pilot, D77)**: prebuilt `css/tailwind.css` from `tailwind.config.js`; rebuilt in every batch that changes classes |
 
 ## Hub conventions
 
