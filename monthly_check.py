@@ -11,7 +11,9 @@
      τη ΣΗΘΥΑ των κατανεμόμενων μονάδων, που οι ΑΠΕ Συστήματος περιέχουν αλλά τα live στοιχεία όχι. Χωρίς link,
      το νεότερο Δελτίο βρίσκεται μόνο του από τη σελίδα των Δελτίων. Το pdf διαβάζεται και δεν αποθηκεύεται.
 
-Είσοδοι (env, όλες προαιρετικές): REPORT_URL, BULLETIN_URL. Κάθε εκτέλεση ξαναϋπολογίζει όλους τους μήνες.
+Είσοδοι (env, όλες προαιρετικές): REPORT_URL, BULLETIN_URL. Χωρίς αυτές (και στην αυτόματη εκτέλεση ανά 5 ημέρες,
+D76) ψάχνει μόνο του: νέες αναφορές στη σελίδα «Περιορισμοί ΑΠΕ» και νέο Δελτίο στη σελίδα των Δελτίων· κατεβάζει
+μόνο ό,τι δεν έχει ήδη. Κάθε εκτέλεση ξαναϋπολογίζει όλους τους μήνες.
 Γράφει data/validation/official.json (επίσημα νούμερα), orders/YYYY-MM.json και monthly.json (αποτελέσματα).
 """
 import calendar
@@ -33,6 +35,8 @@ VDIR = 'data/validation'
 OFFICIAL = f'{VDIR}/official.json'
 MONTHLY = f'{VDIR}/monthly.json'
 BULLETIN_PAGE = 'https://www.admie.gr/agora/enimerotika-deltia/miniaia-deltia-energeias'
+REPORTS_PAGE = 'https://www.admie.gr/systima/leitourgia/periorismoi-ape'
+MAX_NEW_REPORTS = 3            # αυτόματη λήψη: έως 3 νέες αναφορές ανά εκτέλεση (~25 MB η καθεμία)
 FIRST_MONTH = '2026-04'        # πρώτος μήνας με πλήρη live στοιχεία
 HOURS = range(12, 17)          # ώρα λήξης: 11:00–12:00 … 15:00–16:00, όπως η ένδειξη (CURTAIL_HOURS)
 ORDER_MIN = 0.02               # εντολή = επιτρεπόμενη παραγωγή κάτω από 98% της ισχύος αναφοράς (φ/β)
@@ -121,6 +125,67 @@ def orders_from_report(raw):
         days[d][str(hr)] = [round(1 - al / r, 4) if r else None for r, al in (v['PV'], v['WIND'])]
     print(f'  αναφορά {month}: {n} 15λεπτα φ/β και αιολικών, {len(agg)} ώρες, {len(days)} ημέρες')
     return month, dict(days)
+
+
+MONTHS_EN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october',
+             'november', 'december']
+MONTHS_GR = ['ιανουαρ', 'φεβρουαρ', 'μαρτ', 'απριλ', 'μαι', 'ιουν', 'ιουλ', 'αυγουστ', 'σεπτεμβρ', 'οκτωβρ', 'νοεμβρ',
+             'δεκεμβρ']
+
+
+def _strip_accents(t):
+    import unicodedata
+    return ''.join(ch for ch in unicodedata.normalize('NFD', t) if unicodedata.category(ch) != 'Mn')
+
+
+def report_month(href):
+    """Μήνας μιας αναφοράς από το όνομα του αρχείου (π.χ. curtailment_report_october_2026.xlsx ή «… - Απρίλιος.html»).
+    Χωρίς έτος στο όνομα: από τον φάκελο δημοσίευσης /YYYY-MM/ (η αναφορά αφορά προηγούμενο μήνα)."""
+    from urllib.parse import unquote
+    name = _strip_accents(unquote(href.rsplit('/', 1)[-1]).lower())
+    mo = next((i + 1 for i, m in enumerate(MONTHS_EN) if re.search(r'(^|[^a-z])' + m + r'([^a-z]|$)', name)), None)
+    if mo is None:
+        mo = next((i + 1 for i, m in enumerate(MONTHS_GR) if m in name), None)
+    if mo is None:
+        return None
+    y = re.search(r'(20\d\d)', name)
+    if y:
+        return f'{y.group(1)}-{mo:02d}'
+    pub = re.search(r'/(20\d\d)-(\d\d)/', href)
+    if not pub:
+        return None
+    py, pm = int(pub.group(1)), int(pub.group(2))
+    return f'{py - 1 if mo >= pm else py}-{mo:02d}'
+
+
+def find_reports():
+    """Οι αναφορές περικοπών στη σελίδα «Περιορισμοί ΑΠΕ»: {μήνας: url}, με προτίμηση στο xlsx."""
+    page = fetch(REPORTS_PAGE, 'σελίδας Περιορισμών ΑΠΕ', 500)
+    if not page:
+        return {}
+    out = {}
+    for href, ext in re.findall(r'href="([^"]+\.(xlsx|html))"', page.decode('utf-8', 'ignore')):
+        if '/sites/default/files/' not in href:
+            continue
+        m = report_month(href)
+        if m and (m not in out or ext == 'xlsx'):
+            out[m] = urljoin(REPORTS_PAGE, href)
+    print(f'  αναφορές στη σελίδα: {len(out)}' + (f' ({min(out)} – {max(out)})' if out else ''))
+    return out
+
+
+def store_report(url, off):
+    raw = fetch(url, 'αναφοράς')
+    if not raw:
+        return None
+    month, days = orders_from_report(raw)
+    write_json_atomic(f'{VDIR}/orders/{month}.json', {
+        'schema': 1, 'month': month, 'report_url': url,
+        'source': 'ADMIE monthly report of RES injection limitations (per 15 min), aggregated per hour; '
+                  'per hour [solar, wind] = 1 − allowed / reference power',
+        'days': days})
+    off['reports'][month] = url
+    return month
 
 
 # ── 2. Μηνιαίο Δελτίο Ενέργειας → ΑΠΕ Συστήματος / Δικτύου ανά μήνα ─────────────────────────────────────
@@ -270,22 +335,29 @@ def main():
     off.setdefault('reports', {})
     changed = False
 
+    news = []
+    print('Αναφορά περικοπών')
     if report_url:
-        print('Αναφορά περικοπών')
-        raw = fetch(report_url, 'αναφοράς')
-        if not raw:
+        if not store_report(report_url, off):
             fail('Η αναφορά δεν κατέβηκε. Έλεγξε το link (πρέπει να ανοίγει το αρχείο, όχι τη σελίδα με τη λίστα).')
-        month, days = orders_from_report(raw)
-        write_json_atomic(f'{VDIR}/orders/{month}.json', {
-            'schema': 1, 'month': month, 'report_url': report_url,
-            'source': 'ADMIE monthly report of RES injection limitations (per 15 min), aggregated per hour; '
-                      'per hour [solar, wind] = 1 − allowed / reference power',
-            'days': days})
-        off['reports'][month] = report_url
         changed = True
+    else:
+        # αυτόματα: όσοι μήνες (από τον πρώτο με live στοιχεία) έχουν αναφορά στη σελίδα αλλά όχι στο repo
+        have = {os.path.basename(f)[:7] for f in glob.glob(f'{VDIR}/orders/*.json')}
+        new = [m for m in sorted(find_reports().items()) if m[0] >= FIRST_MONTH and m[0] not in have][:MAX_NEW_REPORTS]
+        if not new:
+            print('  καμία νέα αναφορά')
+        for m, u in new:
+            got = store_report(u, off)
+            if got:
+                news.append(f'αναφορά περικοπών {got}')
+                changed = True
 
     print('Μηνιαίο Δελτίο Ενέργειας')
     url = bulletin_url or find_bulletin()
+    if url and not bulletin_url and url.rsplit('/', 1)[-1] == (off.get('bulletin') or {}).get('file'):
+        print('  ίδιο Δελτίο με το αποθηκευμένο· καμία λήψη')
+        url = None
     if url:
         raw = fetch(url, 'Δελτίου', 100000)
         if not raw:
@@ -296,9 +368,8 @@ def main():
         name = url.rsplit('/', 1)[-1]
         if months != old.get('months') or name != old.get('file'):
             off['bulletin'] = {'file': name, 'url': url, 'months': dict(sorted(months.items()))}
+            news.append(f'Δελτίο {name}')
             changed = True
-    elif bulletin_url == '':
-        print('  (δεν βρέθηκε Δελτίο· τα αποθηκευμένα μένουν)')
     if changed:
         off['updated'] = dt.datetime.now().astimezone().isoformat(timespec='seconds')
         write_json_atomic(OFFICIAL, off)
@@ -326,9 +397,15 @@ def main():
               + (f" · διανομή live {row['live_res_network_gwh']} / επίσημο {row['off_res_network_gwh']} GWh"
                  f" · μεταφορά live {row['live_res_system_gwh']} / επίσημο {row['off_res_system_gwh']} GWh"
                  if 'off_res_network_gwh' in row else ''))
-    write_json_atomic(MONTHLY, {'schema': 2, 'updated': dt.datetime.now().astimezone().isoformat(timespec='seconds'),
-                                'order_min': ORDER_MIN, 'deep_min': DEEP_MIN, 'months': out})
-    print('✓ έτοιμο')
+    prev = load_json_lenient(MONTHLY, {}) or {}
+    if prev.get('schema') != 2 or prev.get('months') != out:     # χωρίς αλλαγή, κανένα commit (μόνο για την ώρα)
+        write_json_atomic(MONTHLY, {'schema': 2, 'updated': dt.datetime.now().astimezone().isoformat(timespec='seconds'),
+                                    'order_min': ORDER_MIN, 'deep_min': DEEP_MIN, 'months': out})
+    summary = 'Νέα: ' + ', '.join(news) if news else 'Τίποτα νέο από τον ΑΔΜΗΕ.'
+    print(f'✓ έτοιμο · {summary}')
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+            f.write(f'### Μηνιαίος έλεγχος ΑΔΜΗΕ\n\n{summary}\n')
 
 
 if __name__ == '__main__':

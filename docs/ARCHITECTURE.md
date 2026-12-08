@@ -30,6 +30,7 @@ no `schedule:` block (D02): GitHub's own cron is often late by up to an hour.
 |---|---|---|
 | every hour at :05 | `scrape.yml` | day-ahead prices for today and tomorrow (`price_builder.py`, only while incomplete), then the live hours of yesterday and today (`scraper.py`) |
 | 10:15, fallback 13:30 | `xray.yml` | yesterday and the day before: ex-post SCADA + RESMV (`xray_builder.py`), ENTSO-E (`entsoe_builder.py`), ISP2 surplus (`isp_builder.py`), Analysis (`analysis_builder.py`) |
+| every 5 days (1, 6, 11, 16, 21, 26, 31), 09:47 | `monthly_check.yml` | looks for a new curtailment report and a new Monthly Energy Bulletin on admie.gr; downloads only what is missing; commits only if something changed (D76) |
 | by hand | the `*_refresh.yml`, `backfill.yml`, `probe.yml` | history runs over a date range (section 4) |
 
 10:15 is when ADMIE has usually published the medium-voltage file (RESMV) of the previous day; 13:30 catches the

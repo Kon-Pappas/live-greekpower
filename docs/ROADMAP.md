@@ -69,7 +69,7 @@ Live layout, donut callouts, clean/fossil shares, MCP card, daily ribbon, short 
 
 ## Monthly check against ADMIE's figures (done 4 Dec 2026, batch54, D73; Bulletin 8 Dec 2026, D74)
 Each month: Actions → **Monthly ADMIE check**. Both fields optional: the link of a new curtailment report (xlsx or html), and the link of the Monthly Energy Bulletin (empty = the newest is found automatically). Running it with both empty picks up a new Bulletin. Pending: November curtailment report; November Bulletin.
-- *Possible next step:* run the form on a schedule (e.g. weekly), since without fields it needs no input.
+- *Automatic (D76):* every 5 days from cron-job.org; finds new reports and Bulletins on its own.
 - *To revisit after a year of months (D75):* a corrected UCE, if the revision share proves stable by season.
 - *Lead (not started):* ADMIE file category `RESMVLVPROD` ("certified MV, LV RES injections", monthly), for a finer split of distribution RES.
 
