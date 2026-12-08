@@ -1,21 +1,17 @@
 name: Monthly ADMIE check
 
-# D73: ο μηνιαίος έλεγχος της σελίδας με τα επίσημα στοιχεία του ΑΔΜΗΕ (κάρτα στο tab Ανάλυση).
-# Συμπληρώνεις ό,τι έχει βγει· τα κενά πεδία μένουν όπως ήταν. Η αναφορά κατεβαίνει, διαβάζεται και δεν
-# αποθηκεύεται· στο repo μένουν μόνο νούμερα (data/validation/).
+# D73/D74: ο μηνιαίος έλεγχος της σελίδας με τα επίσημα στοιχεία του ΑΔΜΗΕ (κάρτα στο tab Ανάλυση).
+# Και τα δύο πεδία είναι προαιρετικά. Χωρίς link Δελτίου, το νεότερο Μηνιαίο Δελτίο Ενέργειας βρίσκεται μόνο του.
+# Η αναφορά και το Δελτίο κατεβαίνουν, διαβάζονται και δεν αποθηκεύονται· στο repo μένουν μόνο νούμερα.
 on:
   workflow_dispatch:
     inputs:
-      month:
-        description: 'Μήνας (YYYY-MM, π.χ. 2026-10)'
-        required: true
-        default: ''
-      res_gwh:
-        description: 'ΑΠΕ του μήνα σε GWh (Monthly Energy Mix, «Renewable Sources») · κενό αν δεν βγήκε'
+      report_url:
+        description: 'Link της αναφοράς περικοπών ΑΠΕ (xlsx ή html) · κενό αν δεν βγήκε νέα'
         required: false
         default: ''
-      report_url:
-        description: 'Link της αναφοράς περικοπών ΑΠΕ (xlsx ή html) · κενό αν δεν βγήκε'
+      bulletin_url:
+        description: 'Link του Μηνιαίου Δελτίου Ενέργειας (pdf) · κενό = βρίσκει μόνο του το νεότερο'
         required: false
         default: ''
 
@@ -43,17 +39,15 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install requests openpyxl
+          sudo apt-get install -y -qq poppler-utils > /dev/null
 
       - name: Check
         env:
-          CHECK_MONTH: ${{ github.event.inputs.month }}
-          RES_GWH: ${{ github.event.inputs.res_gwh }}
           REPORT_URL: ${{ github.event.inputs.report_url }}
+          BULLETIN_URL: ${{ github.event.inputs.bulletin_url }}
         run: python -u monthly_check.py
 
       - name: Commit and push changes
-        env:
-          CHECK_MONTH: ${{ github.event.inputs.month }}
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
@@ -62,7 +56,7 @@ jobs:
             echo "Καμία αλλαγή."
             exit 0
           fi
-          git commit -m "Μηνιαίος έλεγχος ΑΔΜΗΕ: $CHECK_MONTH"
+          git commit -m "Μηνιαίος έλεγχος ΑΔΜΗΕ: $(date +%Y-%m-%d)"
           for i in 1 2 3; do
             git pull --rebase origin main && git push && exit 0
             echo "Push απέτυχε (προσπάθεια $i), νέα δοκιμή σε 10s..."
