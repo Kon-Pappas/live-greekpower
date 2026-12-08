@@ -1832,6 +1832,9 @@ async function uceRevision(iso) {
 async function checkDay(iso) {
     if (!iso) return '';
     const m = iso.slice(0, 7);
+    // Ζητάμε το αρχείο του μήνα μόνο αν υπάρχει αναφορά (monthly.json)· αλλιώς ο browser γράφει 404 στην κονσόλα
+    const V = await getJSON('validation/monthly');
+    if (!((V && V.months) || []).some((r) => r.month === m && r.curtail)) return '';
     const O = await getJSON(`validation/orders/${m}`);
     if (!O || !O.days) return '';
     const LV = await getLive(iso);
