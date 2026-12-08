@@ -800,7 +800,7 @@ function htmlTip(build) {
         if (!el) {
             el = document.createElement('div');
             el.id = 'chart-tip';
-            el.className = 'fixed z-[9000] pointer-events-none rounded-lg border border-slate-600 bg-slate-900/95 shadow-2xl px-4 py-3 min-w-[240px] max-w-[92vw] transition-opacity duration-100';
+            el.className = 'fixed z-[10050] pointer-events-none rounded-lg border border-slate-600 bg-slate-900/95 shadow-2xl px-4 py-3 min-w-[240px] max-w-[92vw] transition-opacity duration-100';
             document.body.appendChild(el);
         }
         const tt = ctx.tooltip;
