@@ -67,9 +67,11 @@ Live layout, donut callouts, clean/fossil shares, MCP card, daily ribbon, short 
 ## Phase 5: Documentation (done 3 Dec 2026, batch50)
 `ARCHITECTURE.md`, `DATA_DICTIONARY.md`, `METHODS.md`. `METHODS` is the technical reference; the methodology window stays in `js/dashboard.js` (D71, superseding that part of D11).
 
-## Monthly check against ADMIE's figures (done 4 Dec 2026, batch54, D73)
-Each month, when ADMIE publishes them: Actions → **Monthly ADMIE check** → month (`YYYY-MM`), official RES in GWh (Monthly Energy Mix, "Renewable Sources") and/or the link of the curtailment report (xlsx or html). Fill only what is out; empty fields keep what is stored. Pending: November curtailment report; Energy Mix of October and November.
-- *Lead (not started):* ADMIE file category `RESMVLVPROD` ("certified MV, LV RES injections", monthly). If it holds the certified distribution RES, the UCE check could run without typing the Energy Mix figure. Needs a small probe that downloads one file and shows its content.
+## Monthly check against ADMIE's figures (done 4 Dec 2026, batch54, D73; Bulletin 8 Dec 2026, D74)
+Each month: Actions → **Monthly ADMIE check**. Both fields optional: the link of a new curtailment report (xlsx or html), and the link of the Monthly Energy Bulletin (empty = the newest is found automatically). Running it with both empty picks up a new Bulletin. Pending: November curtailment report; November Bulletin.
+- *Possible next step:* run the form on a schedule (e.g. weekly), since without fields it needs no input.
+- *To revisit after a year of months (D75):* a corrected UCE, if the revision share proves stable by season.
+- *Lead (not started):* ADMIE file category `RESMVLVPROD` ("certified MV, LV RES injections", monthly), for a finer split of distribution RES.
 
 ## Family-wide (separate thread)
 Pin CDN versions in every dashboard; replace the Tailwind play CDN, which is not meant for production.

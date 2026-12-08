@@ -153,18 +153,23 @@ Written by fixed sentences filled with the day's numbers, in the same order ever
 day, UCE, Crete, ENTSO-E, schedule and curtailment, records. No adjectives and no interpretation beyond what
 the numbers state; a sentence about something that did not happen is left out rather than written as "no …".
 
-## 12. Checked against ADMIE's official figures (Analysis tab; D73)
+## 12. Checked against ADMIE's official figures (Analysis tab; D73, D74)
 
 - **Curtailment indication ↔ orders.** ADMIE's monthly report of RES injection limitations gives, per 15 minutes and
   station, the reference power and the mean maximum allowed output. Per hour (end hour, Greek time) and technology:
   depth = 1 − Σ allowed / Σ reference. An hour has an order when solar depth > 0.02; a deep order when ≥ 0.40.
   Counted per month over 11:00–16:00: case-A marked hours with an order (and, separately, those without an order but
   with a day-ahead price ≤ 0 €); deep orders that the indication marked, over hours where it could be computed.
-- **UCE ↔ official gap.** Official gap = ADMIE's official monthly RES (Monthly Energy Mix) − Σ X-Ray solar, wind, small
-  hydro and biomass of the month; compared with Σ X-Ray UCE. Only months with every X-Ray day. Large hydro matches the
-  official figure exactly (April 2026: 336 GWh), so the two sources count the same way.
+- **Live RES ↔ official (D74).** ADMIE's Monthly Energy Bulletin, table 2.1: system RES (transmission) and network RES
+  (distribution) per month; table 2.3: CHP of dispatchable units, included in system RES but not in the live figures, so it
+  is subtracted. Compared with the monthly sums of live `gen.res_system` / `gen.res_network` (only full live months; hours
+  without a split, 25 Oct 2026, split with the month's ratio). Apr–Oct 2026: transmission +0.2 % to +2.3 %, distribution
+  +9 % to +15 %. UCE is the unmetered part of distribution, so the distribution excess ends up in UCE.
 - **Per day.** For a month with a report, the conclusion adds: marked hours with an order, of the rest those with a
   price ≤ 0 €, and deep orders at hours the indication did not mark.
-- **Inputs.** Typed in the "Monthly ADMIE check" form; reports are read and discarded, only numbers are stored
+- **Inputs.** Links given in the "Monthly ADMIE check" form (the Bulletin is also found on its own); reports and Bulletins are read and discarded, only numbers are stored
   (`data/validation/`). Every run recomputes all months, so a change of the indication rule shows on the card after a
   run with no new figures.
+- **How much the live estimate is revised (D75).** Per month with a Bulletin: (live system + network RES − official system
+  RES without dispatchable CHP − official network RES) / UCE. Shown under the Analysis chart and in the conclusion's UCE
+  section; the estimated parts are labelled "ADMIE live est.".

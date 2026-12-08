@@ -48,7 +48,7 @@ same file and `git pull --rebase` before the push always succeeds.
 | `entsoe_builder.py` | ENTSO-E A75 (generation per type) and A65 (total load) | `data/entsoe/` |
 | `isp_builder.py` | ADMIE `ISP2ISPResults` ("Energy Surplus" line) | `data/isp/` |
 | `analysis_builder.py` | reads live, X-Ray, ENTSO-E, ISP and records; downloads nothing | `data/analysis/` (one file per day + `calibration.json`) |
-| `monthly_check.py` | ADMIE's monthly curtailment report (link typed in the form; read and discarded); stored live and X-Ray files | `data/validation/` (D73) |
+| `monthly_check.py` | ADMIE's monthly curtailment report and Monthly Energy Bulletin (links in the form, or the newest Bulletin found on its page; read and discarded); stored live and X-Ray files | `data/validation/` (D73, D74) |
 | `recompute_uce.py` | stored X-Ray and live files | recomputes UCE inside `data/xray/` (used after a backfill) |
 | `probe_source.py` | one day from each live source | nothing: compares a source with the stored day (D50) |
 | `contract.py` | — | the shared code: file layout, derived values (demand, totals, UCE, curtailment indication, prices into live hours), records, manifest |
@@ -71,7 +71,7 @@ All take a start and end date (`YYYYMMDD`). Run them away from :05–:10 (hourly
 | Day-ahead prices history refresh (`price_refresh.yml`) | prices are missing | `data/price/`, then the price fields of `data/live/` |
 | RES split / Curtailment hints / Flows per country refresh | a rule of the live day changed (D56, D58, D61) | only those fields of `data/live/`, no download for hints |
 | Analysis history refresh (`analysis_refresh.yml`) | any input or wording of the analysis changed | `data/analysis/` |
-| Monthly ADMIE check (`monthly_check.yml`) | ADMIE published a curtailment report or a Monthly Energy Mix (fields: month, RES GWh, report link; no dates) | `data/validation/` |
+| Monthly ADMIE check (`monthly_check.yml`) | ADMIE published a curtailment report or a Monthly Energy Bulletin (two optional link fields; no dates) | `data/validation/` |
 | Probe live source (`probe.yml`) | checking a live source before trusting it | nothing |
 
 Workflows that change `data/live/` share the concurrency group `scrape-live` with the hourly scrape, so they wait

@@ -1,17 +1,18 @@
-"""D73: μηνιαίος έλεγχος της σελίδας με τα επίσημα στοιχεία του ΑΔΜΗΕ.
+"""D73/D74: μηνιαίος έλεγχος της σελίδας με τα επίσημα στοιχεία του ΑΔΜΗΕ.
 
 Τρέχει από τη φόρμα «Monthly ADMIE check» (workflow_dispatch). Δύο ανεξάρτητοι έλεγχοι:
 
   1. Πιθανή περικοπή ΑΠΕ μεταφοράς ↔ εντολές περιορισμού. Η μηνιαία αναφορά του ΑΔΜΗΕ («Μηνιαία στοιχεία
      περιορισμών έγχυσης σταθμών ΑΠΕ του ΕΣΜΗΕ ανά 15λεπτο», html ή xlsx) κατεβαίνει από το link της φόρμας,
      διαβάζεται και ΔΕΝ αποθηκεύεται. Κρατάμε μόνο το βάθος ανά ώρα (data/validation/orders/YYYY-MM.json).
-  2. UCE ↔ επίσημο μηνιαίο κενό. Οι επίσημες ΑΠΕ του μήνα (GWh, «Renewable Sources» του Monthly Energy Mix)
-     πληκτρολογούνται στη φόρμα· κενό = επίσημες − μετρημένες ωριαία (φ/β + αιολικά + μικρά υδροηλεκτρικά +
-     βιομάζα, X-Ray), δίπλα στο UCE του μήνα (X-Ray).
+     Ο μήνας βγαίνει από την ίδια την αναφορά.
+  2. ΑΠΕ live ↔ επίσημες μηνιαίες (D74). Το «Μηνιαίο Δελτίο Ενέργειας» του ΑΔΜΗΕ (pdf με κείμενο) έχει στον
+     πίνακα 2.1 όλους τους μήνες του έτους: ΑΠΕ Συστήματος (μεταφορά) και ΑΠΕ Δικτύου (διανομή)· ο 2.3 δίνει
+     τη ΣΗΘΥΑ των κατανεμόμενων μονάδων, που οι ΑΠΕ Συστήματος περιέχουν αλλά τα live στοιχεία όχι. Χωρίς link,
+     το νεότερο Δελτίο βρίσκεται μόνο του από τη σελίδα των Δελτίων. Το pdf διαβάζεται και δεν αποθηκεύεται.
 
-Είσοδοι (env): CHECK_MONTH (YYYY-MM, υποχρεωτικό), RES_GWH (προαιρετικό), REPORT_URL (προαιρετικό).
-Χωρίς RES_GWH και REPORT_URL: απλός επανυπολογισμός όλων των μηνών από τα αποθηκευμένα (π.χ. μετά από αλλαγή
-κανόνα). Γράφει data/validation/official.json (οι είσοδοι), orders/YYYY-MM.json και monthly.json (αποτελέσματα).
+Είσοδοι (env, όλες προαιρετικές): REPORT_URL, BULLETIN_URL. Κάθε εκτέλεση ξαναϋπολογίζει όλους τους μήνες.
+Γράφει data/validation/official.json (επίσημα νούμερα), orders/YYYY-MM.json και monthly.json (αποτελέσματα).
 """
 import calendar
 import collections
@@ -21,23 +22,47 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
+from urllib.parse import urljoin
 
 from jsonio import load_json_strict, load_json_lenient, write_json_atomic
 
 VDIR = 'data/validation'
 OFFICIAL = f'{VDIR}/official.json'
 MONTHLY = f'{VDIR}/monthly.json'
+BULLETIN_PAGE = 'https://www.admie.gr/agora/enimerotika-deltia/miniaia-deltia-energeias'
+FIRST_MONTH = '2026-04'        # πρώτος μήνας με πλήρη live στοιχεία
 HOURS = range(12, 17)          # ώρα λήξης: 11:00–12:00 … 15:00–16:00, όπως η ένδειξη (CURTAIL_HOURS)
 ORDER_MIN = 0.02               # εντολή = επιτρεπόμενη παραγωγή κάτω από 98% της ισχύος αναφοράς (φ/β)
 DEEP_MIN = 0.40                # βαθιά = κάτω από 60%
 COLS = {'q': '15λεπτο αναφοράς', 'max': 'Μέση τιμή Μέγιστης Επιτρεπόμενης Παραγωγής (MW)',
         'ref': 'Ισχύς Αναφοράς (MW)', 'tech': 'Τεχνολογία ΑΠΕ'}
+MON = ['ΙΑΝ', 'ΦΕΒ', 'ΜΑΡ', 'ΑΠΡ', 'ΜΑΪ', 'ΙΟΥΝ', 'ΙΟΥΛ', 'ΑΥΓ', 'ΣΕΠ', 'ΟΚΤ', 'ΝΟΕ', 'ΔΕΚ']
+NUM = r'-?\d{1,3}(?:\.\d{3})*,\d+'
+UA = {'User-Agent': 'Mozilla/5.0 (live-greekpower monthly check)'}
 
 
 def fail(msg):
     print(f'✗ {msg}')
     sys.exit(1)
+
+
+def fetch(url, what, min_bytes=1000):
+    import requests
+    import urllib3
+    urllib3.disable_warnings()
+    for _ in range(3):
+        try:
+            r = requests.get(url, headers=UA, timeout=120, verify=False)
+            if r.status_code == 200 and len(r.content) >= min_bytes:
+                print(f'  λήψη {what}: {len(r.content):,} bytes')
+                return r.content
+            print(f'  λήψη {what}: HTTP {r.status_code}, {len(r.content)} bytes')
+        except Exception as e:
+            print(f'  λήψη {what}: {type(e).__name__}')
+    return None
 
 
 # ── 1. Αναφορά περικοπών → βάθος ανά ώρα ──────────────────────────────────────────────────────────────
@@ -76,48 +101,109 @@ def _rows_xlsx(raw):
         yield q, r[idx['max']], r[idx['ref']], r[idx['tech']]
 
 
-def orders_from_report(raw, month):
-    rows = _rows_xlsx(raw) if raw[:2] == b'PK' else _rows_html(raw)
+def orders_from_report(raw):
+    """→ (μήνας, {ημέρα: {ώρα: [φ/β, αιολικά]}}). Ο μήνας είναι αυτός με τα περισσότερα 15λεπτα."""
+    rows = list(_rows_xlsx(raw) if raw[:2] == b'PK' else _rows_html(raw))
+    if not rows:
+        fail('Η αναφορά δεν έχει γραμμές.')
+    month = collections.Counter(q.strftime('%Y-%m') for q, *_ in rows).most_common(1)[0][0]
     agg = collections.defaultdict(lambda: {'PV': [0.0, 0.0], 'WIND': [0.0, 0.0]})
-    n = other = 0
+    n = 0
     for q, mx, ref, tech in rows:
-        if q.strftime('%Y-%m') != month:
-            other += 1
-            continue
-        if not ref or tech not in ('PV', 'WIND'):
+        if q.strftime('%Y-%m') != month or not ref or tech not in ('PV', 'WIND'):
             continue
         a = agg[(q.strftime('%Y-%m-%d'), q.hour + 1)][tech]
         a[0] += ref
         a[1] += min(mx if mx is not None else ref, ref)
         n += 1
-    if not n:
-        fail(f'Η αναφορά δεν έχει γραμμές για τον μήνα {month} ({other} γραμμές άλλου μήνα). Λάθος link ή λάθος μήνας;')
     days = collections.defaultdict(dict)
     for (d, hr), v in sorted(agg.items()):
-        dep = [round(1 - al / r, 4) if r else None for r, al in (v['PV'], v['WIND'])]
-        days[d][str(hr)] = dep
-    print(f'  αναφορά: {n} 15λεπτα φ/β και αιολικών, {len(agg)} ώρες, {len(days)} ημέρες')
-    return dict(days)
+        days[d][str(hr)] = [round(1 - al / r, 4) if r else None for r, al in (v['PV'], v['WIND'])]
+    print(f'  αναφορά {month}: {n} 15λεπτα φ/β και αιολικών, {len(agg)} ώρες, {len(days)} ημέρες')
+    return month, dict(days)
 
 
-def fetch(url):
-    import requests
-    import urllib3
-    urllib3.disable_warnings()
-    H = {'User-Agent': 'Mozilla/5.0 (live-greekpower monthly check)'}
-    for i in range(3):
-        try:
-            r = requests.get(url, headers=H, timeout=120, verify=False)
-            if r.status_code == 200 and len(r.content) > 1000:
-                print(f'  λήψη: {len(r.content):,} bytes')
-                return r.content
-            print(f'  λήψη: HTTP {r.status_code}, {len(r.content)} bytes')
-        except Exception as e:
-            print(f'  λήψη: {type(e).__name__}')
-    fail('Η αναφορά δεν κατέβηκε. Έλεγξε το link (πρέπει να ανοίγει το αρχείο, όχι τη σελίδα με τη λίστα).')
+# ── 2. Μηνιαίο Δελτίο Ενέργειας → ΑΠΕ Συστήματος / Δικτύου ανά μήνα ─────────────────────────────────────
+def find_bulletin():
+    page = fetch(BULLETIN_PAGE, 'σελίδας Δελτίων', 500)
+    if not page:
+        return None
+    found = re.findall(r'href="([^"]*Energy_Report_(\d{6})_v([\d.]+)_gr\.pdf)"', page.decode('utf-8', 'ignore'))
+    if not found:
+        print('  η σελίδα δεν έχει link Δελτίου (Energy_Report_YYYYMM_v…_gr.pdf)')
+        return None
+    href, ym, ver = max(found, key=lambda f: (f[1], [int(x) for x in f[2].split('.') if x.isdigit()]))
+    url = urljoin(BULLETIN_PAGE, href)
+    print(f'  νεότερο Δελτίο: {ym} v{ver}')
+    return url
 
 
-# ── 2. Υπολογισμοί ανά μήνα ──────────────────────────────────────────────────────────────────────────
+def pdf_text(raw):
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, 'b.pdf')
+        open(p, 'wb').write(raw)
+        r = subprocess.run(['pdftotext', '-layout', p, '-'], capture_output=True)
+        if r.returncode:
+            fail(f'pdftotext: {r.stderr.decode(errors="ignore")[:200]}')
+        return r.stdout.decode('utf-8', errors='ignore')
+
+
+def _section(text, title):
+    i = text.find(title)
+    if i < 0:
+        return ''
+    j = text.find('www.admie.gr', i)
+    return text[i: j if j > 0 else None]
+
+
+def parse_bulletin(text):
+    """Πίνακας 2.1 (ΑΠΕ Συστήματος, ΑΠΕ Δικτύου) και 2.3 (ΣΗΘΥΑ, δεξιά στη σελίδα του 2.2) → {YYYY-MM: {...}}."""
+    fnum = lambda s: float(s.replace('.', '').replace(',', '.'))
+    s21 = _section(text, '2.1 Εξέλιξη Μείγματος Παραγωγής (GWh)')
+    s22 = _section(text, '2.2 Εξέλιξη Μείγματος Συμβατικής Παραγωγής')
+    if not s21 or not s22:
+        fail('Το Δελτίο δεν έχει τους πίνακες 2.1 και 2.2/2.3 όπως τους περιμένουμε.')
+    out = {}
+    row21 = re.compile(r'^\s*(\d{1,2})\s+(' + '|'.join(MON) + r')\s+((?:' + NUM + r'\s+){10}' + NUM + r')\s*$')
+    year = None
+    for ln in s21.splitlines():
+        m = re.match(r'^\s*(20\d\d)\s*$', ln)
+        if m:
+            year = int(m.group(1))
+            continue
+        m = row21.match(ln)
+        if m and year and int(m.group(1)) == MON.index(m.group(2)) + 1:
+            v = [fnum(x) for x in re.findall(NUM, m.group(3))]
+            out[f'{year}-{int(m.group(1)):02d}'] = {'res_system': v[4], 'res_network': v[5]}
+    row23 = re.compile(r'(\d{1,2})\s+(' + '|'.join(MON) + r')\s+((?:' + NUM + r'\s+){5}' + NUM + r')\s*$')
+    year, bad = None, []
+    for ln in s22.splitlines():
+        m = re.match(r'^\s*(20\d\d)(?:\s+20\d\d)?\s*$', ln)
+        if m:
+            year = int(m.group(1))
+            continue
+        m = row23.search(ln)
+        if m and year:
+            v = [fnum(x) for x in re.findall(NUM, m.group(3))]
+            k = f'{year}-{MON.index(m.group(2)) + 1:02d}'
+            if k in out:
+                out[k]['chp'] = v[3]
+                if abs(v[5] - out[k]['res_system']) > 0.05:
+                    bad.append(k)
+    if not out:
+        fail('Δεν βρέθηκε κανένας μήνας στον πίνακα 2.1 του Δελτίου.')
+    if bad or any('chp' not in v for v in out.values()):
+        fail(f'Οι πίνακες 2.1 και 2.3 δεν συμφωνούν ({bad or "λείπει η ΣΗΘΥΑ"}).')
+    print(f'  Δελτίο: {len(out)} μήνες ({min(out)} – {max(out)})')
+    return out
+
+
+# ── 3. Υπολογισμοί ανά μήνα ──────────────────────────────────────────────────────────────────────────
+def days_in(month):
+    y, m = map(int, month.split('-'))
+    return calendar.monthrange(y, m)[1]
+
+
 def curtail_stats(month, orders):
     flagged = with_order = with_order_or_neg = deep = deep_found = 0
     for f in sorted(glob.glob(f'data/live/{month}-*.json')):
@@ -141,80 +227,106 @@ def curtail_stats(month, orders):
             'deep': deep, 'deep_found': deep_found}
 
 
+def live_stats(month):
+    """Άθροισμα live ΑΠΕ Συστήματος / Δικτύου του μήνα (GWh). Ώρες με σύνολο ΑΠΕ αλλά χωρίς διαχωρισμό
+    (25 Οκτ 2026, K22) μοιράζονται με την αναλογία του υπόλοιπου μήνα· επιτρέπονται έως 25 τέτοιες ώρες."""
+    sys_, net, unsplit, hours, filled, days = 0.0, 0.0, 0.0, 0, 0, 0
+    for f in sorted(glob.glob(f'data/live/{month}-*.json')):
+        days += 1
+        for h in (load_json_lenient(f, {}) or {}).get('hours', []):
+            g = h.get('gen') or {}
+            if not h.get('has_data') or g.get('res') is None:
+                continue
+            hours += 1
+            if g.get('res_system') is not None and g.get('res_network') is not None:
+                sys_ += g['res_system']
+                net += g['res_network']
+            else:
+                unsplit += g['res']
+                filled += 1
+    if sys_ + net > 0 and unsplit:
+        share = sys_ / (sys_ + net)
+        sys_, net = sys_ + unsplit * share, net + unsplit * (1 - share)
+    expected = days_in(month) * 24
+    return {'live_res_system_gwh': round(sys_ / 1000, 1), 'live_res_network_gwh': round(net / 1000, 1),
+            'live_split_filled_hours': filled,
+            'live_complete': days == days_in(month) and hours >= expected - 1 and filled <= 25}
+
+
 def uce_stats(month):
-    y, m = map(int, month.split('-'))
-    n_days = calendar.monthrange(y, m)[1]
-    metered = uce = 0.0
-    days = 0
+    uce, days = 0.0, 0
     for f in sorted(glob.glob(f'data/xray/{month}-*.json')):
         t = (load_json_lenient(f, {}) or {}).get('totals') or {}
-        if t.get('uce') is None:
-            continue
-        metered += sum(t.get(k) or 0 for k in ('solar', 'wind', 'small_hydro', 'biomass'))
-        uce += t['uce']
-        days += 1
-    return {'metered_gwh': round(metered / 1000, 1), 'uce_gwh': round(uce / 1000, 1),
-            'xray_days': days, 'days_in_month': n_days}
-
-
-def parse_gwh(s):
-    s = (s or '').strip()
-    if not s:
-        return None
-    v = re.sub(r'[\s.,]', '', s)   # «2.711», «2,711», «2711» → 2711 (οι αναφορές δίνουν ακέραια GWh)
-    if not v.isdigit() or not 500 <= int(v) <= 8000:
-        fail(f'Οι ΑΠΕ του μήνα πρέπει να είναι ακέραιος αριθμός GWh (π.χ. 2711)· δόθηκε «{s}».')
-    return int(v)
+        if t.get('uce') is not None:
+            uce += t['uce']
+            days += 1
+    return {'uce_gwh': round(uce / 1000, 1), 'xray_days': days, 'days_in_month': days_in(month)}
 
 
 def main():
-    month = (os.environ.get('CHECK_MONTH') or '').strip()
-    if month and not re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])', month):
-        fail(f'Ο μήνας πρέπει να είναι της μορφής YYYY-MM (π.χ. 2026-10)· δόθηκε «{month}».')
-    res = parse_gwh(os.environ.get('RES_GWH'))
-    url = (os.environ.get('REPORT_URL') or '').strip()
-    if (res or url) and not month:
-        fail('Λείπει ο μήνας.')
-    if month and month >= dt.date.today().strftime('%Y-%m'):
-        fail(f'Ο μήνας {month} δεν έχει τελειώσει ακόμα.')
+    report_url = (os.environ.get('REPORT_URL') or '').strip()
+    bulletin_url = (os.environ.get('BULLETIN_URL') or '').strip()
+    off = load_json_strict(OFFICIAL, {'schema': 1, 'reports': {}})
+    off.setdefault('reports', {})
+    changed = False
 
-    off = load_json_strict(OFFICIAL, {'schema': 1, 'res_gwh': {}, 'reports': {}})
-    if res:
-        print(f'{month}: επίσημες ΑΠΕ {res} GWh')
-        off['res_gwh'][month] = res
-    if url:
-        print(f'{month}: αναφορά περικοπών')
-        days = orders_from_report(fetch(url), month)
+    if report_url:
+        print('Αναφορά περικοπών')
+        raw = fetch(report_url, 'αναφοράς')
+        if not raw:
+            fail('Η αναφορά δεν κατέβηκε. Έλεγξε το link (πρέπει να ανοίγει το αρχείο, όχι τη σελίδα με τη λίστα).')
+        month, days = orders_from_report(raw)
         write_json_atomic(f'{VDIR}/orders/{month}.json', {
-            'schema': 1, 'month': month, 'report_url': url,
+            'schema': 1, 'month': month, 'report_url': report_url,
             'source': 'ADMIE monthly report of RES injection limitations (per 15 min), aggregated per hour; '
                       'per hour [solar, wind] = 1 − allowed / reference power',
             'days': days})
-        off['reports'][month] = url
-    if res or url:
+        off['reports'][month] = report_url
+        changed = True
+
+    print('Μηνιαίο Δελτίο Ενέργειας')
+    url = bulletin_url or find_bulletin()
+    if url:
+        raw = fetch(url, 'Δελτίου', 100000)
+        if not raw:
+            fail('Το Δελτίο δεν κατέβηκε. Έλεγξε το link.')
+        B = parse_bulletin(pdf_text(raw))
+        old = off.get('bulletin') or {}
+        months = {**(old.get('months') or {}), **B}     # το νεότερο Δελτίο διορθώνει τους προηγούμενους μήνες
+        name = url.rsplit('/', 1)[-1]
+        if months != old.get('months') or name != old.get('file'):
+            off['bulletin'] = {'file': name, 'url': url, 'months': dict(sorted(months.items()))}
+            changed = True
+    elif bulletin_url == '':
+        print('  (δεν βρέθηκε Δελτίο· τα αποθηκευμένα μένουν)')
+    if changed:
         off['updated'] = dt.datetime.now().astimezone().isoformat(timespec='seconds')
         write_json_atomic(OFFICIAL, off)
 
-    months = sorted(set(off['res_gwh']) | {os.path.basename(f)[:7] for f in glob.glob(f'{VDIR}/orders/*.json')})
+    BM = (off.get('bulletin') or {}).get('months') or {}
+    have = {os.path.basename(f)[:7] for f in glob.glob(f'{VDIR}/orders/*.json')} | {m for m in BM if m >= FIRST_MONTH}
     out = []
-    for m in months:
+    for m in sorted(have):
         row = {'month': m}
         O = load_json_lenient(f'{VDIR}/orders/{m}.json', None)
         if O:
             row['curtail'] = curtail_stats(m, O['days'])
             row['report_url'] = O.get('report_url')
-        u = uce_stats(m)
-        row.update(u)
-        if m in off['res_gwh']:
-            row['res_official_gwh'] = off['res_gwh'][m]
-            if u['xray_days'] == u['days_in_month']:
-                row['gap_gwh'] = round(off['res_gwh'][m] - u['metered_gwh'], 1)
+        row.update(uce_stats(m))
+        L = live_stats(m)
+        if m in BM and L['live_complete']:
+            b = BM[m]
+            row.update({k: L[k] for k in ('live_res_system_gwh', 'live_res_network_gwh', 'live_split_filled_hours')})
+            row['off_res_system_gwh'] = round(b['res_system'] - b['chp'], 1)   # χωρίς ΣΗΘΥΑ κατανεμόμενων
+            row['off_res_network_gwh'] = round(b['res_network'], 1)
+            row['off_chp_gwh'] = round(b['chp'], 1)
         out.append(row)
         c = row.get('curtail')
-        print(f"{m}: UCE {u['uce_gwh']} GWh ({u['xray_days']}/{u['days_in_month']} ημέρες)"
-              + (f" · κενό {row['gap_gwh']} GWh" if 'gap_gwh' in row else '')
-              + (f" · ένδειξη με εντολή {c['with_order']}/{c['flagged']}, βαθιές {c['deep_found']}/{c['deep']}" if c else ''))
-    write_json_atomic(MONTHLY, {'schema': 1, 'updated': dt.datetime.now().astimezone().isoformat(timespec='seconds'),
+        print(f"{m}: " + (f"ένδειξη με εντολή {c['with_order']}/{c['flagged']}, βαθιές {c['deep_found']}/{c['deep']}" if c else 'χωρίς αναφορά περικοπών')
+              + (f" · διανομή live {row['live_res_network_gwh']} / επίσημο {row['off_res_network_gwh']} GWh"
+                 f" · μεταφορά live {row['live_res_system_gwh']} / επίσημο {row['off_res_system_gwh']} GWh"
+                 if 'off_res_network_gwh' in row else ''))
+    write_json_atomic(MONTHLY, {'schema': 2, 'updated': dt.datetime.now().astimezone().isoformat(timespec='seconds'),
                                 'order_min': ORDER_MIN, 'deep_min': DEEP_MIN, 'months': out})
     print('✓ έτοιμο')
 
