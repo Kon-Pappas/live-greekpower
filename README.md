@@ -40,8 +40,10 @@ workflows are started by an external cron service (cron-job.org) through `workfl
 
 ## Repository map
 ```
-index.html                    the page (Tailwind + Chart.js, pinned versions; accent colour set in one place at the top)
+index.html                    the page (Tailwind prebuilt CSS + Chart.js, pinned versions; accent colour set in one place at the top)
 js/dashboard.js               all page logic; reads only the data files below
+css/tailwind.css              prebuilt Tailwind 3.4.17 (H11): rebuild with tailwind.config.js after any class change
+tailwind.config.js            Tailwind build settings; reads the accent from index.html (window.ACCENT)
 scraper.py                    hourly: www.admie.gr (fallback iptoanalytics) → data/live/, records, manifest
 price_builder.py              hourly: ENTSO-E A44 day-ahead prices (15-minute) → data/price/
 xray_builder.py               daily: ADMIE ex-post files → data/xray/ (with UCE)

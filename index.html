@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="pageTitle">Greek Power Live</title>
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- H11 / D77: έτοιμο CSS της Tailwind 3.4.17 (χτίζεται από το tailwind.config.js), όχι play CDN -->
+    <link rel="stylesheet" href="css/tailwind.css">
     <script>
-        // ΕΝΑ σημείο για το accent της σελίδας (D09: πλατίνα). Αλλάζεις μόνο αυτές τις τιμές.
+        // ΕΝΑ σημείο για το accent της σελίδας (D09: πλατίνα). Αλλάζεις μόνο αυτές τις τιμές
+        // και ξαναχτίζεις το css/tailwind.css (το tailwind.config.js τις διαβάζει από εδώ).
         window.ACCENT = { 200: '#f1f5f9', 300: '#e2e8f0', 400: '#cbd5e1', 500: '#94a3b8' };
-        tailwind.config = { theme: { extend: { colors: { acc: window.ACCENT } } } };
         document.documentElement.style.setProperty('--acc', window.ACCENT[400]);
     </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
