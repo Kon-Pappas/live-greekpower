@@ -31,7 +31,7 @@ no `schedule:` block (D02): GitHub's own cron is often late by up to an hour.
 | every hour at :05 | `scrape.yml` | day-ahead prices for today and tomorrow (`price_builder.py`, only while incomplete), then the live hours of yesterday and today (`scraper.py`) |
 | 10:15, fallback 13:30 | `xray.yml` | yesterday and the day before: ex-post SCADA + RESMV (`xray_builder.py`), ENTSO-E (`entsoe_builder.py`), ISP2 surplus (`isp_builder.py`), Analysis (`analysis_builder.py`) |
 | every 5 days (1, 6, 11, 16, 21, 26, 31), 09:47 | `monthly_check.yml` | looks for a new curtailment report and a new Monthly Energy Bulletin on admie.gr; downloads only what is missing; commits only if something changed (D76) |
-| by hand | the `*_refresh.yml`, `backfill.yml`, `probe.yml` | history runs over a date range (section 4) |
+| by hand | the `*_refresh.yml`, `backfill.yml`, `probe.yml`, `bess_dist_check.yml` | history runs over a date range (section 4) |
 
 10:15 is when ADMIE has usually published the medium-voltage file (RESMV) of the previous day; 13:30 catches the
 days it is late. Both runs fetch the same days, so the second one simply rewrites them.
@@ -73,6 +73,7 @@ All take a start and end date (`YYYYMMDD`). Run them away from :05–:10 (hourly
 | RES split / Curtailment hints / Flows per country refresh | a rule of the live day changed (D56, D58, D61) | only those fields of `data/live/`, no download for hints |
 | Analysis history refresh (`analysis_refresh.yml`) | any input or wording of the analysis changed | `data/analysis/` |
 | Monthly ADMIE check (`monthly_check.yml`) | ADMIE published a curtailment report or a Monthly Energy Bulletin (two optional link fields; no dates) | `data/validation/` |
+| BESS distribution check (`bess_dist_check.yml`) | re-checking for distribution batteries (K20, D79); January 2027 next | nothing (log and run summary) |
 | Probe live source (`probe.yml`) | checking a live source before trusting it | nothing |
 
 Workflows that change `data/live/` share the concurrency group `scrape-live` with the hourly scrape, so they wait

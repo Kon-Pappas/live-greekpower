@@ -51,6 +51,7 @@ entsoe_builder.py             daily: ENTSO-E A75 generation + A65 load → data/
 isp_builder.py                daily: ADMIE ISP2 energy surplus per hour (Greek time) → data/isp/
 analysis_builder.py           daily: 90-day calibration, UCE decomposition, layers, conclusion → data/analysis/
 recompute_uce.py              recomputes UCE in stored X-Ray files (local only, no download)
+bess_dist_check.py            check for distribution batteries (K20, D79); writes nothing
 monthly_check.py              monthly check against ADMIE's official figures → data/validation/ (manual form)
 probe_source.py               compares a live source with a stored day (writes nothing)
 contract.py                   data contract (schema v1): file layout, derived values, records, manifest
@@ -67,7 +68,7 @@ data/records.json             top-five records and their progression
 data/live_raw.json            scraper's merge memory for yesterday and today (not read by the page)
 .github/workflows/            scrape.yml (hourly), xray.yml (daily), and the manual ones: backfill, xray_refresh,
                               entsoe_refresh, isp_refresh, price_refresh, analysis_refresh, res_split_refresh,
-                              curtail_hints_refresh, flows_refresh, monthly_check, probe (see docs/ARCHITECTURE.md)
+                              curtail_hints_refresh, flows_refresh, monthly_check, bess_dist_check, probe (see docs/ARCHITECTURE.md)
 docs/                         ARCHITECTURE, DATA_DICTIONARY, METHODS, DECISIONS, KNOWN_ISSUES, ROADMAP
 ```
 

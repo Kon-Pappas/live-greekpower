@@ -73,6 +73,9 @@ Each month: Actions → **Monthly ADMIE check**. Both fields optional: the link 
 - *To revisit after a year of months (D75):* a corrected UCE, if the revision share proves stable by season.
 - *Lead (not started):* ADMIE file category `RESMVLVPROD` ("certified MV, LV RES injections", monthly), for a finer split of distribution RES.
 
+## Distribution batteries (K20)
+- **January 2027:** re-run Actions → BESS distribution check (D79); batteries behind the meter of RES parks are expected to start discharging to the grid. Compare with the 9 Dec 2026 results in K20.
+
 ## Family-wide (separate thread)
 Pin CDN versions in every dashboard. Replace the Tailwind play CDN with a prebuilt CSS file (H11): live done as pilot (8 Dec 2026, D77); Flows, BESS, Gas-Power, BigHydro, DAM vs ISP1 in their own threads.
 

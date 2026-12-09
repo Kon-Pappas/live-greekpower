@@ -1,0 +1,157 @@
+"""D79 / K20: έλεγχος για μπαταρίες της διανομής (ΔΕΔΔΗΕ) που δεν βλέπει ο ΑΔΜΗΕ.
+
+Δεν γράφει τίποτα στο repo· τυπώνει πίνακες στο log και στη σύνοψη του run (workflow «BESS distribution check»).
+Διαβάζει μόνο αποθηκευμένα αρχεία: data/xray/ (φ/β = SCADA + RESMV, UCE, αιολικά) και data/live/ (στόλος BESS ΑΔΜΗΕ).
+
+Υπόθεση: μια μπαταρία που ψάχνουμε δουλεύει με το ωριαίο μοτίβο του στόλου του ΑΔΜΗΕ (ίδια σήματα αγοράς).
+Μοτίβο s = καθαρή λειτουργία του στόλου (εκφόρτιση − φόρτιση) / μέγεθος του στόλου (p99 της εκφόρτισης των
+προηγούμενων 14 ημερών). Ο συντελεστής β βγαίνει σε MW: «πόσα MW μπαταρίας με αυτό το μοτίβο φαίνονται».
+
+  Έλεγχος 1: «φ/β» στο σκοτάδι (ήλιος < −6° όλη την ώρα). Μόνο η εκφόρτιση (s > 0): οι υβριδικοί φορτίζουν από
+             το δικό τους φ/β, άρα η φόρτιση δεν φαίνεται. Σταθερά ανά ημέρα (αφαιρεί «κολλημένες» νυχτερινές τιμές).
+  Έλεγχος 2: UCE στο σκοτάδι = σταθερά ανά ώρα + k·αιολικά + β·s (η σταθερά ανά ώρα αφαιρεί το σχήμα της νύχτας
+             του UCE, που αλλιώς μοιάζει με το μοτίβο του στόλου).
+Συνθετική μπαταρία: προσθέτουμε τεχνητά 25 / 50 / 100 MW με το ίδιο μοτίβο και βλέπουμε αν ο έλεγχος την ξαναβρίσκει·
+έτσι φαίνεται το μικρότερο μέγεθος που «βλέπει» κάθε έλεγχος. Εύρος 90%: bootstrap ανά ημέρα.
+Αυτό που ΔΕΝ ελέγχεται: ό,τι καταλήγει μόνο στο φορτίο. Μπαταρίες πίσω από τον μετρητή (αυτοκατανάλωση), και επίσης
+arbitrage στη διανομή που η live εκτίμηση του ΑΔΜΗΕ δεν μετρά· ένα σταθερό νυχτερινό επίπεδο χάνεται και στη σταθερά ανά ώρα.
+Μπορούν να ισχύουν και τα δύο μαζί (π.χ. λίγο arbitrage + κρυφή αυτοκατανάλωση).
+"""
+import collections
+import datetime as dt
+import glob
+import math
+import os
+import random
+
+from analysis_builder import huber_fit
+from jsonio import load_json_lenient
+
+START = '2026-06-18'          # ξεκίνημα του στόλου BESS του ΑΔΜΗΕ
+SYNTH = (25, 50, 100)
+LAT, LON = 37.98, 23.73       # Αθήνα
+
+
+def sun_elevation(day, hr_end, minute):
+    """Ύψος ηλίου (μοίρες) στην αρχή της ώρας λήξης hr_end + minute, ώρα Ελλάδας (EEST έως την αλλαγή του Οκτωβρίου)."""
+    d = dt.date.fromisoformat(day)
+    last_sun_oct = max(dt.date(d.year, 10, x) for x in range(25, 32) if dt.date(d.year, 10, x).weekday() == 6)
+    last_sun_mar = max(dt.date(d.year, 3, x) for x in range(25, 32) if dt.date(d.year, 3, x).weekday() == 6)
+    off = 3 if last_sun_mar <= d < last_sun_oct else 2
+    t = dt.datetime(d.year, d.month, d.day) + dt.timedelta(hours=hr_end - 1 - off, minutes=minute)
+    n, h = t.timetuple().tm_yday, t.hour + t.minute / 60
+    g = 2 * math.pi / 365 * (n - 1 + (h - 12) / 24)
+    decl = (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g)
+            + 0.000907 * math.sin(2 * g) - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g))
+    eq = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g) - 0.014615 * math.cos(2 * g)
+                   - 0.040849 * math.sin(2 * g))
+    ha = math.radians((h * 60 + eq + 4 * LON) / 4 - 180)
+    lat = math.radians(LAT)
+    return math.degrees(math.asin(math.sin(lat) * math.sin(decl) + math.cos(lat) * math.cos(decl) * math.cos(ha)))
+
+
+def load_rows():
+    days = sorted(os.path.basename(f)[:10] for f in glob.glob('data/xray/20*.json'))
+    days = [d for d in days if d >= START]
+    fleet_hist, rows = [], []
+    for d in days:
+        L = load_json_lenient(f'data/live/{d}.json', {}) or {}
+        st = {h['hr']: (h['storage'].get('dis') or 0) - (h['storage'].get('chg') or 0)
+              for h in L.get('hours', []) if h.get('has_data') and h.get('storage')}
+        recent = sorted(fleet_hist[-14 * 24:])
+        size = recent[int(0.99 * (len(recent) - 1))] if len(recent) >= 72 else None
+        fleet_hist += [v for v in st.values() if v > 0]
+        if not size or size < 50:
+            continue
+        for h in (load_json_lenient(f'data/xray/{d}.json', {}) or {}).get('hours', []):
+            if h.get('uce') is None or h.get('solar') is None or h['hr'] not in st:
+                continue
+            dark = sun_elevation(d, h['hr'], 0) < -6 and sun_elevation(d, h['hr'], 59) < -6
+            rows.append({'d': d, 'hr': h['hr'], 'uce': h['uce'], 'wind': h.get('wind') or 0.0,
+                         'solar': h['solar'], 's': st[h['hr']] / size, 'dark': dark})
+    return rows
+
+
+def test_solar(rs, P=0):
+    by = collections.defaultdict(list)
+    for r in rs:
+        if r['dark']:
+            e = max(r['s'], 0)
+            by[r['d']].append((r['solar'] + P * e, e))
+    xs, ys = [], []
+    for g in by.values():
+        if len(g) < 4:
+            continue
+        my, mx = sum(a for a, _ in g) / len(g), sum(b for _, b in g) / len(g)
+        xs += [b - mx for _, b in g]
+        ys += [a - my for a, _ in g]
+    sxx = sum(x * x for x in xs)
+    return sum(x * y for x, y in zip(xs, ys)) / sxx if sxx else None
+
+
+def test_uce(rs, P=0):
+    rs = [r for r in rs if r['dark']]
+    hrs = sorted({r['hr'] for r in rs})
+    if len(rs) < 100:
+        return None
+    X = [[1.0 if r['hr'] == h else 0.0 for h in hrs] + [r['wind'], r['s']] for r in rs]
+    b = huber_fit(X, [r['uce'] + P * r['s'] for r in rs], iters=8)
+    return b[-1] if b else None
+
+
+def ci90(rs, fn, B=150, seed=1):
+    G = collections.defaultdict(list)
+    for r in rs:
+        G[r['d']].append(r)
+    keys, rnd, est = list(G), random.Random(seed), []
+    for _ in range(B):
+        v = fn([r for k in (rnd.choice(keys) for _ in keys) for r in G[k]])
+        if v is not None:
+            est.append(v)
+    est.sort()
+    return (est[int(0.05 * len(est))], est[int(0.95 * len(est))]) if est else (None, None)
+
+
+def periods(rows):
+    months = sorted({r['d'][:7] for r in rows})
+    out = [(m, m + '-01', m + '-31') for m in months]
+    out.append((f'όλο ({rows[0]["d"]} – {rows[-1]["d"]})', rows[0]['d'], rows[-1]['d']))
+    return out
+
+
+def main():
+    rows = load_rows()
+    if not rows:
+        print('Δεν υπάρχουν δεδομένα.')
+        return
+    lines = [f'### Έλεγχος για μπαταρίες της διανομής (D79, K20)\n', f'{len(rows)} ώρες, {rows[0]["d"]} – {rows[-1]["d"]}.\n']
+    # Ισχύς → ενέργεια: με το μοτίβο του στόλου, 1 MW αποδίδει κάθε μέρα όσο ο στόλος σε «ώρες πλήρους ισχύος»
+    eh = collections.defaultdict(float)
+    for r in rows:
+        eh[r['d']] += max(r['s'], 0)
+    hrs = sorted(eh.values())[len(eh) // 2]
+    lines.append(f'Με το μοτίβο του στόλου, 1 MW ≈ {hrs:.1f} MWh εκφόρτισης την ημέρα (διάμεσος)· '
+                 f'25 MW ≈ {25 * hrs:.0f}, 50 MW ≈ {50 * hrs:.0f}, 100 MW ≈ {100 * hrs:.0f} MWh/ημέρα.\n')
+    for title, fn in (('Έλεγχος 1: «φ/β» στο σκοτάδι (μόνο εκφόρτιση, μεταφορά + διανομή)', test_solar),
+                      ('Έλεγχος 2: UCE στο σκοτάδι (σταθερά ανά ώρα)', test_uce)):
+        lines += [f'\n**{title}**\n', '| Περίοδος | ημέρες | β (MW) | εύρος 90% | ' + ' | '.join(f'+{P} MW →' for P in SYNTH) + ' |',
+                  '|---|---|---|---|' + '---|' * len(SYNTH)]
+        for lab, a, b in periods(rows):
+            rs = [r for r in rows if a <= r['d'] <= b]
+            est = fn(rs)
+            if est is None:
+                continue
+            lo, hi = ci90(rs, fn)
+            syn = ' | '.join(f'{fn(rs, P):.1f}' for P in SYNTH)
+            lines.append(f'| {lab} | {len({r["d"] for r in rs})} | {est:.1f} | {lo:.1f} … {hi:.1f} | {syn} |')
+    lines.append('\nΑνάγνωση: μια μπαταρία φαίνεται όταν το «+P MW →» βγαίνει έξω από το εύρος 90%. '
+                 'β κοντά στο 0 με στενό εύρος = καμία μπαταρία με αυτό το μοτίβο πάνω από το μέγεθος που ξεχωρίζει.')
+    text = '\n'.join(lines)
+    print(text)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+            f.write(text + '\n')
+
+
+if __name__ == '__main__':
+    main()
