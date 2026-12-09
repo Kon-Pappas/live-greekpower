@@ -1,0 +1,22 @@
+name: BESS distribution check
+
+# D79 / K20: ψάχνει μπαταρίες της διανομής (ΔΕΔΔΗΕ) που δεν βλέπει ο ΑΔΜΗΕ, στα αποθηκευμένα αρχεία.
+# Δεν γράφει τίποτα στο repo· τα αποτελέσματα είναι στο log και στη σύνοψη του run. Χωρίς πεδία.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+      - run: pip install pytz
+      - name: Check
+        run: python -u bess_dist_check.py
