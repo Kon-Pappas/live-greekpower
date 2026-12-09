@@ -365,7 +365,13 @@
                 <p class="text-xs text-slate-400 max-w-4xl" id="anCalSub"></p>
                 <div id="anCalTiles" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4"></div>
                 <div class="relative h-[260px] mt-5"><canvas id="anCalChart"></canvas></div>
-                <p class="text-xs text-slate-400 mt-3" id="anBessNote"></p>
+                <!-- D80: μπαταρίες της διανομής, ένα αποτέλεσμα ανά μήνα (data/validation/bess_dist.json, «BESS distribution check») -->
+                <div class="mt-6 pt-5 border-t border-slate-700/60 hidden" id="anBessBox">
+                    <h3 class="text-sm font-semibold text-slate-200" id="anBessTitle"></h3>
+                    <p class="text-xs text-slate-400 mt-1 max-w-4xl" id="anBessSub"></p>
+                    <div class="relative h-[260px] mt-3"><canvas id="anBessChart"></canvas></div>
+                    <p class="text-xs text-slate-400 mt-2" id="anBessNote"></p>
+                </div>
             </div>
         </section>
 

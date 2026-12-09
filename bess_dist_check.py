@@ -1,6 +1,7 @@
-"""D79 / K20: έλεγχος για μπαταρίες της διανομής (ΔΕΔΔΗΕ) που δεν βλέπει ο ΑΔΜΗΕ.
+"""D79, D80 / K20: έλεγχος για μπαταρίες της διανομής (ΔΕΔΔΗΕ) που δεν βλέπει ο ΑΔΜΗΕ.
 
-Δεν γράφει τίποτα στο repo· τυπώνει πίνακες στο log και στη σύνοψη του run (workflow «BESS distribution check»).
+Γράφει μόνο data/validation/bess_dist.json (ένα αποτέλεσμα ανά ολοκληρωμένο μήνα, για το γράφημα της Ανάλυσης, D80)
+και τυπώνει πίνακα στη σύνοψη του run (workflow «BESS distribution check», cron-job.org στις 2 κάθε μήνα).
 Διαβάζει μόνο αποθηκευμένα αρχεία: data/xray/ (φ/β = SCADA + RESMV, UCE, αιολικά) και data/live/ (στόλος BESS ΑΔΜΗΕ).
 
 Υπόθεση: μια μπαταρία που ψάχνουμε δουλεύει με το ωριαίο μοτίβο του στόλου του ΑΔΜΗΕ (ίδια σήματα αγοράς).
@@ -112,11 +113,25 @@ def ci90(rs, fn, B=150, seed=1):
     return (est[int(0.05 * len(est))], est[int(0.95 * len(est))]) if est else (None, None)
 
 
-def periods(rows):
-    months = sorted({r['d'][:7] for r in rows})
-    out = [(m, m + '-01', m + '-31') for m in months]
-    out.append((f'όλο ({rows[0]["d"]} – {rows[-1]["d"]})', rows[0]['d'], rows[-1]['d']))
-    return out
+OUT = 'data/validation/bess_dist.json'
+MIN_DAYS = 10
+
+
+def month_result(rs, fn):
+    est = fn(rs)
+    if est is None:
+        return None
+    lo, hi = ci90(rs, fn)
+    return {'b': round(est, 1), 'lo': round(lo, 1), 'hi': round(hi, 1)}
+
+
+def energy_hours(rs):
+    """Ώρες πλήρους ισχύος του στόλου ανά ημέρα (διάμεσος): 1 MW με αυτό το μοτίβο ≈ τόσες MWh/ημέρα."""
+    eh = collections.defaultdict(float)
+    for r in rs:
+        eh[r['d']] += max(r['s'], 0)
+    v = sorted(eh.values())
+    return round(v[len(v) // 2], 2) if v else None
 
 
 def main():
@@ -124,28 +139,56 @@ def main():
     if not rows:
         print('Δεν υπάρχουν δεδομένα.')
         return
-    lines = [f'### Έλεγχος για μπαταρίες της διανομής (D79, K20)\n', f'{len(rows)} ώρες, {rows[0]["d"]} – {rows[-1]["d"]}.\n']
-    # Ισχύς → ενέργεια: με το μοτίβο του στόλου, 1 MW αποδίδει κάθε μέρα όσο ο στόλος σε «ώρες πλήρους ισχύος»
-    eh = collections.defaultdict(float)
-    for r in rows:
-        eh[r['d']] += max(r['s'], 0)
-    hrs = sorted(eh.values())[len(eh) // 2]
-    lines.append(f'Με το μοτίβο του στόλου, 1 MW ≈ {hrs:.1f} MWh εκφόρτισης την ημέρα (διάμεσος)· '
-                 f'25 MW ≈ {25 * hrs:.0f}, 50 MW ≈ {50 * hrs:.0f}, 100 MW ≈ {100 * hrs:.0f} MWh/ημέρα.\n')
-    for title, fn in (('Έλεγχος 1: «φ/β» στο σκοτάδι (μόνο εκφόρτιση, μεταφορά + διανομή)', test_solar),
-                      ('Έλεγχος 2: UCE στο σκοτάδι (σταθερά ανά ώρα)', test_uce)):
-        lines += [f'\n**{title}**\n', '| Περίοδος | ημέρες | β (MW) | εύρος 90% | ' + ' | '.join(f'+{P} MW →' for P in SYNTH) + ' |',
-                  '|---|---|---|---|' + '---|' * len(SYNTH)]
-        for lab, a, b in periods(rows):
-            rs = [r for r in rows if a <= r['d'] <= b]
-            est = fn(rs)
-            if est is None:
-                continue
-            lo, hi = ci90(rs, fn)
-            syn = ' | '.join(f'{fn(rs, P):.1f}' for P in SYNTH)
-            lines.append(f'| {lab} | {len({r["d"] for r in rs})} | {est:.1f} | {lo:.1f} … {hi:.1f} | {syn} |')
-    lines.append('\nΑνάγνωση: μια μπαταρία φαίνεται όταν το «+P MW →» βγαίνει έξω από το εύρος 90%. '
-                 'β κοντά στο 0 με στενό εύρος = καμία μπαταρία με αυτό το μοτίβο πάνω από το μέγεθος που ξεχωρίζει.')
+    today = dt.date.today().strftime('%Y-%m')
+    old = load_json_lenient(OUT, {}) or {}
+    have = {m['month']: m for m in old.get('months', []) if not os.environ.get('RECOMPUTE')}
+    out = []
+    # μόνο ολοκληρωμένοι μήνες· όσοι υπάρχουν ήδη μένουν όπως είναι (με RECOMPUTE=1 ξαναϋπολογίζονται όλοι)
+    for m in sorted({r['d'][:7] for r in rows}):
+        if m >= today:
+            continue
+        if m in have:
+            out.append(have[m])
+            continue
+        rs = [r for r in rows if r['d'][:7] == m]
+        if len({r['d'] for r in rs}) < MIN_DAYS:      # π.χ. Ιούνιος 2026: μόνο 3 ημέρες με αρκετό στόλο
+            continue
+        print(f'{m}: {len({r["d"] for r in rs})} ημέρες …')
+        out.append({'month': m, 'days': len({r['d'] for r in rs}), 'mwh_per_mw': energy_hours(rs),
+                    'pv_dark': month_result(rs, test_solar), 'uce_dark': month_result(rs, test_uce)})
+    full = [r for r in rows if r['d'][:7] < today]
+    res = {'schema': 1, 'updated': dt.datetime.now().astimezone().isoformat(timespec='seconds'),
+           'period': [full[0]['d'], full[-1]['d']] if full else None, 'mwh_per_mw': energy_hours(full),
+           'synthetic_mw': list(SYNTH), 'months': out,
+           'overall': {'days': len({r['d'] for r in full}), 'pv_dark': month_result(full, test_solar),
+                       'uce_dark': month_result(full, test_uce)} if full else None}
+    old_cmp = {k: v for k, v in old.items() if k != 'updated'}
+    new_cmp = {k: v for k, v in res.items() if k != 'updated'}
+    if old_cmp != new_cmp:
+        from jsonio import write_json_atomic
+        write_json_atomic(OUT, res)
+    # σύνοψη
+    k = res['mwh_per_mw'] or 0
+    lines = ['### Έλεγχος για μπαταρίες της διανομής (D79, D80, K20)\n',
+             f'Μήνες: {len(out)} ({out[0]["month"]} – {out[-1]["month"]}). Με το μοτίβο του στόλου, 1 MW ≈ {k:.1f} MWh/ημέρα.\n',
+             '| Μήνας | φ/β στο σκοτάδι (MWh/ημ.) | εύρος 90% | UCE στο σκοτάδι (MWh/ημ.) | εύρος 90% |', '|---|---|---|---|---|']
+    alerts = []
+    for m in out:
+        f = m['mwh_per_mw'] or k
+        cell = lambda x: (f"{x['b'] * f:.0f}", f"{x['lo'] * f:.0f} … {x['hi'] * f:.0f}") if x else ('–', '–')
+        a1, a2 = cell(m['pv_dark']), cell(m['uce_dark'])
+        lines.append(f"| {m['month']} | {a1[0]} | {a1[1]} | {a2[0]} | {a2[1]} |")
+        for key, name in (('pv_dark', 'φ/β στο σκοτάδι'), ('uce_dark', 'UCE στο σκοτάδι')):
+            x = m[key]
+            if x and x['lo'] > 0:
+                alerts.append(f"{m['month']}: {name} πάνω από το μηδέν ({x['lo'] * f:.0f} … {x['hi'] * f:.0f} MWh/ημ.)")
+    o = res['overall']
+    if o:
+        c = lambda x: f"{x['b'] * k:.0f} ({x['lo'] * k:.0f} … {x['hi'] * k:.0f})" if x else '–'
+        lines.append(f"| **σύνολο** ({o['days']} ημ.) | {c(o['pv_dark'])} | | {c(o['uce_dark'])} | |")
+    last = out[-1]['month'] if out else None
+    news = [a for a in alerts if last and a.startswith(last)]
+    lines.append('\n' + ('⚠️ ' + '; '.join(news) if news else f'Τίποτα νέο για τον {last}: κανένας έλεγχος δεν βγήκε πάνω από το μηδέν.'))
     text = '\n'.join(lines)
     print(text)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
