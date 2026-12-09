@@ -1,17 +1,23 @@
 name: BESS distribution check
 
-# D79 / K20: ψάχνει μπαταρίες της διανομής (ΔΕΔΔΗΕ) που δεν βλέπει ο ΑΔΜΗΕ, στα αποθηκευμένα αρχεία.
-# Δεν γράφει τίποτα στο repo· τα αποτελέσματα είναι στο log και στη σύνοψη του run. Χωρίς πεδία.
+# D79, D80 / K20: ψάχνει μπαταρίες της διανομής (ΔΕΔΔΗΕ) που δεν βλέπει ο ΑΔΜΗΕ, στα αποθηκευμένα αρχεία.
+# Ξεκινά από το cron-job.org στις 2 κάθε μήνα, 04:47 (D02: κανένα schedule: εδώ). Χωρίς πεδία.
+# Γράφει μόνο το data/validation/bess_dist.json (ένα αποτέλεσμα ανά ολοκληρωμένο μήνα, για το γράφημα της Ανάλυσης)·
+# αν δεν άλλαξε τίποτα, κανένα commit. Πίνακας και ετυμηγορία στη σύνοψη του run.
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: scrape-live
+  cancel-in-progress: false
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -20,3 +26,19 @@ jobs:
       - run: pip install pytz
       - name: Check
         run: python -u bess_dist_check.py
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add data/validation/bess_dist.json
+          if git diff --staged --quiet; then
+            echo "Καμία αλλαγή."
+            exit 0
+          fi
+          git commit -m "Έλεγχος μπαταριών διανομής: $(date +%Y-%m)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            echo "Push απέτυχε (προσπάθεια $i), νέα δοκιμή σε 10s..."
+            sleep 10
+          done
+          exit 1
