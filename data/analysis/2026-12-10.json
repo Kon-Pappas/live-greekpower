@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "updated": "2026-12-11T10:17:01+02:00",
+  "calibration": {
+    "window_days": 90,
+    "from": "2026-09-12",
+    "to": "2026-12-10",
+    "hours": 2155,
+    "base": 58.9,
+    "k_wind": 0.057,
+    "k_solar": 0.1855,
+    "ci90": {
+      "base": [
+        21.61,
+        80.1824
+      ],
+      "k_wind": [
+        0.0444,
+        0.0801
+      ],
+      "k_solar": [
+        0.1777,
+        0.1941
+      ]
+    },
+    "diag_bess": {
+      "fleet_p99": 624.0,
+      "k_bess": 0.0046,
+      "expected_if_in_uce": 0.16
+    }
+  },
+  "uce_decomposition": {
+    "hours": [
+      {
+        "hr": 1,
+        "uce": 99.4,
+        "pv": 0.2,
+        "wind": 62.5,
+        "base": 58.9,
+        "residual": -22.2
+      },
+      {
+        "hr": 2,
+        "uce": 122.5,
+        "pv": 0.2,
+        "wind": 60.3,
+        "base": 58.9,
+        "residual": 3.1
+      },
+      {
+        "hr": 3,
+        "uce": 164.6,
+        "pv": 0.2,
+        "wind": 65.4,
+        "base": 58.9,
+        "residual": 40.1
+      },
+      {
+        "hr": 4,
+        "uce": 149.1,
+        "pv": 0.2,
+        "wind": 75.0,
+        "base": 58.9,
+        "residual": 15.1
+      },
+      {
+        "hr": 5,
+        "uce": 146.7,
+        "pv": 0.2,
+        "wind": 77.7,
+        "base": 58.9,
+        "residual": 9.9
+      },
+      {
+        "hr": 6,
+        "uce": 166.9,
+        "pv": 0.2,
+        "wind": 78.0,
+        "base": 58.9,
+        "residual": 29.8
+      },
+      {
+        "hr": 7,
+        "uce": 180.5,
+        "pv": 0.2,
+        "wind": 74.4,
+        "base": 58.9,
+        "residual": 47.0
+      },
+      {
+        "hr": 8,
+        "uce": 233.3,
+        "pv": 2.9,
+        "wind": 69.5,
+        "base": 58.9,
+        "residual": 102.0
+      },
+      {
+        "hr": 9,
+        "uce": 297.4,
+        "pv": 69.5,
+        "wind": 65.0,
+        "base": 58.9,
+        "residual": 104.1
+      },
+      {
+        "hr": 10,
+        "uce": 414.3,
+        "pv": 180.3,
+        "wind": 57.3,
+        "base": 58.9,
+        "residual": 117.8
+      },
+      {
+        "hr": 11,
+        "uce": 498.3,
+        "pv": 238.0,
+        "wind": 57.1,
+        "base": 58.9,
+        "residual": 144.3
+      },
+      {
+        "hr": 12,
+        "uce": 274.2,
+        "pv": 272.1,
+        "wind": 63.4,
+        "base": 58.9,
+        "residual": -120.2
+      },
+      {
+        "hr": 13,
+        "uce": 123.3,
+        "pv": 302.5,
+        "wind": 69.7,
+        "base": 58.9,
+        "residual": -307.7
+      },
+      {
+        "hr": 14,
+        "uce": -16.7,
+        "pv": 270.0,
+        "wind": 62.9,
+        "base": 58.9,
+        "residual": -408.5
+      },
+      {
+        "hr": 15,
+        "uce": -226.9,
+        "pv": 174.5,
+        "wind": 62.0,
+        "base": 58.9,
+        "residual": -522.3
+      },
+      {
+        "hr": 16,
+        "uce": -70.0,
+        "pv": 99.7,
+        "wind": 75.6,
+        "base": 58.9,
+        "residual": -304.2
+      },
+      {
+        "hr": 17,
+        "uce": 174.0,
+        "pv": 26.5,
+        "wind": 86.8,
+        "base": 58.9,
+        "residual": 1.8
+      },
+      {
+        "hr": 18,
+        "uce": 131.9,
+        "pv": 0.6,
+        "wind": 79.3,
+        "base": 58.9,
+        "residual": -6.9
+      },
+      {
+        "hr": 19,
+        "uce": 399.1,
+        "pv": 0.6,
+        "wind": 75.2,
+        "base": 58.9,
+        "residual": 264.5
+      },
+      {
+        "hr": 20,
+        "uce": 345.6,
+        "pv": 0.6,
+        "wind": 67.3,
+        "base": 58.9,
+        "residual": 218.9
+      },
+      {
+        "hr": 21,
+        "uce": 399.4,
+        "pv": 0.6,
+        "wind": 61.2,
+        "base": 58.9,
+        "residual": 278.8
+      },
+      {
+        "hr": 22,
+        "uce": 412.9,
+        "pv": 0.6,
+        "wind": 54.6,
+        "base": 58.9,
+        "residual": 298.8
+      },
+      {
+        "hr": 23,
+        "uce": 346.5,
+        "pv": 0.6,
+        "wind": 46.6,
+        "base": 58.9,
+        "residual": 240.4
+      },
+      {
+        "hr": 24,
+        "uce": 390.0,
+        "pv": 0.6,
+        "wind": 39.8,
+        "base": 58.9,
+        "residual": 290.8
+      }
+    ],
+    "totals": {
+      "uce": 5156.3,
+      "pv": 1641.6,
+      "wind": 1586.6,
+      "base": 1413.6,
+      "residual": 515.2
+    }
+  },
+  "layers": {
+    "load": {
+      "demand": 177861.0,
+      "net_load": 164265.0,
+      "crete": 7162.0,
+      "transmission_no_crete": 157103.0,
+      "mv": 8439.7,
+      "lv": 5156.3,
+      "entsoe": 171251.9
+    },
+    "res": {
+      "transmission": 33856.0,
+      "metered": 42295.7,
+      "live": 47452.0,
+      "live_sw": 43732.50000000001,
+      "entsoe": 41312.8,
+      "entsoe_status": "provisional"
+    }
+  },
+  "records": [
+    {
+      "scope": "daily",
+      "cat": "bess_chg",
+      "rank": 1,
+      "value": 3047.0,
+      "id": "2026-12-10"
+    },
+    {
+      "scope": "daily",
+      "cat": "bess_dis",
+      "rank": 3,
+      "value": 2727.0,
+      "id": "2026-12-10"
+    },
+    {
+      "scope": "hourly",
+      "cat": "bess_chg",
+      "rank": 3,
+      "value": 696.0,
+      "id": "2026-12-10, 12:00"
+    }
+  ],
+  "entsoe_gap": {
+    "biomass": 1894.8,
+    "small_hydro": 1908.5,
+    "entsoe_biomass": null,
+    "entsoe_ror": null,
+    "hours": 24
+  },
+  "missing": [],
+  "conclusion": {
+    "el": [
+      "Στις 10 Δεκεμβρίου 2026 η ζήτηση ήταν 177,9 GWh και οι ΑΠΕ με τα υδροηλεκτρικά κάλυψαν το 39,7% της εγχώριας παραγωγής (live ΑΔΜΗΕ, ΑΠΕ με ΣΗΘΥΑ). Οι καθαρές εξαγωγές ήταν 17,6 GWh και η μέση τιμή επόμενης ημέρας 391,27 €/MWh.",
+      "Από την παραγωγή της διανομής, 5,2 GWh δεν μετρήθηκαν ωριαία. Εκτιμώνται 1,6 GWh φ/β στέγης και χαμηλής τάσης, 1,6 GWh αιολικά της διανομής και 1,4 GWh μικρές μονάδες· το υπόλοιπο (+0,5 GWh) είναι απόκλιση της εκτίμησης του ΑΔΜΗΕ από το μοντέλο.",
+      "Προς την Κρήτη στάλθηκαν 7,2 GWh μέσα από τα δύο καλώδια.",
+      "Στην ENTSO-E (προσωρινή έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 41,3 GWh, έναντι 43,7 GWh στα live στοιχεία του ΑΔΜΗΕ.",
+      "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS (ημερήσιο, #1), εκφόρτιση BESS (ημερήσιο, #3), φόρτιση BESS (ωριαίο, #3)."
+    ],
+    "en": [
+      "On 10 December 2026 demand was 177.9 GWh and renewables with hydro covered 39.7% of domestic generation (ADMIE live, RES incl. CHP). Net exports were 17.6 GWh and the average day-ahead price 391.27 €/MWh.",
+      "Of distribution-level generation, 5.2 GWh was not metered hourly. An estimated 1.6 GWh came from rooftop and other low-voltage solar, 1.6 GWh from distribution-connected wind and 1.4 GWh from small units; the remainder (+0.5 GWh) is the difference between ADMIE's estimate and the model.",
+      "7.2 GWh was sent to Crete through the two cables.",
+      "In ENTSO-E's provisional data, the day's solar, wind and biomass add up to 41.3 GWh, against 43.7 GWh in ADMIE's live figures.",
+      "Records of the day in the top five: BESS charge (daily, #1), BESS discharge (daily, #3), BESS charge (hourly, #3)."
+    ]
+  },
+  "conclusion_sections": {
+    "el": [
+      {
+        "k": "day",
+        "ps": [
+          "Στις 10 Δεκεμβρίου 2026 η ζήτηση ήταν 177,9 GWh και οι ΑΠΕ με τα υδροηλεκτρικά κάλυψαν το 39,7% της εγχώριας παραγωγής (live ΑΔΜΗΕ, ΑΠΕ με ΣΗΘΥΑ). Οι καθαρές εξαγωγές ήταν 17,6 GWh και η μέση τιμή επόμενης ημέρας 391,27 €/MWh."
+        ]
+      },
+      {
+        "k": "uce",
+        "ps": [
+          "Από την παραγωγή της διανομής, 5,2 GWh δεν μετρήθηκαν ωριαία. Εκτιμώνται 1,6 GWh φ/β στέγης και χαμηλής τάσης, 1,6 GWh αιολικά της διανομής και 1,4 GWh μικρές μονάδες· το υπόλοιπο (+0,5 GWh) είναι απόκλιση της εκτίμησης του ΑΔΜΗΕ από το μοντέλο."
+        ]
+      },
+      {
+        "k": "crete",
+        "ps": [
+          "Προς την Κρήτη στάλθηκαν 7,2 GWh μέσα από τα δύο καλώδια."
+        ]
+      },
+      {
+        "k": "entsoe",
+        "ps": [
+          "Στην ENTSO-E (προσωρινή έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 41,3 GWh, έναντι 43,7 GWh στα live στοιχεία του ΑΔΜΗΕ."
+        ]
+      },
+      {
+        "k": "rec",
+        "ps": [
+          "Ρεκόρ της ημέρας στις πέντε κορυφαίες θέσεις: φόρτιση BESS (ημερήσιο, #1), εκφόρτιση BESS (ημερήσιο, #3), φόρτιση BESS (ωριαίο, #3)."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "k": "day",
+        "ps": [
+          "On 10 December 2026 demand was 177.9 GWh and renewables with hydro covered 39.7% of domestic generation (ADMIE live, RES incl. CHP). Net exports were 17.6 GWh and the average day-ahead price 391.27 €/MWh."
+        ]
+      },
+      {
+        "k": "uce",
+        "ps": [
+          "Of distribution-level generation, 5.2 GWh was not metered hourly. An estimated 1.6 GWh came from rooftop and other low-voltage solar, 1.6 GWh from distribution-connected wind and 1.4 GWh from small units; the remainder (+0.5 GWh) is the difference between ADMIE's estimate and the model."
+        ]
+      },
+      {
+        "k": "crete",
+        "ps": [
+          "7.2 GWh was sent to Crete through the two cables."
+        ]
+      },
+      {
+        "k": "entsoe",
+        "ps": [
+          "In ENTSO-E's provisional data, the day's solar, wind and biomass add up to 41.3 GWh, against 43.7 GWh in ADMIE's live figures."
+        ]
+      },
+      {
+        "k": "rec",
+        "ps": [
+          "Records of the day in the top five: BESS charge (daily, #1), BESS discharge (daily, #3), BESS charge (hourly, #3)."
+        ]
+      }
+    ]
+  }
+}
