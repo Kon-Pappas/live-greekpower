@@ -173,3 +173,8 @@ the numbers state; a sentence about something that did not happen is left out ra
 - **How much the live estimate is revised (D75).** Per month with a Bulletin: (live system + network RES − official system
   RES without dispatchable CHP − official network RES) / UCE. Shown under the Analysis chart and in the conclusion's UCE
   section; the estimated parts are labelled "ADMIE live est.".
+- **Load, independent cross-check (docs only).** ADMIE (CIGRE Greece workshop, energypress 7 Dec 2026): consumer load
+  Jan–Oct 2026 about 3,500 to 11,000 MW, mean hourly demand 6,150 MWh. Live `demand`, Apr–Oct 2026 (5,137 hours):
+  3,499 / 10,804 / mean 6,168 MW. Rounded figures from a talk, a different period and a definition not stated, so it is
+  not shown on the page; it says the live demand is the quantity ADMIE itself reports. Same talk: about 890 MW of storage
+  connected to the system, in line with the Bulletin's 839/850 MW for October plus units since (K20).

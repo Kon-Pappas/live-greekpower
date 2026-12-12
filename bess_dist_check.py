@@ -33,6 +33,11 @@ SYNTH = (25, 50, 100)
 LAT, LON = 37.98, 23.73       # Αθήνα
 
 
+def n0(v):
+    """Whole number without a '-0'."""
+    return str(int(round(v)) or 0)
+
+
 def sun_elevation(day, hr_end, minute):
     """Ύψος ηλίου (μοίρες) στην αρχή της ώρας λήξης hr_end + minute, ώρα Ελλάδας (EEST έως την αλλαγή του Οκτωβρίου)."""
     d = dt.date.fromisoformat(day)
@@ -175,16 +180,16 @@ def main():
     alerts = []
     for m in out:
         f = m['mwh_per_mw'] or k
-        cell = lambda x: (f"{x['b'] * f:.0f}", f"{x['lo'] * f:.0f} … {x['hi'] * f:.0f}") if x else ('–', '–')
+        cell = lambda x: (n0(x['b'] * f), f"{n0(x['lo'] * f)} … {n0(x['hi'] * f)}") if x else ('–', '–')
         a1, a2 = cell(m['pv_dark']), cell(m['uce_dark'])
         lines.append(f"| {m['month']} | {a1[0]} | {a1[1]} | {a2[0]} | {a2[1]} |")
         for key, name in (('pv_dark', 'φ/β στο σκοτάδι'), ('uce_dark', 'UCE στο σκοτάδι')):
             x = m[key]
             if x and x['lo'] > 0:
-                alerts.append(f"{m['month']}: {name} πάνω από το μηδέν ({x['lo'] * f:.0f} … {x['hi'] * f:.0f} MWh/ημ.)")
+                alerts.append(f"{m['month']}: {name} πάνω από το μηδέν ({n0(x['lo'] * f)} … {n0(x['hi'] * f)} MWh/ημ.)")
     o = res['overall']
     if o:
-        c = lambda x: f"{x['b'] * k:.0f} ({x['lo'] * k:.0f} … {x['hi'] * k:.0f})" if x else '–'
+        c = lambda x: f"{n0(x['b'] * k)} ({n0(x['lo'] * k)} … {n0(x['hi'] * k)})" if x else '–'
         lines.append(f"| **σύνολο** ({o['days']} ημ.) | {c(o['pv_dark'])} | | {c(o['uce_dark'])} | |")
     last = out[-1]['month'] if out else None
     news = [a for a in alerts if last and a.startswith(last)]
