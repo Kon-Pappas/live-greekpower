@@ -71,7 +71,7 @@ Live layout, donut callouts, clean/fossil shares, MCP card, daily ribbon, short 
 Each month: Actions → **Monthly ADMIE check**. Both fields optional: the link of a new curtailment report (xlsx or html), and the link of the Monthly Energy Bulletin (empty = the newest is found automatically). Running it with both empty picks up a new Bulletin. Pending: November curtailment report; November Bulletin.
 - *Automatic (D76):* every 5 days from cron-job.org; finds new reports and Bulletins on its own.
 - *To revisit after a year of months (D75):* a corrected UCE, if the revision share proves stable by season.
-- *Lead (not started):* ADMIE file category `RESMVLVPROD` ("certified MV, LV RES injections", monthly), for a finer split of distribution RES.
+- *Lead closed (20 Dec 2026):* ADMIE file category `RESMVLVPROD` ("certified MV, LV RES injections", monthly). Probe (batch67–68, deleted after): ADMIE's file API answers one-day queries only (RESMV control: 1 file for 1 day, 0 for 3–31 days); `RESMVLVPROD` returned no file on any day from 1 Aug to 19 Dec 2026, and the guessed addresses for Jun–Nov 2026 did not exist. Either retired or published long after the month; in neither case does it cover the live period (from Apr 2026).
 
 ## Distribution batteries (K20)
 - **Monthly, automatic (D80):** cron-job.org runs the BESS distribution check on the 2nd of each month; the chart in the model card updates itself. **January 2027:** look closely (batteries behind the meter of RES parks are expected to start discharging to the grid); then decide whether the page should state the link with the Bulletin's exclusion of RES stations with integrated storage.
