@@ -70,7 +70,8 @@ Live layout, donut callouts, clean/fossil shares, MCP card, daily ribbon, short 
 ## Monthly check against ADMIE's figures (done 4 Dec 2026, batch54, D73; Bulletin 8 Dec 2026, D74)
 Each month: Actions → **Monthly ADMIE check**. Both fields optional: the link of a new curtailment report (xlsx or html), and the link of the Monthly Energy Bulletin (empty = the newest is found automatically). Running it with both empty picks up a new Bulletin. Pending: November curtailment report; November Bulletin.
 - *Automatic (D76):* every 5 days from cron-job.org; finds new reports and Bulletins on its own.
-- *To revisit after a year of months (D75):* a corrected UCE, if the revision share proves stable by season.
+- *May 2027 (D75):* with 12 months of Bulletins (Apr 2026–Mar 2027), decide on the revision share; if anything, split it into self-consumption (K25, real output) and a remainder, and correct only the remainder.
+- *June 2027 (K24):* look again at metered solar held flat at night, when it was largest last year.
 - *Lead closed (20 Dec 2026):* ADMIE file category `RESMVLVPROD` ("certified MV, LV RES injections", monthly). Probe (batch67–68, deleted after): ADMIE's file API answers one-day queries only (RESMV control: 1 file for 1 day, 0 for 3–31 days); `RESMVLVPROD` returned no file on any day from 1 Aug to 19 Dec 2026, and the guessed addresses for Jun–Nov 2026 did not exist. Either retired or published long after the month; in neither case does it cover the live period (from Apr 2026).
 
 ## Distribution batteries (K20)
