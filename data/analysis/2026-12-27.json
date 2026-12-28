@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-27",
-  "updated": "2026-12-28T10:17:27+02:00",
+  "updated": "2026-12-28T13:33:40+02:00",
   "calibration": {
     "window_days": 90,
     "from": "2026-09-29",
@@ -241,15 +241,15 @@
       "transmission_no_crete": 110696.0,
       "mv": 13937.1,
       "lv": 10799.9,
-      "entsoe": null
+      "entsoe": 135756.3
     },
     "res": {
       "transmission": 81227.0,
       "metered": 95164.1,
       "live": 105964.0,
       "live_sw": 101571.4,
-      "entsoe": null,
-      "entsoe_status": null
+      "entsoe": 94393.6,
+      "entsoe_status": "provisional"
     }
   },
   "records": [],
@@ -266,13 +266,15 @@
       "Στις 27 Δεκεμβρίου 2026 η ζήτηση ήταν 141,6 GWh και οι ΑΠΕ με τα υδροηλεκτρικά κάλυψαν το 77,0% της εγχώριας παραγωγής (live ΑΔΜΗΕ, ΑΠΕ με ΣΗΘΥΑ). Οι καθαρές εξαγωγές ήταν 3,6 GWh και η μέση τιμή επόμενης ημέρας 144,82 €/MWh.",
       "Από την παραγωγή της διανομής, 10,8 GWh δεν μετρήθηκαν ωριαία. Εκτιμώνται 4,1 GWh φ/β στέγης και χαμηλής τάσης, 4,3 GWh αιολικά της διανομής και 1,8 GWh μικρές μονάδες· το υπόλοιπο (+0,7 GWh) είναι απόκλιση της εκτίμησης του ΑΔΜΗΕ από το μοντέλο.",
       "Ο προγραμματισμός (ISP2) είχε πλεόνασμα σε 16 ώρες (01:00–17:00)· σε 5 από αυτές φάνηκε πιθανή περικοπή ΑΠΕ μεταφοράς (11:00–16:00), έως ~37% κάτω από το αναμενόμενο.",
-      "Προς την Κρήτη στάλθηκαν 6,1 GWh μέσα από τα δύο καλώδια."
+      "Προς την Κρήτη στάλθηκαν 6,1 GWh μέσα από τα δύο καλώδια.",
+      "Στην ENTSO-E (προσωρινή έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 94,4 GWh, έναντι 101,6 GWh στα live στοιχεία του ΑΔΜΗΕ."
     ],
     "en": [
       "On 27 December 2026 demand was 141.6 GWh and renewables with hydro covered 77.0% of domestic generation (ADMIE live, RES incl. CHP). Net exports were 3.6 GWh and the average day-ahead price 144.82 €/MWh.",
       "Of distribution-level generation, 10.8 GWh was not metered hourly. An estimated 4.1 GWh came from rooftop and other low-voltage solar, 4.3 GWh from distribution-connected wind and 1.8 GWh from small units; the remainder (+0.7 GWh) is the difference between ADMIE's estimate and the model.",
       "The schedule (ISP2) had a surplus in 16 hours (01:00–17:00); in 5 of them a possible curtailment of transmission RES showed (11:00–16:00), up to ~37% below the expected level.",
-      "6.1 GWh was sent to Crete through the two cables."
+      "6.1 GWh was sent to Crete through the two cables.",
+      "In ENTSO-E's provisional data, the day's solar, wind and biomass add up to 94.4 GWh, against 101.6 GWh in ADMIE's live figures."
     ]
   },
   "conclusion_sections": {
@@ -300,6 +302,12 @@
         "ps": [
           "Προς την Κρήτη στάλθηκαν 6,1 GWh μέσα από τα δύο καλώδια."
         ]
+      },
+      {
+        "k": "entsoe",
+        "ps": [
+          "Στην ENTSO-E (προσωρινή έκδοση) φ/β, αιολικά και βιομάζα της ημέρας είναι 94,4 GWh, έναντι 101,6 GWh στα live στοιχεία του ΑΔΜΗΕ."
+        ]
       }
     ],
     "en": [
@@ -325,6 +333,12 @@
         "k": "crete",
         "ps": [
           "6.1 GWh was sent to Crete through the two cables."
+        ]
+      },
+      {
+        "k": "entsoe",
+        "ps": [
+          "In ENTSO-E's provisional data, the day's solar, wind and biomass add up to 94.4 GWh, against 101.6 GWh in ADMIE's live figures."
         ]
       }
     ]
