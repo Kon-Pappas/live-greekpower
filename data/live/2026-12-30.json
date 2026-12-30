@@ -1,33 +1,33 @@
 {
   "schema": 1,
   "date": "2026-12-30",
-  "source": "www.admie.gr (production_fuel_hourly, ipto-analytics/overview): 3 h; per-country flows: iptoanalytics; day-ahead price: ENTSO-E A44",
-  "updated": "2026-12-30T03:06:47+02:00",
+  "source": "www.admie.gr (production_fuel_hourly, ipto-analytics/overview): 4 h; per-country flows: iptoanalytics; day-ahead price: ENTSO-E A44",
+  "updated": "2026-12-30T04:06:56+02:00",
   "totals": {
-    "hours_with_data": 3,
+    "hours_with_data": 4,
     "gen": {
-      "lignite": 705.0,
-      "gas": 4552.0,
-      "hydro": 196.0,
-      "res": 6958.0,
-      "total": 12411.0,
-      "res_system": 1365.0,
-      "res_network": 5593.0
+      "lignite": 1331.0,
+      "gas": 8695.0,
+      "hydro": 249.0,
+      "res": 3842.0,
+      "total": 14117.0,
+      "res_system": 2336.0,
+      "res_network": 1506.0
     },
-    "imports": 2964.0,
+    "imports": 6193.0,
     "exports": 0.0,
     "storage": {
       "dis": 0.0,
-      "chg": 0.0
+      "chg": 6.0
     },
     "pumping": 0.0,
-    "demand": 15375.0,
+    "demand": 20304.0,
     "dam_price_avg": 171.29,
     "crete_flow": null,
     "hours_flows_mismatch": 0,
     "hours_balance_off": 0,
     "sources": {
-      "admie.gr": 3
+      "admie.gr": 4
     },
     "curtail_hint_hours": [],
     "curtail_other_hours": [],
@@ -64,8 +64,8 @@
       "market_avg": 171.29,
       "market_complete": true,
       "check_admie": {
-        "hours": 3,
-        "max_diff": 0.46,
+        "hours": 4,
+        "max_diff": 0.48,
         "off": 0
       }
     }
@@ -75,7 +75,7 @@
       "hr": 1,
       "has_data": true,
       "dam_price": 181.46,
-      "fetched": "2026-12-30T03:06:39.708397+02:00",
+      "fetched": "2026-12-30T04:06:45.679191+02:00",
       "source": "admie.gr",
       "crete_flow": null,
       "gen": {
@@ -129,7 +129,7 @@
       "hr": 2,
       "has_data": true,
       "dam_price": 184.97,
-      "fetched": "2026-12-30T03:06:39.708397+02:00",
+      "fetched": "2026-12-30T04:06:45.679191+02:00",
       "source": "admie.gr",
       "crete_flow": null,
       "gen": {
@@ -183,33 +183,108 @@
       "hr": 3,
       "has_data": true,
       "dam_price": 179.91,
-      "fetched": "2026-12-30T03:06:39.708397+02:00",
+      "fetched": "2026-12-30T04:06:45.679191+02:00",
       "source": "admie.gr",
       "crete_flow": null,
       "gen": {
-        "lignite": 0.0,
-        "gas": 0.0,
-        "hydro": 0.0,
-        "res": 4817.0,
-        "total": 4817.0,
-        "res_system": 0.0,
-        "res_network": 4817.0
+        "lignite": 329.0,
+        "gas": 2172.0,
+        "hydro": 25.0,
+        "res": 887.0,
+        "total": 3413.0,
+        "res_system": 495.0,
+        "res_network": 392.0
       },
-      "imports": 0.0,
+      "imports": 1544.0,
       "exports": 0.0,
-      "flows": null,
-      "flows_match": null,
-      "flows_source": null,
+      "flows": {
+        "AL": {
+          "imp": 299.0,
+          "exp": 0.0
+        },
+        "BG": {
+          "imp": 456.0,
+          "exp": 0.0
+        },
+        "IT": {
+          "imp": 314.0,
+          "exp": 0.0
+        },
+        "TR": {
+          "imp": 166.0,
+          "exp": 0.0
+        },
+        "MK": {
+          "imp": 309.0,
+          "exp": 0.0
+        }
+      },
+      "flows_match": true,
+      "flows_source": "iptoanalytics",
       "storage": {
         "dis": 0.0,
         "chg": 0.0
       },
       "pumping": 0.0,
-      "demand": 4817.0,
+      "demand": 4957.0,
       "balance_ok": true,
       "isp_surplus": null,
       "curtail_hint": null,
       "dam_price_admie": 180.0,
+      "dam_price_src": "entsoe"
+    },
+    {
+      "hr": 4,
+      "has_data": true,
+      "dam_price": 172.52,
+      "fetched": "2026-12-30T04:06:45.679191+02:00",
+      "source": "admie.gr",
+      "crete_flow": null,
+      "gen": {
+        "lignite": 297.0,
+        "gas": 1971.0,
+        "hydro": 28.0,
+        "res": 814.0,
+        "total": 3110.0,
+        "res_system": 476.0,
+        "res_network": 338.0
+      },
+      "imports": 1685.0,
+      "exports": 0.0,
+      "flows": {
+        "AL": {
+          "imp": 331.0,
+          "exp": 0.0
+        },
+        "BG": {
+          "imp": 459.0,
+          "exp": 0.0
+        },
+        "IT": {
+          "imp": 427.0,
+          "exp": 0.0
+        },
+        "TR": {
+          "imp": 130.0,
+          "exp": 0.0
+        },
+        "MK": {
+          "imp": 338.0,
+          "exp": 0.0
+        }
+      },
+      "flows_match": true,
+      "flows_source": "iptoanalytics",
+      "storage": {
+        "dis": 0.0,
+        "chg": 6.0
+      },
+      "pumping": 0.0,
+      "demand": 4789.0,
+      "balance_ok": true,
+      "isp_surplus": null,
+      "curtail_hint": null,
+      "dam_price_admie": 173.0,
       "dam_price_src": "entsoe"
     }
   ]
